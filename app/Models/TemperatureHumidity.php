@@ -19,7 +19,6 @@ class TemperatureHumidity extends Model
             $currentTime = Carbon::now('Asia/Jakarta')->format('H:i:s');
             $user = auth()->user();
             $isSuperAdmin = $user?->hasRole('Super Admin');
-            $isSecurity = $user?->hasRole('Security');
             $nowFormatted = strtoupper(now('Asia/Jakarta')->format('d M Y'));
 
             $timeSlots = [
@@ -48,9 +47,7 @@ class TemperatureHumidity extends Model
                     continue;
                 }
 
-                $temperatureHumidity->{$picField} = $isSecurity
-                    ? $user->name
-                    : $user->initial.' '.$nowFormatted;
+                $temperatureHumidity->{$picField} = $user->initial.' '.$nowFormatted;
                 $temperatureHumidity->{$picIdField} = $user->id;
             }
         });
@@ -171,12 +168,8 @@ class TemperatureHumidity extends Model
                 return '-';
             }
 
-            // Security role shows full name, others show initial + date format
-            if ($user->hasRole('Security')) {
-                return $user->name;
-            } else {
-                return $user->initial.' '.strtoupper($this->created_at->format('d M Y'));
-            }
+            // Show initial + creation date for every role
+            return $user->initial.' '.strtoupper($this->created_at->format('d M Y'));
         } else {
             // Old format: return existing signature string as-is
             return $picValue;

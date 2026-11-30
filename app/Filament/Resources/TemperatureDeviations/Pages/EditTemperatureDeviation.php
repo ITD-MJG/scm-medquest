@@ -28,9 +28,7 @@ class EditTemperatureDeviation extends EditRecord
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        auth()->user()->hasRole('Security')
-            ? $data['pic'] = auth()->user()->name
-            : $data['pic'] = auth()->user()->initial.' '.strtoupper(now('Asia/Jakarta')->format('d M Y'));
+        $data['pic'] = auth()->user()->initial.' '.strtoupper(now('Asia/Jakarta')->format('d M Y'));
         $data['analyzer_pic'] = auth()->user()->initial.' '.strtoupper(now('Asia/Jakarta')->format('d M Y'));
 
         return $data;

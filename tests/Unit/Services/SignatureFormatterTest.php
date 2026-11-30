@@ -12,12 +12,12 @@ it('formats a signature as initial plus signing date', function () {
         ->toBe('IAN 05 AUG 2026');
 });
 
-it('shows the full name for a Security user', function () {
+it('uses initial plus signing date for a Security user too', function () {
     $user = User::factory()->create(['name' => 'Budi Santoso', 'initial' => 'BS']);
     $user->assignRole('Security');
 
     expect(SignatureFormatter::format($user, Carbon::parse('2026-08-05 10:50:00')))
-        ->toBe('Budi Santoso');
+        ->toBe('BS 05 AUG 2026');
 });
 
 it('uses the signing date and not the record date', function () {

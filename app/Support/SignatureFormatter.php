@@ -16,10 +16,6 @@ final class SignatureFormatter
      */
     public static function format(User $user, CarbonInterface $signedAt): string
     {
-        if ($user->hasRole('Security')) {
-            return $user->name;
-        }
-
         return "{$user->initial} ".strtoupper($signedAt->format('d M Y'));
     }
 }

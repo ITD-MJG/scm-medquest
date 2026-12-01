@@ -19,7 +19,9 @@ class TemperatureHumidity extends Model
             $currentTime = Carbon::now('Asia/Jakarta')->format('H:i:s');
             $user = auth()->user();
             $isSuperAdmin = $user?->hasRole('Super Admin');
-            $nowFormatted = strtoupper(now('Asia/Jakarta')->format('d M Y'));
+            // Signatures belong to the sheet's date, not the day it was entered:
+            // night shift fills the next day's sheet before midnight.
+            $stampDate = strtoupper(Carbon::parse($temperatureHumidity->date ?? Carbon::now('Asia/Jakarta'))->format('d M Y'));
 
             $timeSlots = [
                 '0200' => '02:00:00',
@@ -47,7 +49,7 @@ class TemperatureHumidity extends Model
                     continue;
                 }
 
-                $temperatureHumidity->{$picField} = $user->initial.' '.$nowFormatted;
+                $temperatureHumidity->{$picField} = $user->initial.' '.$stampDate;
                 $temperatureHumidity->{$picIdField} = $user->id;
             }
         });

@@ -2,12 +2,15 @@
 
 namespace App\Filament\Resources\IncomingReceipts\Tables;
 
+use App\Models\IncomingReceipt;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Contracts\View\View;
 
 class IncomingReceiptsTable
 {
@@ -39,7 +42,18 @@ class IncomingReceiptsTable
                     ->label('Products')
                     ->counts('lines')
                     ->sortable()
-                    ->alignCenter(),
+                    ->alignCenter()
+                    ->color('primary')
+                    ->action(
+                        Action::make('viewLines')
+                            ->modalHeading(fn (IncomingReceipt $record): string => "Products - {$record->receipt_no}")
+                            ->modalContent(fn (IncomingReceipt $record): View => view('filament.modals.receipt-lines', [
+                                'lines' => $record->lines()->orderBy('line_no')->get(),
+                            ]))
+                            ->modalWidth('5xl')
+                            ->modalSubmitAction(false)
+                            ->modalCancelActionLabel('Close'),
+                    ),
                 TextColumn::make('incoming_type')
                     ->label('Incoming Type')
                     ->badge()

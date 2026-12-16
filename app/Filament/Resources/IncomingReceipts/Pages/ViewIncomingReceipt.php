@@ -100,8 +100,8 @@ class ViewIncomingReceipt extends ViewRecord
                         RepeatableEntry::make('lines')
                             ->label('')
                             ->schema([
-                                TextEntry::make('product.internal_code')->label('Internal Code'),
-                                TextEntry::make('product.description')->label('Description'),
+                                TextEntry::make('internal_code')->label('Internal Code'),
+                                TextEntry::make('product_description')->label('Description'),
                                 TextEntry::make('lot_no')->label('Lot No.'),
                                 TextEntry::make('expiry_date')->formatStateUsing(fn ($state) => strtoupper(\Carbon\Carbon::parse($state)->format('d M Y')))->label('Expiry Date'),
                                 TextEntry::make('quantity')->label('Quantity'),

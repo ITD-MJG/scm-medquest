@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum IncomingType: string
+use Filament\Support\Contracts\HasLabel;
+
+enum IncomingType: string implements HasLabel
 {
     case NEW_INVENTORY_PO = 'new_inventory_po';
     case NEW_INVENTORY_NON_PO = 'new_inventory_non_po';
@@ -13,9 +15,14 @@ enum IncomingType: string
     {
         return match ($this) {
             self::NEW_INVENTORY_PO => 'New Inventory (PO)',
-            self::NEW_INVENTORY_NON_PO => 'New Inventory (Non-PO)',
+            self::NEW_INVENTORY_NON_PO => 'New Inventory (Non PO)',
             self::RETURN => 'Return',
-            self::OTHER => 'Other',
+            self::OTHER => 'Others',
         };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
     }
 }

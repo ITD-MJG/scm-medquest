@@ -109,7 +109,8 @@ class ViewIncomingReceipt extends ViewRecord
                                 TextEntry::make('physical_packing_condition')->label('Packing Condition'),
                             ])
                             ->columns(3),
-                    ]),
+                    ])
+                    ->columnSpanFull(),
 
                 Section::make('Sign-offs')
                     ->schema([
@@ -122,7 +123,8 @@ class ViewIncomingReceipt extends ViewRecord
                             ])
                             ->columns(3)
                             ->visible(fn ($record): bool => $record->signoffs()->exists()),
-                    ]),
+                    ])
+                    ->columnSpanFull(),
             ]);
     }
 }

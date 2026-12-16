@@ -118,7 +118,7 @@ $renderGroups =
                                 <div class="col-5">
                                     <p class="mb-0" style="font-size: 12px;">Period (<i>Periode</i>)</p>
                                     <p class="mb-0" style="font-size: 12px;">Location (<i>Lokasi</i>) / Serial No.</p>
-                                    <p class="mb-0" style="font-size: 12px;">Storage temp standard * <br> (<i>Standar suhu
+                                    <p class="mb-0" style="font-size: 12px;">Storage temp standard <br> (<i>Standar suhu
                                             penyimpanan</i>)</p>
                                 </div>
                                 <div class="col-7">
@@ -150,7 +150,7 @@ $renderGroups =
                                 </div>
                                 <div class="col-9">
                                     <p class="mb-0" style="font-size: 10px;">:&ensp; A.&nbsp;There were many people in the
-                                        room, so that the room temperature rised (<i>Banyak orang didalam ruangan, sehingga
+                                        room, so that the room temperature rised (<i>Banyak orang di dalam ruangan, sehingga
                                             suhu ruangan meningkat</i>)</p>
                                     <p class="mb-0" style="font-size: 10px;">&ensp;&ensp;B.&nbsp;There were activities
                                         related to packaging / moving goods (<i>Sedang ada aktivitas terkait dengan
@@ -187,7 +187,7 @@ $renderGroups =
                             <th class="text-center col-reason" style="font-size: 11px">Reason of the deviations *<br>(<i>Alasan
                                     penyimpangan</i>) *</th>
                             <th class="text-center col-pic" style="font-size: 11px">PIC **<br>(<i>SCM</i>)</th>
-                            <th class="text-center col-risk" style="font-size: 11px">Risk Analysis of impact
+                            <th class="text-center col-risk" style="font-size: 11px">Risk analysis of impact
                                 deviation<br>(<i>Analisis risiko dari dampak penyimpangan</i>)</th>
                             <th class="text-center col-analyzed" style="font-size: 11px">Analyzed by **<br>(<i>QA</i>)</th>
                             <th class="text-center col-reviewed" style="font-size: 11px">Reviewed by ** (SCM Manager)</th>

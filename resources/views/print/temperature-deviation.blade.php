@@ -105,39 +105,6 @@ $renderGroups =
         $firstDeviation = $roomDeviations->first();
                 @endphp
                 <div class="container-fluid mb-2 header-section">
-                    <div class="row header-container">
-                        <div class="col-2 d-flex justify-content-center align-items-center px-0"
-                            style="background-color: #0E0F97 !important;">
-                            <img src="{{ asset('assets/images/LOGO-MEDQUEST-HD.png') }}" alt=""
-                                style="width: 100%; height: auto; max-height: 60px; object-fit: contain;">
-                        </div>
-                        <div class="col-7 d-flex flex-column">
-                            <div class="row align-items-center h-50 border-bottom border-start border-end border-black">
-                                <h6 class="fw-bolder text-uppercase text-center mb-0" style="width: 100%;">Form</h6>
-                            </div>
-                            <div class="row align-items-center h-50 border-start border-end border-black">
-                                <h6 class="fw-bolder text-uppercase text-center mb-0" style="width: 100%;">Monitoring
-                                    Temperature Deviations</h6>
-                            </div>
-                        </div>
-                        <div class="col-3 ps-1">
-                            <div class="row">
-                                <div class="col-5">
-                                    <p class="mb-0" style="font-size: 11px;">Doc. No</p>
-                                    <p class="mb-0" style="font-size: 11px;">Effective Date</p>
-                                    <p class="mb-0" style="font-size: 11px;">Revision No.</p>
-                                    <p class="mb-0" style="font-size: 11px;">Page No.</p>
-                                </div>
-                                <div class="col-7">
-                                    <p class="mb-0" style="font-size: 11px;">:&ensp;MJG-FOR-SCM.02-002-01</p>
-                                    <p class="mb-0" style="font-size: 11px;">:&ensp;11 JUN 2023</p>
-                                    <p class="mb-0" style="font-size: 11px;">:&ensp;09</p>
-                                    <p class="mb-0" style="font-size: 11px;">:&ensp;@pageNumber of @totalPages</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                     <div class="row mb-2">
                         <div class="col-12 border border-black py-1">
                             <p class="mb-0 fw-bold text-center" style="font-size: 14px">Annexure of the Temperature and

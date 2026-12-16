@@ -104,12 +104,15 @@ Route::get('/temperature-deviations/bulk-export', function () {
         'temperatureDeviations' => $temperatureDeviations,
         'groupedDeviations' => $groupedDeviations,
     ]);
+    $repeatingHeader = view('print.headers.temperature-deviation-repeating')->render();
     $pdf = BrowserPdf::fromHtml($html)
         ->format('A4')
-        ->margins(3, 3, 3, 3)
+        ->margins(20, 3, 3, 3)
         ->landscape()
         ->scale(0.80)
         ->showBackground()
+        ->showBrowserHeaderAndFooter()
+        ->headerHtml($repeatingHeader)
         ->pdf();
 
     return response($pdf, 200)

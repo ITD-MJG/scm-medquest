@@ -13,6 +13,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Contracts\View\View;
 
 class ViewIncomingReceipt extends ViewRecord
 {
@@ -28,8 +29,13 @@ class ViewIncomingReceipt extends ViewRecord
                 ->label('Preview PDF')
                 ->icon('heroicon-o-document-arrow-down')
                 ->color('gray')
-                ->url(fn (): string => route('incoming-receipts.print', ['record' => $this->getRecord()]))
-                ->openUrlInNewTab(),
+                ->modalHeading('Preview PDF')
+                ->modalContent(fn (): View => view('filament.modals.pdf-preview', [
+                    'url' => route('incoming-receipts.print', ['record' => $this->getRecord()]),
+                ]))
+                ->modalWidth('7xl')
+                ->modalSubmitAction(false)
+                ->modalCancelActionLabel('Close'),
             ...$this->getSignOffActions(),
         ];
     }

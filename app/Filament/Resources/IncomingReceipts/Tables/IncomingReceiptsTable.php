@@ -64,6 +64,17 @@ class IncomingReceiptsTable
             ])
             ->recordActions([
                 ViewAction::make(),
+                Action::make('preview_pdf')
+                    ->label('Preview PDF')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->color('gray')
+                    ->modalHeading('Preview PDF')
+                    ->modalContent(fn (IncomingReceipt $record): View => view('filament.modals.pdf-preview', [
+                        'url' => route('incoming-receipts.print', ['record' => $record]),
+                    ]))
+                    ->modalWidth('7xl')
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Close'),
                 EditAction::make(),
             ])
             ->toolbarActions([

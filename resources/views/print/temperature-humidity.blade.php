@@ -67,34 +67,6 @@ $renderGroups = isset($groupedTempHumidity) && $groupedTempHumidity->count() > 0
             @endphp
             {{-- Header Section --}}
             <div class="container-fluid mb-2">
-                <div class="row header-container">
-                    <div class="col-2 d-flex justify-content-center align-items-center px-0" style="background-color: #0E0F97 !important;">
-                        <img src="{{ asset('assets/images/LOGO-MEDQUEST-HD.png') }}" alt="" style="width: 100%;">
-                    </div>
-                    <div class="col-7 d-flex flex-column">
-                        <div class="row align-items-center h-50 border-bottom border-start border-end border-black">
-                            <h6 class="fw-bolder text-uppercase text-center mb-0" style="width: 100%;">Form</h6>
-                        </div>
-                        <div class="row align-items-center h-50 border-start border-end border-black">
-                            <h6 class="fw-bolder text-uppercase text-center mb-0" style="width: 100%;">Temperature And Humidity Monitoring</h6>
-                        </div>
-                    </div>
-                    <div class="col-3 ps-1">
-                        <div class="row">
-                            <div class="col-5">
-                                <p class="mb-0" style="font-size: 11px;">Doc. No</p>
-                                <p class="mb-0" style="font-size: 11px;">Effective Date</p>
-                                <p class="mb-0" style="font-size: 11px;">Revision No.</p>
-                            </div>
-                            <div class="col-7">
-                                <p class="mb-0" style="font-size: 11px;">:&ensp;MJG-FOR-SCM.02-002-01</p>
-                                <p class="mb-0" style="font-size: 11px;">:&ensp;12 JUN 2023</p>
-                                <p class="mb-0" style="font-size: 11px;">:&ensp;10</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="row mb-1" id="temperature-range">
                     <div class="col-7 pe-0 border border-black border-end-0 py-1">
                         <p class="mb-0 fw-bold ps-1" style="font-size: 12px;">Acceptable Temperature Range:</p>

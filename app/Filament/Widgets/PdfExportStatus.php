@@ -12,6 +12,7 @@ use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Widgets\Widget;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 
 /**
@@ -76,7 +77,9 @@ class PdfExportStatus extends Widget implements HasActions, HasSchemas
 
         return Action::make('download')
             ->modalHeading('Export ready')
-            ->modalDescription($state ? "{$state['filename']} has finished generating." : 'This export is no longer available.')
+            ->modalDescription($state
+                ? new HtmlString('<span style="overflow-wrap: anywhere;">'.e($state['filename']).'</span> has finished generating.')
+                : 'This export is no longer available.')
             ->modalWidth('md')
             ->modalSubmitActionLabel('Download')
             ->modalCancelActionLabel('Close')

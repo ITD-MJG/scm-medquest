@@ -177,13 +177,13 @@ $renderGroups = isset($groupedTempHumidity) && $groupedTempHumidity->count() > 0
                                         $hasDeviation = $record && $tempVal !== null && isset($deviationTimeSlots[$day][$t]);
                                         $style = ($isOutOfRange || $hasDeviation) ? 'color: red; font-weight: bold;' : '';
                                     @endphp
-                                    <td class="text-center">{{ ($record && $record->$timeField) ? \Carbon\Carbon::parse($record->$timeField)->format('Hi') : '-' }}</td>
-                                    <td class="text-center" style="{{ $style }}">{{ $tempVal ?? '-' }}</td>
-                                    <td class="text-center">{{ $rhVal ?? '-' }}</td>
-                                    <td class="text-center" style="font-size: 8px;">{{ $record ? $record->formatPicSignature($picField) : '-' }}</td>
+                                    <td class="text-center">{{ ($record && $record->$timeField) ? \Carbon\Carbon::parse($record->$timeField)->format('Hi') : 'N/A' }}</td>
+                                    <td class="text-center" style="{{ $style }}">{{ $tempVal ?? 'N/A' }}</td>
+                                    <td class="text-center">{{ $rhVal ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 8px;">{{ ($record && $record->$picField) ? $record->formatPicSignature($picField) : 'N/A' }}</td>
                                 @endforeach
-                                <td class="text-center">{{ $record->reviewed_by ?? '-' }}</td>
-                                <td class="text-center">{{ $record->acknowledged_by ?? '-' }}</td>
+                                <td class="text-center">{{ $record->reviewed_by ?? 'N/A' }}</td>
+                                <td class="text-center">{{ $record->acknowledged_by ?? 'N/A' }}</td>
                             </tr>
                         @endfor
                     </tbody>

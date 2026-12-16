@@ -1,15 +1,15 @@
 <?php
 
 use App\Models\Carrier;
+use App\Models\Principal;
 use App\Models\IncomingReceipt;
 use App\Models\IncomingReceiptLine;
-use App\Models\Supplier;
 
 it('renders the controlled document metadata', function () {
     $receipt = IncomingReceipt::factory()->create();
     IncomingReceiptLine::factory()->for($receipt, 'receipt')->create(['product_description' => 'DIASPECT HEMOGLOBIN CUVETTES']);
 
-    $html = view('print.incoming-receipt', ['receipt' => $receipt->load('lines', 'signoffs', 'location', 'supplier', 'carrier')])->render();
+    $html = view('print.incoming-receipt', ['receipt' => $receipt->load('lines', 'signoffs', 'location', 'principal', 'carrier')])->render();
 
     expect($html)->toContain('MJG-FOR-SCM.02-002-02')
         ->toContain('16 OCT 2025')
@@ -41,8 +41,8 @@ it('prints N/A for a sentinel expiry', function () {
     expect($html)->toContain('N/A');
 });
 
-it('prints the real po, supplier, carrier, unpacking times and temp result', function () {
-    $supplier = Supplier::factory()->create(['name' => 'PT Sumber Sehat']);
+it('prints the real po, principal, carrier, unpacking times and temp result', function () {
+    $principal = Principal::factory()->create(['name' => 'PT Sumber Sehat']);
     $carrier = Carrier::factory()->create(['name' => 'Ekspres Cargo']);
 
     $receipt = IncomingReceipt::factory()->create([
@@ -50,12 +50,12 @@ it('prints the real po, supplier, carrier, unpacking times and temp result', fun
         'product_temp_result' => 5.20,
         'unpacking_start_at' => '2026-02-03 08:15:00',
         'unpacking_finish_at' => '2026-02-03 09:45:00',
-        'supplier_id' => $supplier->id,
+        'principal_id' => $principal->id,
         'carrier_id' => $carrier->id,
     ]);
     IncomingReceiptLine::factory()->for($receipt, 'receipt')->create();
 
-    $html = view('print.incoming-receipt', ['receipt' => $receipt->load('lines', 'signoffs', 'supplier', 'carrier', 'location')])->render();
+    $html = view('print.incoming-receipt', ['receipt' => $receipt->load('lines', 'signoffs', 'principal', 'carrier', 'location')])->render();
 
     expect($html)->toContain('PO-2026-0417')
         ->toContain('PT Sumber Sehat')
@@ -73,7 +73,7 @@ it('does not print the missing-value fallback when header values exist', functio
     ]);
     IncomingReceiptLine::factory()->for($receipt, 'receipt')->create();
 
-    $html = view('print.incoming-receipt', ['receipt' => $receipt->load('lines', 'signoffs', 'supplier', 'carrier', 'location')])->render();
+    $html = view('print.incoming-receipt', ['receipt' => $receipt->load('lines', 'signoffs', 'principal', 'carrier', 'location')])->render();
 
     // Labels and values are two parallel columns: find the value slot by
     // counting the same number of ':&ensp;' cells after the label column.

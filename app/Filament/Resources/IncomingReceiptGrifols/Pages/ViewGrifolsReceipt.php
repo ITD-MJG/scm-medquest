@@ -68,7 +68,7 @@ class ViewGrifolsReceipt extends ViewRecord
                         TextEntry::make('receipt_time')->label('Receipt Time'),
                         TextEntry::make('incoming_type')->badge()->label('Incoming Type'),
                         TextEntry::make('purchase_order_no')->label('Purchase Order No.'),
-                        TextEntry::make('supplier.name')->label('Supplier'),
+                        TextEntry::make('principal.name')->label('Principal / Vendor'),
                         TextEntry::make('carrier.name')->label('Carrier'),
                         TextEntry::make('shipper_address')->label('Shipper Address'),
                         TextEntry::make('disposition')

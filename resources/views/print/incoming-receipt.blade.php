@@ -228,7 +228,7 @@
                     </div>
                     <div class="field-row">
                         <div class="label">Shipper Name</div>
-                        <div>:&ensp;{{ $receipt->supplier->name ?? '-' }}</div>
+                        <div>:&ensp;{{ $receipt->principal->name ?? '-' }}</div>
                     </div>
                     <div class="field-row">
                         <div class="label">Shipper Address</div>

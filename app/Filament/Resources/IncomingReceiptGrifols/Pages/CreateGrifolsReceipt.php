@@ -32,7 +32,7 @@ class CreateGrifolsReceipt extends CreateRecord
                 'incoming_type' => $data['incoming_type'],
                 'product_status' => $data['product_status'],
                 'remark' => $data['remark'] ?? null,
-                'supplier_id' => $data['supplier_id'] ?? null,
+                'principal_id' => $data['principal_id'] ?? null,
                 'carrier_id' => $data['carrier_id'] ?? null,
                 'shipper_address' => $data['shipper_address'] ?? null,
                 'measured_by_device' => $data['measured_by_device'] ?? null,

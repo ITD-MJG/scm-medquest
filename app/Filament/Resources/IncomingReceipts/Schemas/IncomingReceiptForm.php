@@ -79,9 +79,9 @@ class IncomingReceiptForm
                                 TextInput::make('awb_delivery_doc_no')
                                     ->label('AWB/Delivery Doc No.')
                                     ->maxLength(255),
-                                Select::make('supplier_id')
-                                    ->label('Supplier')
-                                    ->relationship('supplier', 'name')
+                                Select::make('principal_id')
+                                    ->label('Principal / Vendor')
+                                    ->relationship('principal', 'name')
                                     ->searchable()
                                     ->preload(),
                                 Select::make('carrier_id')

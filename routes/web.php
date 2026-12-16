@@ -29,7 +29,7 @@ Route::get('/incoming-receipts/{record}/print', function (IncomingReceipt $recor
     abort_unless(HasLocationBasedAccess::canAccessLocation((int) $record->location_id), 403);
 
     $html = view('print.incoming-receipt', [
-        'receipt' => $record->load('lines.batch.product', 'signoffs', 'location', 'supplier', 'carrier'),
+        'receipt' => $record->load('lines.batch.product', 'signoffs', 'location', 'principal', 'carrier'),
     ]);
 
     $pdf = BrowserPdf::fromHtml($html)->format('A4')->margins(3, 3, 3, 3)->landscape()->showBackground()->pdf();
@@ -45,7 +45,7 @@ Route::get('/incoming-receipts-grifols/{record}/print', function (IncomingReceip
     abort_unless(HasLocationBasedAccess::canAccessLocation((int) $record->location_id), 403);
 
     $html = view('print.incoming-grifols', [
-        'receipt' => $record->load('lines.batch.product.principal', 'lines.labeledBy', 'lines.room', 'signoffs', 'location', 'supplier', 'carrier'),
+        'receipt' => $record->load('lines.batch.product.principal', 'lines.labeledBy', 'lines.room', 'signoffs', 'location', 'principal', 'carrier'),
     ]);
 
     $pdf = BrowserPdf::fromHtml($html)->format('A4')->margins(3, 3, 3, 3)->landscape()->showBackground()->pdf();

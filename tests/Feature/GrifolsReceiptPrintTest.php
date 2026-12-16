@@ -7,10 +7,9 @@ use App\Models\Carrier;
 use App\Models\IncomingReceipt;
 use App\Models\IncomingReceiptLine;
 use App\Models\Location;
-use App\Models\Principal;
 use App\Models\Product;
 use App\Models\Room;
-use App\Models\Supplier;
+use App\Models\Principal;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 
@@ -120,7 +119,7 @@ function grifolsPrint(IncomingReceipt $receipt): string
             'lines.room',
             'signoffs',
             'location',
-            'supplier',
+            'principal',
             'carrier',
         ),
     ])->render();
@@ -247,11 +246,11 @@ it('renders the nullable line booleans as Y, N or a dash', function () {
 
 it('prints the carrier, shipper name and address in the header grid', function () {
     $carrier = Carrier::factory()->create(['name' => 'IOL LOGISTICS']);
-    $supplier = Supplier::factory()->create(['name' => 'GRIFOLS']);
+    $principal = Principal::factory()->create(['name' => 'GRIFOLS']);
 
     $receipt = grifolsReceipt([
         'carrier_id' => $carrier->id,
-        'supplier_id' => $supplier->id,
+        'principal_id' => $principal->id,
         'shipper_address' => 'SINGAPORE',
     ]);
     IncomingReceiptLine::factory()->for($receipt, 'receipt')->create();

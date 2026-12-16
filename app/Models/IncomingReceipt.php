@@ -61,9 +61,9 @@ class IncomingReceipt extends Model implements HasSignOffs
         return $this->belongsTo(Location::class);
     }
 
-    public function supplier(): BelongsTo
+    public function principal(): BelongsTo
     {
-        return $this->belongsTo(Supplier::class);
+        return $this->belongsTo(Principal::class);
     }
 
     public function carrier(): BelongsTo

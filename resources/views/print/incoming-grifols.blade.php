@@ -136,7 +136,7 @@
                         <p class="mb-0" style="font-size: 11px;">
                             :&ensp;{{ $receipt->receipt_date ? strtoupper(\Carbon\Carbon::parse($receipt->receipt_date)->format('d M Y H:i')) : '-' }}</p>
                         <p class="mb-0" style="font-size: 11px;">
-                            :&ensp;{{ collect([$receipt->supplier?->name, $receipt->shipper_address])->filter()->implode(', ') ?: '-' }}</p>
+                            :&ensp;{{ collect([$receipt->principal?->name, $receipt->shipper_address])->filter()->implode(', ') ?: '-' }}</p>
                         <p class="mb-0" style="font-size: 11px;">:&ensp;@foreach($incomingTypeChecks as $label => $on){!! $check($on) !!} {{ $label }} &ensp;@endforeach</p>
                     </div>
                 </div>

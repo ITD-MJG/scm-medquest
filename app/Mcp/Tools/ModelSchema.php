@@ -22,7 +22,7 @@ class ModelSchema extends Tool
         'Carrier', 'Department', 'DocumentSequence', 'DocumentSignoff',
         'IncomingReceipt', 'IncomingReceiptLine', 'Location', 'NotificationLog',
         'NotificationSetting', 'Principal', 'Product', 'Room',
-        'RoomTemperature', 'SapConnection', 'SerialNumber', 'Supplier',
+        'RoomTemperature', 'SapConnection', 'SerialNumber',
         'TemperatureDeviation', 'TemperatureHumidity', 'User',
     ];
 

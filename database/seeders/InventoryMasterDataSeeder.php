@@ -7,7 +7,6 @@ use App\Models\Location;
 use App\Models\Principal;
 use App\Models\Product;
 use App\Models\Room;
-use App\Models\Supplier;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -78,14 +77,6 @@ class InventoryMasterDataSeeder extends Seeder
             Carrier::firstOrCreate(
                 ['name' => $name],
                 ['carrierId' => Str::orderedUuid(), 'is_active' => true]
-            );
-        }
-
-        // Suppliers
-        foreach (['PT. JAYA GUNA JATI', 'GRIFOLS - SINGAPORE', 'PT. MEDQUEST JAYA GLOBAL'] as $name) {
-            Supplier::firstOrCreate(
-                ['name' => $name],
-                ['supplierId' => Str::orderedUuid(), 'is_active' => true]
             );
         }
     }

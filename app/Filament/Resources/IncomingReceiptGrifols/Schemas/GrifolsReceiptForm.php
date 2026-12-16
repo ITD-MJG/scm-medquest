@@ -54,9 +54,9 @@ class GrifolsReceiptForm
 
                 Section::make('Parties')
                     ->schema([
-                        Select::make('supplier_id')
-                            ->label('Supplier')
-                            ->relationship('supplier', 'name')
+                        Select::make('principal_id')
+                            ->label('Principal / Vendor')
+                            ->relationship('principal', 'name')
                             ->searchable()
                             ->preload(),
                         Select::make('carrier_id')

@@ -17,7 +17,7 @@ class IncomingReceiptsTable
             ->header(view('filament.tables.top-bottom-pagination-tables', [
                 'table' => $table,
             ]))
-            ->modifyQueryUsing(fn ($query) => $query->orderByDesc('created_at'))
+            ->defaultSort('receipt_no')
             ->columns([
                 TextColumn::make('receipt_no')
                     ->label('Receipt No.')

@@ -234,14 +234,14 @@ $renderGroups =
                                     <td class="text-center">
                                         {{ strtoupper(\Carbon\Carbon::parse($record->date)->format('d M Y')) }}</td>
                                     <td class="text-center">{{ \Carbon\Carbon::parse($record->time)->format('Hi') }}</td>
-                                    <td class="text-center">{{ $record->temperature_deviation ?? '-' }}°C</td>
-                                    <td class="text-center">{{ $record->length_temperature_deviation ?? '-' }}</td>
-                                    <td class="text-center">{{ $record->deviation_reason ?? '-' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->pic ?? '-' }}</td>
-                                    <td class="text-center">{{ $record->risk_analysis ?? '-' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->analyzer_pic ?? '-' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->reviewed_by ?? '-' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->acknowledged_by ?? '-' }}</td>
+                                    <td class="text-center">{{ isset($record->temperature_deviation) ? $record->temperature_deviation.'°C' : 'N/A' }}</td>
+                                    <td class="text-center">{{ $record->length_temperature_deviation ?? 'N/A' }}</td>
+                                    <td class="text-center">{{ $record->deviation_reason ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 10px">{{ $record->pic ?? 'N/A' }}</td>
+                                    <td class="text-center">{{ $record->risk_analysis ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 10px">{{ $record->analyzer_pic ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 10px">{{ $record->reviewed_by ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 10px">{{ $record->acknowledged_by ?? 'N/A' }}</td>
                                 </tr>
                             @endforeach
     

@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum ProductStatus: string
+use Filament\Support\Contracts\HasLabel;
+
+enum ProductStatus: string implements HasLabel
 {
     case QUARANTINE = 'quarantine';
     case RELEASED = 'released';
@@ -15,5 +17,10 @@ enum ProductStatus: string
             self::RELEASED => 'Released',
             self::RETURN => 'Return',
         };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
     }
 }

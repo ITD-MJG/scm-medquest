@@ -3,9 +3,11 @@
 namespace App\Filament\Resources\TemperatureDeviations\Pages;
 
 use App\Exports\TemperatureDeviationExport;
+use App\Filament\Concerns\StartsPdfExport;
 use App\Filament\Resources\TemperatureDeviations\TemperatureDeviationResource;
 use App\Models\Location;
 use App\Models\Room;
+use App\Support\TemperaturePdfExport;
 use App\Models\TemperatureDeviation;
 use Carbon\Carbon;
 use Filament\Actions\Action;
@@ -19,6 +21,8 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ListTemperatureDeviations extends ListRecords
 {
+    use StartsPdfExport;
+
     protected static string $resource = TemperatureDeviationResource::class;
 
     protected static ?string $title = 'All Temperature Deviations';
@@ -192,11 +196,7 @@ class ListTemperatureDeviations extends ListRecords
                             return;
                         }
 
-                        // Store the records in session for PDF export
-                        $ids = $records->pluck('id')->toArray();
-                        session(['export_ids' => $ids]);
-
-                        return redirect()->route('temperature-deviations.bulk-export-pdf');
+                        $this->startPdfExport(TemperaturePdfExport::DEVIATION, $records->pluck('id')->toArray());
                     }),
             ])
                 ->label('Export')

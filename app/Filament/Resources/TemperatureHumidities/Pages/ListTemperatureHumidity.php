@@ -4,9 +4,11 @@ namespace App\Filament\Resources\TemperatureHumidities\Pages;
 
 use App\Exports\AllLocationsTemperatureHumidityExport;
 use App\Exports\TemperatureHumidityExport;
+use App\Filament\Concerns\StartsPdfExport;
 use App\Filament\Resources\TemperatureHumidities\TemperatureHumidityResource;
 use App\Models\Location;
 use App\Models\Room;
+use App\Support\TemperaturePdfExport;
 use App\Models\TemperatureHumidity;
 use Carbon\Carbon;
 use Filament\Actions\Action;
@@ -21,6 +23,8 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ListTemperatureHumidity extends ListRecords
 {
+    use StartsPdfExport;
+
     protected static string $resource = TemperatureHumidityResource::class;
 
     protected static ?string $title = 'All Temperature & Humidity';
@@ -246,11 +250,7 @@ class ListTemperatureHumidity extends ListRecords
                             return;
                         }
 
-                        // Store the records in session for PDF export
-                        $ids = $records->pluck('id')->toArray();
-                        session(['export_ids' => $ids]);
-
-                        return redirect()->route('temperature-humidities.bulk-export');
+                        $this->startPdfExport(TemperaturePdfExport::HUMIDITY, $records->pluck('id')->toArray());
                     }),
             ])
                 ->label('Export')

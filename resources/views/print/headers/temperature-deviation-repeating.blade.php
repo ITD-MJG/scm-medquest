@@ -7,9 +7,9 @@
         <div style="flex: 1; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; text-transform: uppercase;">Monitoring Temperature Deviations</div>
     </div>
     <div style="width: 25%; padding: 2px 4px;">
-        <div>Doc. No&ensp;: MJG-FOR-SCM.02-002-01</div>
-        <div>Effective Date&ensp;: 11 JUN 2023</div>
-        <div>Revision No.&ensp;: 09</div>
-        <div>Page No.&ensp;: <span class="pageNumber"></span> of <span class="totalPages"></span></div>
+        <div style="display: flex;"><span style="width: 72px; flex: none;">Doc. No</span><span>: MJG-FOR-SCM.02-002-01</span></div>
+        <div style="display: flex;"><span style="width: 72px; flex: none;">Effective Date</span><span>: 11 JUN 2023</span></div>
+        <div style="display: flex;"><span style="width: 72px; flex: none;">Revision No.</span><span>: 09</span></div>
+        <div style="display: flex;"><span style="width: 72px; flex: none;">Page No.</span><span>: <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>
     </div>
 </div>

@@ -3,12 +3,11 @@
 namespace App\Filament\Resources\Products\Pages;
 
 use App\Filament\Resources\Products\ProductResource;
-use App\Services\Sap\ProductImportService;
+use App\Jobs\ImportSapProductsJob;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
-use Throwable;
 
 class ListProduct extends ListRecords
 {
@@ -23,32 +22,22 @@ class ListProduct extends ListRecords
                 ->requiresConfirmation()
                 ->modalDescription('Import products and principals from the active SAP HANA connection. Existing manual products are kept unless forced.')
                 ->action(function (): void {
-                    try {
-                        $result = app(ProductImportService::class)->importProducts();
-                    } catch (Throwable $e) {
-                        Notification::make()
-                            ->danger()
-                            ->title('SAP import failed')
-                            ->body($e->getMessage())
-                            ->send();
-
-                        return;
-                    }
-
-                    if ($result->isEmpty()) {
+                    if (! config('sap.enabled')) {
                         Notification::make()
                             ->warning()
-                            ->title('Nothing imported')
-                            ->body('SAP import is disabled or returned no rows.')
+                            ->title('SAP import is disabled')
+                            ->body('Set SAP_IMPORT_ENABLED=true to pull from SAP.')
                             ->send();
 
                         return;
                     }
 
+                    ImportSapProductsJob::dispatch();
+
                     Notification::make()
-                        ->success()
-                        ->title('SAP import finished')
-                        ->body("{$result->created} created, {$result->updated} updated, {$result->skipped} skipped.")
+                        ->info()
+                        ->title('SAP import started')
+                        ->body('Products are importing in the background and may take a few minutes. Refresh this page to see them.')
                         ->send();
                 }),
             CreateAction::make(),

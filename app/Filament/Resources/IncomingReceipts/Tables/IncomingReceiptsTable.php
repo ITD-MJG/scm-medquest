@@ -35,6 +35,11 @@ class IncomingReceiptsTable
                     ->label('Receipt Date')
                     ->date()
                     ->sortable(),
+                TextColumn::make('lines_count')
+                    ->label('Products')
+                    ->counts('lines')
+                    ->sortable()
+                    ->alignCenter(),
                 TextColumn::make('incoming_type')
                     ->label('Incoming Type')
                     ->badge()

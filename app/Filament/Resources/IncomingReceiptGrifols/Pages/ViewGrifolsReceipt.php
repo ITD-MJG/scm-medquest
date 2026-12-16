@@ -145,7 +145,8 @@ class ViewGrifolsReceipt extends ViewRecord
                         TextEntry::make('receipt_total')
                             ->label('Receipt Total')
                             ->formatStateUsing(fn ($state) => $state ?? '-'),
-                    ]),
+                    ])
+                    ->columnSpanFull(),
 
                 Section::make('Sign-offs')
                     ->schema([
@@ -158,7 +159,8 @@ class ViewGrifolsReceipt extends ViewRecord
                             ])
                             ->columns(3)
                             ->visible(fn ($record): bool => $record->signoffs()->exists()),
-                    ]),
+                    ])
+                    ->columnSpanFull(),
             ]);
     }
 }

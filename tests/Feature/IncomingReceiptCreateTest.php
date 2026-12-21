@@ -107,6 +107,24 @@ it('resolves the product from the line internal code', function () {
         ->and(IncomingReceiptLine::first()->product_description)->toBe($product->description);
 });
 
+it('allows line items to be collapsed', function () {
+    $html = Livewire::test(CreateIncomingReceipt::class)->html();
+
+    expect($html)->toContain('fi-collapsible');
+});
+
+it('uses the product description as the line item title', function () {
+    $product = Product::factory()->create([
+        'description' => 'Amoxicillin 500mg',
+    ]);
+
+    $html = Livewire::test(CreateIncomingReceipt::class)
+        ->fillForm(receiptPayload($this->location, $product))
+        ->html();
+
+    expect($html)->toMatch('/fi-fo-repeater-item-header-label.*?>\s*Amoxicillin 500mg\s*</s');
+});
+
 it('persists the line locater', function () {
     $product = Product::factory()->create();
     $payload = receiptPayload($this->location, $product);

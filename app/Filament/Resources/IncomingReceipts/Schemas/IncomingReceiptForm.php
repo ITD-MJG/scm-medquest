@@ -169,6 +169,10 @@ class IncomingReceiptForm
         $repeater = Repeater::make('lines')
             ->label('Line Items')
             ->reorderable()
+            ->collapsible()
+            ->itemLabel(fn (array $state): ?string => filled($state['product_description'] ?? null)
+                ? (string) $state['product_description']
+                : null)
             ->minItems(1)
             ->addActionLabel('Add line')
             ->schema([

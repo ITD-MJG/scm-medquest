@@ -65,64 +65,67 @@ $renderGroups = isset($groupedTempHumidity) && $groupedTempHumidity->count() > 0
             @php
                 $firstRecord = $roomRecords->first();
             @endphp
-            {{-- Header Section --}}
-            <div class="container-fluid mb-2">
-                <div class="row mb-1" id="temperature-range">
-                    <div class="col-7 pe-0 border border-black border-end-0 py-1">
-                        <p class="mb-0 fw-bold ps-1" style="font-size: 12px;">Acceptable Temperature Range:</p>
-                        <div class="row">
-                            <div class="col-6">
-                                <p class="mb-0" style="font-size: 11px;">a.&ensp;Ambient storage temp (<i>suhu kamar</i>)</p>
-                                <p class="mb-0" style="font-size: 11px;">b.&ensp;Cold storage temp (<i>suhu dingin</i>)</p>
-                                <p class="mb-0" style="font-size: 11px;">c.&ensp;Frozen storage temp (<i>suhu beku</i>)</p>
-                            </div>
-                            <div class="col-6">
-                                <p class="mb-0" style="font-size: 11px;">:&emsp;15°C to 30°C or 15°C to 25°C</p>
-                                <p class="mb-0" style="font-size: 11px;">:&emsp;2°C to 8°C</p>
-                                <p class="mb-0" style="font-size: 11px;">:&emsp;-35°C to -15°C or -25°C to -10°C</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-5 pe-0 border border-black py-1">
-                        <p class="mb-0 fw-bold ps-1" style="font-size: 12px;">Acceptable Humidity Range:</p>
-                        <div class="row">
-                            <div class="col-4">
-                                <p class="mb-0" style="font-size: 11px;">d.&ensp;Humidity (RH)</p>
-                            </div>
-                            <div class="col-8">
-                                <p class="mb-0" style="font-size: 11px;">:&emsp;30% to 90%</p>
-                            </div>
-                        </div>
-                        <p class="mb-0" style="font-size: 10px;">Note:&emsp;<b>Humidity for Freezer and Refrigerator are not monitored.</b> so it
-                            can be filled with "N/A" (Not Applicable)</p>
-                    </div>
-                </div>
-
-                <div class="row mb-1" id="detail">
-                    <div class="col-7 pe-0 border border-black border-end-0 py-1">
-                        <div class="row">
-                            <div class="col-3">
-                                <p class="mb-0" style="font-size: 12px;">Period</p>
-                                <p class="mb-0" style="font-size: 12px;">Location / Serial No.</p>
-                                <p class="mb-0" style="font-size: 12px;">Observed Temp</p>
-                            </div>
-                            <div class="col-9">
-                                <p class="mb-0 text-uppercase" style="font-size: 12px;">:&emsp;{{ \Carbon\Carbon::parse($firstRecord->period)->format('M Y') }}</p>
-                                <p class="mb-0" style="font-size: 12px;">:&emsp;{{ ($firstRecord->room->room_name ?? '-') . ' ' . ($firstRecord->location->location_name ?? '-') }} / {{ $firstRecord->serialNumber->serial_number ?? '-' }}</p>
-                                <p class="mb-0" style="font-size: 12px;">:&emsp;{{ $firstRecord->roomTemperature->temperature_start ?? '-' }}°C to {{ $firstRecord->roomTemperature->temperature_end ?? '-' }}°C</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-5 pe-0 border border-black py-1">
-                        <p class="mb-0" style="font-size: 11px;">*) Initial name and date (<i>Inisial nama dan tanggal</i>)</p>
-                    </div>
-                </div>
-            </div>
-
             {{-- Table Section --}}
             <div class="container-fluid px-0">
                 <table class="table table-bordered">
                     <thead>
+                        <tr>
+                            <th colspan="35" style="padding: 0; border: none !important; background-color: white; font-weight: normal; text-align: left; vertical-align: top;">
+                                {{-- Header Section --}}
+                                <div class="container-fluid mb-2">
+                                    <div class="row mb-1" id="temperature-range">
+                                        <div class="col-7 pe-0 border border-black border-end-0 py-1">
+                                            <p class="mb-0 fw-bold ps-1" style="font-size: 12px;">Acceptable Temperature Range:</p>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <p class="mb-0" style="font-size: 11px;">a.&ensp;Ambient storage temp (<i>suhu kamar</i>)</p>
+                                                    <p class="mb-0" style="font-size: 11px;">b.&ensp;Cold storage temp (<i>suhu dingin</i>)</p>
+                                                    <p class="mb-0" style="font-size: 11px;">c.&ensp;Frozen storage temp (<i>suhu beku</i>)</p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <p class="mb-0" style="font-size: 11px;">:&emsp;15°C to 30°C or 15°C to 25°C</p>
+                                                    <p class="mb-0" style="font-size: 11px;">:&emsp;2°C to 8°C</p>
+                                                    <p class="mb-0" style="font-size: 11px;">:&emsp;-35°C to -15°C or -25°C to -10°C</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-5 pe-0 border border-black py-1">
+                                            <p class="mb-0 fw-bold ps-1" style="font-size: 12px;">Acceptable Humidity Range:</p>
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <p class="mb-0" style="font-size: 11px;">d.&ensp;Humidity (RH)</p>
+                                                </div>
+                                                <div class="col-8">
+                                                    <p class="mb-0" style="font-size: 11px;">:&emsp;30% to 90%</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-0" style="font-size: 10px;">Note:&emsp;<b>Humidity for Freezer and Refrigerator are not monitored.</b> so it
+                                                can be filled with "N/A" (Not Applicable)</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-1" id="detail">
+                                        <div class="col-7 pe-0 border border-black border-end-0 py-1">
+                                            <div class="row">
+                                                <div class="col-3">
+                                                    <p class="mb-0" style="font-size: 12px;">Period</p>
+                                                    <p class="mb-0" style="font-size: 12px;">Location / Serial No.</p>
+                                                    <p class="mb-0" style="font-size: 12px;">Observed Temp</p>
+                                                </div>
+                                                <div class="col-9">
+                                                    <p class="mb-0 text-uppercase" style="font-size: 12px;">:&emsp;{{ \Carbon\Carbon::parse($firstRecord->period)->format('M Y') }}</p>
+                                                    <p class="mb-0" style="font-size: 12px;">:&emsp;{{ ($firstRecord->room->room_name ?? '-') . ' ' . ($firstRecord->location->location_name ?? '-') }} / {{ $firstRecord->serialNumber->serial_number ?? '-' }}</p>
+                                                    <p class="mb-0" style="font-size: 12px;">:&emsp;{{ $firstRecord->roomTemperature->temperature_start ?? '-' }}°C to {{ $firstRecord->roomTemperature->temperature_end ?? '-' }}°C</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-5 pe-0 border border-black py-1">
+                                            <p class="mb-0" style="font-size: 11px;">*) Initial name and date (<i>Inisial nama dan tanggal</i>)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
                         <tr class="bg-light">
                             <th rowspan="2" class="text-center align-middle" style="width: 30px">Date</th>
                             @foreach(['0200', '0500', '0800', '1100', '1400', '1700', '2000', '2300'] as $time)

@@ -189,7 +189,7 @@ class IncomingReceiptForm
             ->minItems(1)
             ->addActionLabel('Add line')
             ->schema([
-                Grid::make(6)
+                Grid::make(7)
                     ->schema([
                         Hidden::make('product_id')
                             ->required(),
@@ -210,6 +210,8 @@ class IncomingReceiptForm
                         TextInput::make('product_description')
                             ->label('Product Description')
                             ->readOnly(),
+                        TextInput::make('project_code')
+                            ->label('Project Code'),
                         TextInput::make('lot_no')
                             ->label('Lot/Batch/Serial No.'),
                         DatePicker::make('expiry_date')

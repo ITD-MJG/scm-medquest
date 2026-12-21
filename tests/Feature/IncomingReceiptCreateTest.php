@@ -156,6 +156,19 @@ it('persists the line locater', function () {
     expect(IncomingReceiptLine::first()->locater)->toBe('RACK-A-01');
 });
 
+it('persists the line project code', function () {
+    $product = Product::factory()->create();
+    $payload = receiptPayload($this->location, $product);
+    $payload['lines'][0]['project_code'] = 'PRJ-001';
+
+    Livewire::test(CreateIncomingReceipt::class)
+        ->fillForm($payload)
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(IncomingReceiptLine::first()->project_code)->toBe('PRJ-001');
+});
+
 it('does not issue a number when the receipt fails validation', function () {
     Livewire::test(CreateIncomingReceipt::class)
         ->fillForm(receiptPayload($this->location, Product::factory()->create(), ['lines' => [], 'receipt_date' => null]))

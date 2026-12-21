@@ -81,6 +81,7 @@ class CreateIncomingReceipt extends CreateRecord
                     'line_no' => $i + 1,
                     'internal_code' => $product?->internal_code ?? $line['internal_code'],
                     'product_description' => $product?->description,
+                    'project_code' => $line['project_code'] ?? null,
                     'lot_no' => $line['lot_no'],
                     'expiry_date' => $line['expiry_date'] ?: null,
                     'quantity' => $line['quantity'],

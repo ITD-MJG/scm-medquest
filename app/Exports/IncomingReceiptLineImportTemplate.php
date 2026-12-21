@@ -21,6 +21,7 @@ class IncomingReceiptLineImportTemplate implements FromCollection, ShouldAutoSiz
         return [
             'Internal Code',
             'Product Description',
+            'Project Code',
             'Lot/Batch/Serial No.',
             'Expiry Date',
             'Quantity',

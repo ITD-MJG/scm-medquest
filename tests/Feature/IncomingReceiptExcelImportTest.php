@@ -52,6 +52,7 @@ it('provides a template with the current line item structure', function () {
     expect($export->headings())->toBe([
         'Internal Code',
         'Product Description',
+        'Project Code',
         'Lot/Batch/Serial No.',
         'Expiry Date',
         'Quantity',
@@ -99,6 +100,7 @@ it('resolves imported lines from internal codes and product master data', functi
         [
             'Internal Code',
             'Product Description',
+            'Project Code',
             'Lot/Batch/Serial No.',
             'Expiry Date',
             'Quantity',
@@ -114,6 +116,7 @@ it('resolves imported lines from internal codes and product master data', functi
         [
             'SKU-A',
             'Ignored spreadsheet description',
+            'PRJ-A',
             'LOT-A',
             '2027-01-31',
             '12',
@@ -129,6 +132,7 @@ it('resolves imported lines from internal codes and product master data', functi
         [
             'SKU-B',
             '',
+            'PRJ-B',
             'LOT-B',
             '2027-02-28',
             5,
@@ -156,6 +160,7 @@ it('resolves imported lines from internal codes and product master data', functi
             'product_id' => $productA->id,
             'internal_code' => 'SKU-A',
             'product_description' => 'Product A Description',
+            'project_code' => 'PRJ-A',
             'uom' => 'BOX',
             'lot_no' => 'LOT-A',
             'expiry_date' => '2027-01-31',
@@ -169,6 +174,7 @@ it('resolves imported lines from internal codes and product master data', functi
             'product_id' => $productB->id,
             'internal_code' => 'SKU-B',
             'product_description' => 'Product B Description',
+            'project_code' => 'PRJ-B',
             'uom' => 'PCS',
             'lot_no' => 'LOT-B',
             'expiry_date' => '2027-02-28',

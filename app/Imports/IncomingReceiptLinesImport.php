@@ -16,6 +16,7 @@ class IncomingReceiptLinesImport
     protected const HEADER_ALIASES = [
         'internal_code' => 'internal_code',
         'product_description' => 'product_description',
+        'project_code' => 'project_code',
         'lot_batch_serial_no' => 'lot_no',
         'lotbatchserial_no' => 'lot_no',
         'lot_no' => 'lot_no',
@@ -198,6 +199,7 @@ class IncomingReceiptLinesImport
                 'product_description' => filled($product->description)
                     ? $product->description
                     : $this->stringValue($cell('product_description')),
+                'project_code' => $this->stringValue($cell('project_code')),
                 'lot_no' => $this->stringValue($cell('lot_no')),
                 'expiry_date' => $expiryDate,
                 'quantity' => $quantity,

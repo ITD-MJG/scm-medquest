@@ -3,11 +3,14 @@
 ?><?php
 
 use App\Http\Controllers\Auth\LogoutController;
+use App\Jobs\ExportTemperaturePdf;
 use App\Mail\TemperatureHumidityBulkNotification;
 use App\Models\IncomingReceipt;
 use App\Support\BrowserPdf;
 use App\Traits\HasLocationBasedAccess;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 // Redirect root to dashboard
 Route::get('/', fn () => redirect(filament()->getHomeUrl()));
@@ -56,6 +59,17 @@ Route::get('/incoming-receipts-grifols/{record}/print', function (IncomingReceip
         ->header('Content-Type', 'application/pdf')
         ->header('Content-Disposition', 'inline; filename="IncomingReceiptGrifols_'.$filename.'.pdf"');
 })->name('incoming-receipts-grifols.print')->middleware(['auth']);
+
+Route::get('/pdf/exports/{token}', function (string $token) {
+    $state = Cache::get(ExportTemperaturePdf::CACHE_PREFIX.$token);
+
+    abort_if(($state['status'] ?? null) !== 'ready' || ($state['user_id'] ?? null) !== auth()->id(), 404);
+    abort_unless(Storage::disk(ExportTemperaturePdf::DISK)->exists($state['path']), 404);
+
+    return response(Storage::disk(ExportTemperaturePdf::DISK)->get($state['path']), 200)
+        ->header('Content-Type', 'application/pdf')
+        ->header('Content-Disposition', 'inline; filename="'.addslashes($state['filename']).'"');
+})->name('pdf-exports.preview')->middleware(['auth']);
 
 // Custom logout routes
 Route::post('/logout/403', [LogoutController::class, 'logoutFrom403'])->name('logout.403');

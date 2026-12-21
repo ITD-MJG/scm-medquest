@@ -30,7 +30,7 @@ trait StartsPdfExport
         Notification::make()
             ->info()
             ->title('Export started')
-            ->body('Your PDF is being generated in the background. A download dialog will appear when it is ready.')
+            ->body('Your PDF is being generated in the background. A preview will appear when it is ready.')
             ->send();
     }
 }

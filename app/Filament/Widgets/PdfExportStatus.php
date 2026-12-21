@@ -10,14 +10,14 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Widgets\Widget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 
 /**
  * Invisible widget on the export list pages: polls while a background PDF
- * export is pending and opens a download dialog once it is ready.
+ * export is pending and opens a preview dialog once it is ready.
  */
 class PdfExportStatus extends Widget implements HasActions, HasSchemas
 {
@@ -65,40 +65,27 @@ class PdfExportStatus extends Widget implements HasActions, HasSchemas
             }
 
             $this->readyToken = $token;
-            $this->mountAction('download');
+            $this->mountAction('preview');
 
             return;
         }
     }
 
-    public function downloadAction(): Action
+    public function previewAction(): Action
     {
         $state = $this->readyToken ? Cache::get(ExportTemperaturePdf::CACHE_PREFIX.$this->readyToken) : null;
 
-        return Action::make('download')
-            ->modalHeading('Export ready')
+        return Action::make('preview')
+            ->modalHeading('Preview PDF')
             ->modalDescription($state
-                ? new HtmlString('<span style="overflow-wrap: anywhere;">'.e($state['filename']).'</span> has finished generating.')
+                ? new HtmlString('<span style="overflow-wrap: anywhere;">'.e($state['filename']).'</span>')
                 : 'This export is no longer available.')
-            ->modalWidth('md')
-            ->modalSubmitActionLabel('Download')
-            ->modalCancelActionLabel('Close')
-            ->icon('heroicon-o-arrow-down-tray')
-            ->action(function () {
-                $token = $this->readyToken;
-                $state = $token ? Cache::pull(ExportTemperaturePdf::CACHE_PREFIX.$token) : null;
-                $this->readyToken = null;
-
-                if (! $state || ! Storage::disk(ExportTemperaturePdf::DISK)->exists($state['path'])) {
-                    Notification::make()->warning()->title('Export no longer available')->send();
-
-                    return null;
-                }
-
-                return response()
-                    ->download(Storage::disk(ExportTemperaturePdf::DISK)->path($state['path']), $state['filename'], ['Content-Type' => 'application/pdf'])
-                    ->deleteFileAfterSend();
-            });
+            ->modalContent($state ? fn (): View => view('filament.modals.pdf-preview', [
+                'url' => route('pdf-exports.preview', ['token' => $this->readyToken]),
+            ]) : null)
+            ->modalWidth('7xl')
+            ->modalSubmitAction(false)
+            ->modalCancelActionLabel('Close');
     }
 
     private function forget(string $token): void

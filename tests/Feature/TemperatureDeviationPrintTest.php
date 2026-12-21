@@ -33,4 +33,19 @@ test('temperature deviation print view has new columns', function () {
         ->toContain('Acknowledged by')
         ->toContain('John Reviewer')
         ->toContain('Jane Acknowledger');
+
+    $firstTheadStart = strpos($view, '<thead>');
+    $firstTheadEnd = strpos($view, '</thead>');
+    $firstThead = substr($view, $firstTheadStart, $firstTheadEnd - $firstTheadStart);
+
+    $secondTheadStart = strpos($view, '<thead>', $firstTheadEnd);
+    $secondTheadEnd = strpos($view, '</thead>', $secondTheadStart);
+    $secondThead = substr($view, $secondTheadStart, $secondTheadEnd - $secondTheadStart);
+
+    expect($view)->toContain('repeating-header-table')
+        ->and($firstThead)->toContain('Annexure of the Temperature')
+        ->toContain('Storage temp standard')
+        ->toContain('Reason of deviations');
+    expect($secondThead)->toContain('Temperature deviation')
+        ->toContain('Risk analysis');
 });

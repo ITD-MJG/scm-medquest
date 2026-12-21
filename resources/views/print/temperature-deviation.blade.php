@@ -33,6 +33,24 @@
             display: table-header-group;
         }
 
+        .repeating-header-table > * > tr,
+        .repeating-header-table > thead > tr > th,
+        .repeating-header-table > tbody > tr > td {
+            border: none !important;
+        }
+
+        .repeating-header-table > thead > tr > th,
+        .repeating-header-table > tbody > tr > td {
+            padding: 0;
+            background-color: white;
+        }
+
+        .repeating-header-table > thead > tr > th {
+            font-weight: normal;
+            text-align: left;
+            vertical-align: top;
+        }
+
         .room-section {
             page-break-after: always;
             position: relative;
@@ -100,11 +118,17 @@ $renderGroups =
 
     @forelse($renderGroups as $roomId => $roomDeviations)
             <div class="room-section">
-                {{-- Header Section --}}
                 @php
         $firstDeviation = $roomDeviations->first();
                 @endphp
-                <div class="container-fluid mb-2 header-section">
+                {{-- Table Section --}}
+                <div class="container-fluid px-0">
+                    <table class="table repeating-header-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    {{-- Header Section --}}
+                                    <div class="container-fluid mb-2 header-section">
                     <div class="row mb-2">
                         <div class="col-12 border border-black py-1">
                             <p class="mb-0 fw-bold text-center" style="font-size: 14px">Annexure of the Temperature and
@@ -170,12 +194,15 @@ $renderGroups =
                                 Penyimpangan Suhu Laporkan Segera ke Quality Assurance (QA)</p>
                         </div>
                     </div>
-                </div>
-
-                {{-- Table Section --}}
-                <div class="container-fluid px-0">
-                    <table class="table table-bordered">
-                        <thead>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <table class="table table-bordered">
+                                        <thead>
                         <tr class="bg-light">
                             <th class="text-center align-middle col-no">No</th>
                             <th class="text-center col-date" style="font-size: 11px">Date<br>(<i>Tanggal</i>)</th>
@@ -186,7 +213,7 @@ $renderGroups =
                                 deviation<br>(<i>Lamanya penyimpangan suhu</i>)<br>(Menit)</th>
                             <th class="text-center col-reason" style="font-size: 11px">Reason of the deviations *<br>(<i>Alasan
                                     penyimpangan</i>) *</th>
-                            <th class="text-center col-pic" style="font-size: 11px">PIC **<br>(<i>SCM</i>)</th>
+                            <th class="text-center col-pic" style="font-size: 9px">PIC **<br>(<i>SCM</i>)</th>
                             <th class="text-center col-risk" style="font-size: 11px">Risk analysis of impact
                                 deviation<br>(<i>Analisis risiko dari dampak penyimpangan</i>)</th>
                             <th class="text-center col-analyzed" style="font-size: 11px">Analyzed by **<br>(<i>QA</i>)</th>
@@ -204,11 +231,11 @@ $renderGroups =
                                     <td class="text-center">{{ isset($record->temperature_deviation) ? $record->temperature_deviation.'°C' : 'N/A' }}</td>
                                     <td class="text-center">{{ $record->length_temperature_deviation ?? 'N/A' }}</td>
                                     <td class="text-center">{{ $record->deviation_reason ?? 'N/A' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->pic ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 8px">{{ $record->pic ?? 'N/A' }}</td>
                                     <td class="text-center">{{ $record->risk_analysis ?? 'N/A' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->analyzer_pic ?? 'N/A' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->reviewed_by ?? 'N/A' }}</td>
-                                    <td class="text-center" style="font-size: 10px">{{ $record->acknowledged_by ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 8px">{{ $record->analyzer_pic ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 8px">{{ $record->reviewed_by ?? 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 8px">{{ $record->acknowledged_by ?? 'N/A' }}</td>
                                 </tr>
                             @endforeach
     
@@ -225,14 +252,18 @@ $renderGroups =
                                     <td>&nbsp;</td>
                                     <td>&nbsp;</td>
                                     <td>&nbsp;</td>
-                                    <td style="font-size: 10px">&nbsp;</td>
+                                    <td style="font-size: 8px">&nbsp;</td>
                                     <td>&nbsp;</td>
-                                    <td style="font-size: 10px">&nbsp;</td>
-                                    <td style="font-size: 10px">&nbsp;</td>
-                                    <td style="font-size: 10px">&nbsp;</td>
+                                    <td style="font-size: 8px">&nbsp;</td>
+                                    <td style="font-size: 8px">&nbsp;</td>
+                                    <td style="font-size: 8px">&nbsp;</td>
                                 </tr>
                             @endfor
-                        </tbody>                    
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>

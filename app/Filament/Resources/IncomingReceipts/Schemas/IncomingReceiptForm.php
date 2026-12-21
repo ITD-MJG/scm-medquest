@@ -10,8 +10,6 @@ use App\Models\Department;
 use App\Models\Product;
 use App\Models\Room;
 use App\Models\User;
-use Filament\Actions\Action;
-use Illuminate\Support\Arr;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
@@ -153,46 +151,6 @@ class IncomingReceiptForm
                     ->reorderable()
                     ->minItems(1)
                     ->addActionLabel('Add line')
-                    ->extraItemActions([
-                        Action::make('registrationLabel')
-                            ->label('Registration Label')
-                            ->icon('heroicon-o-pencil-square')
-                            ->fillForm(fn (Repeater $component, array $arguments) => Arr::only(
-                                $component->getRawItemState($arguments['item']),
-                                ['registration_label_no', 'registration_label_qa_by'],
-                            ))
-                            ->form([
-                                TextInput::make('registration_label_no')
-                                    ->label('Registration Label No.'),
-                                Select::make('registration_label_qa_by')
-                                    ->label('QA By')
-                                    ->options(fn () => User::query()->orderBy('name')->pluck('name', 'id'))
-                                    ->searchable(),
-                            ])
-                            ->action(function (array $data, Repeater $component, array $arguments): void {
-                                $state = $component->getState();
-                                $state[$arguments['item']] = array_merge($state[$arguments['item']] ?? [], $data);
-                                $component->state($state);
-                            }),
-                        Action::make('functionTest')
-                            ->label('Function Test')
-                            ->icon('heroicon-o-beaker')
-                            ->fillForm(fn (Repeater $component, array $arguments) => Arr::only(
-                                $component->getRawItemState($arguments['item']),
-                                ['function_test_result', 'function_test_by'],
-                            ))
-                            ->form([
-                                TextInput::make('function_test_result')
-                                    ->label('Function Test Result'),
-                                TextInput::make('function_test_by')
-                                    ->label('Test By'),
-                            ])
-                            ->action(function (array $data, Repeater $component, array $arguments): void {
-                                $state = $component->getState();
-                                $state[$arguments['item']] = array_merge($state[$arguments['item']] ?? [], $data);
-                                $component->state($state);
-                            }),
-                    ])
                     ->schema([
                         Grid::make(6)
                             ->schema([
@@ -240,6 +198,24 @@ class IncomingReceiptForm
                                         ->pluck('room_name', 'id'))
                                     ->searchable(),
                             ]),
+                        Section::make('Registration Label')
+                            ->schema([
+                                TextInput::make('registration_label_no')
+                                    ->label('Registration Label No.'),
+                                Select::make('registration_label_qa_by')
+                                    ->label('QA By')
+                                    ->options(fn () => User::query()->orderBy('name')->pluck('name', 'id'))
+                                    ->searchable(),
+                            ])
+                            ->columns(2),
+                        Section::make('Function Test')
+                            ->schema([
+                                TextInput::make('function_test_result')
+                                    ->label('Function Test Result'),
+                                TextInput::make('function_test_by')
+                                    ->label('Test By'),
+                            ])
+                            ->columns(2),
                     ]),
             ])
             ->columns(1);

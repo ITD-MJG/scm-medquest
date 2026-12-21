@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\IncomingReceipts\Tables;
 
+use App\Enums\IncomingType;
+use App\Enums\ProductStatus;
 use App\Models\IncomingReceipt;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -9,6 +11,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 
@@ -61,6 +64,14 @@ class IncomingReceiptsTable
                 TextColumn::make('product_status')
                     ->label('Product Status')
                     ->badge(),
+            ])
+            ->filters([
+                SelectFilter::make('incoming_type')
+                    ->label('Incoming Type')
+                    ->options(collect(IncomingType::cases())->mapWithKeys(fn ($c) => [$c->value => $c->label()])),
+                SelectFilter::make('product_status')
+                    ->label('Product Status')
+                    ->options(collect(ProductStatus::cases())->mapWithKeys(fn ($c) => [$c->value => $c->label()])),
             ])
             ->recordActions([
                 ViewAction::make(),

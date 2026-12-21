@@ -13,6 +13,7 @@ use App\Models\User;
 use Filament\Actions\Action;
 use Illuminate\Support\Arr;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Repeater;
@@ -195,25 +196,24 @@ class IncomingReceiptForm
                     ->schema([
                         Grid::make(6)
                             ->schema([
-                                Select::make('product_id')
-                                    ->label('Product')
-                                    ->options(fn () => Product::query()->orderBy('description')->pluck('description', 'id'))
-                                    ->searchable()
-                                    ->live()
-                                    ->required()
-                                    ->afterStateUpdated(function ($state, $set) {
-                                        if (! $state) {
-                                            $set('internal_code', null);
-                                            $set('uom', null);
-
-                                            return;
-                                        }
-                                        $product = Product::find($state);
-                                        $set('internal_code', $product?->internal_code);
-                                        $set('uom', $product?->uom);
-                                    }),
+                                Hidden::make('product_id')
+                                    ->required(),
                                 TextInput::make('internal_code')
                                     ->label('Internal Code')
+                                    ->required()
+                                    ->rule('exists:products,internal_code')
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(function ($state, $set) {
+                                        $product = filled($state)
+                                            ? Product::query()->where('internal_code', $state)->first()
+                                            : null;
+
+                                        $set('product_id', $product?->id);
+                                        $set('product_description', $product?->description);
+                                        $set('uom', $product?->uom);
+                                    }),
+                                TextInput::make('product_description')
+                                    ->label('Product Description')
                                     ->readOnly(),
                                 TextInput::make('lot_no')
                                     ->label('Lot/Batch/Serial No.'),

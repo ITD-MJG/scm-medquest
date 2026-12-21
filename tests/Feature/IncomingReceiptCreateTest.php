@@ -90,6 +90,23 @@ it('rejects a receipt with no line items', function () {
     expect(IncomingReceipt::count())->toBe(0);
 });
 
+it('resolves the product from the line internal code', function () {
+    $product = Product::factory()->create();
+    $other = Product::factory()->create();
+
+    $payload = receiptPayload($this->location, $product);
+    $payload['lines'][0]['product_id'] = $other->id;
+
+    Livewire::test(CreateIncomingReceipt::class)
+        ->fillForm($payload)
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(Batch::first()->product_id)->toBe($product->id)
+        ->and(IncomingReceiptLine::first()->internal_code)->toBe($product->internal_code)
+        ->and(IncomingReceiptLine::first()->product_description)->toBe($product->description);
+});
+
 it('does not issue a number when the receipt fails validation', function () {
     Livewire::test(CreateIncomingReceipt::class)
         ->fillForm(receiptPayload($this->location, Product::factory()->create(), ['lines' => [], 'receipt_date' => null]))

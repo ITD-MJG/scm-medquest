@@ -50,9 +50,10 @@ class CreateIncomingReceipt extends CreateRecord
             ]);
 
             foreach ($data['lines'] ?? [] as $i => $line) {
+                $product = Product::query()->where('internal_code', $line['internal_code'])->first();
                 $resolver = app(BatchResolver::class);
                 $args = [
-                    Product::find($line['product_id']),
+                    $product,
                     $line['lot_no'],
                     $line['expiry_date'] ?: null,
                     (float) $line['quantity'],
@@ -78,8 +79,8 @@ class CreateIncomingReceipt extends CreateRecord
                 $receipt->lines()->create([
                     'batch_id' => $batch->id,
                     'line_no' => $i + 1,
-                    'internal_code' => $line['internal_code'],
-                    'product_description' => Product::find($line['product_id'])?->description,
+                    'internal_code' => $product?->internal_code ?? $line['internal_code'],
+                    'product_description' => $product?->description,
                     'lot_no' => $line['lot_no'],
                     'expiry_date' => $line['expiry_date'] ?: null,
                     'quantity' => $line['quantity'],

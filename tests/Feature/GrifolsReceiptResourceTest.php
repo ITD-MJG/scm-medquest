@@ -70,6 +70,24 @@ it('creates a grifols receipt with typed receipt_no and auto-signs received_by',
         ->and($signoff->user_id)->toBe($this->officer->id);
 });
 
+it('restricts measured by device fields to QA staff', function () {
+    Livewire::test(CreateGrifolsReceipt::class)
+        ->assertFormFieldDisabled('measured_by_device')
+        ->assertFormFieldReadOnly('product_temp_result')
+        ->assertFormFieldReadOnly('product_temp_record_ref');
+});
+
+it('allows QA staff to edit measured by device fields', function () {
+    $qaStaff = User::factory()->create(['location_id' => $this->location->id])
+        ->assignRole('QA Staff');
+    $this->actingAs($qaStaff);
+
+    Livewire::test(CreateGrifolsReceipt::class)
+        ->assertFormFieldEnabled('measured_by_device')
+        ->assertFormFieldExists('product_temp_result', fn ($field) => ! $field->isReadOnly())
+        ->assertFormFieldExists('product_temp_record_ref', fn ($field) => ! $field->isReadOnly());
+});
+
 it('rejects a duplicate grifols receipt_no', function () {
     $product = Product::factory()->create();
 

@@ -114,14 +114,17 @@ class IncomingReceiptForm
                                     ->columns(2)
                                     ->required(),
                                 Toggle::make('measured_by_device')
-                                    ->label('Measured by Device')
-                                    ->live(),
+                                    ->label('Measured by Device (filled by QA)')
+                                    ->live()
+                                    ->disabled(fn () => ! self::canEditMeasuredByDeviceFields()),
                                 TextInput::make('product_temp_result')
                                     ->label('Product Temp. Result')
                                     ->numeric()
+                                    ->readOnly(fn () => ! self::canEditMeasuredByDeviceFields())
                                     ->visible(fn (Get $get) => (bool) $get('measured_by_device')),
                                 TextInput::make('product_temp_record_ref')
                                     ->label('Product Temp. Record Ref.')
+                                    ->readOnly(fn () => ! self::canEditMeasuredByDeviceFields())
                                     ->visible(fn (Get $get) => (bool) $get('measured_by_device')),
                                 Radio::make('storage_requirement')
                                     ->label('Storage Requirement')
@@ -162,6 +165,16 @@ class IncomingReceiptForm
                 self::lineItemsRepeater(),
             ])
             ->columns(1);
+    }
+
+    protected static function canEditMeasuredByDeviceFields(): bool
+    {
+        return Auth::user()?->hasRole('QA Staff') ?? false;
+    }
+
+    protected static function canEditFunctionTestFields(): bool
+    {
+        return Auth::user()?->hasRole(['QA Staff', 'TSS']) ?? false;
     }
 
     protected static function lineItemsRepeater(): Repeater
@@ -226,7 +239,7 @@ class IncomingReceiptForm
                     ]),
                 Grid::make(2)
                     ->schema([
-                        Section::make('Registration Label')
+                        Section::make('Registration Label (filled by SCM, checked by QA)')
                             ->schema([
                                 TextInput::make('registration_label_no')
                                     ->label('Registration Label No.'),
@@ -237,14 +250,14 @@ class IncomingReceiptForm
                                     ->dehydrateStateUsing(fn ($state) => $state ? Auth::id() : null),
                             ])
                             ->columns(2),
-                        Section::make('Function Test')
+                        Section::make('Function Test (filled by TSS)')
                             ->schema([
                                 TextInput::make('function_test_result')
                                     ->label('Function Test Result')
-                                    ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
+                                    ->readOnly(fn () => ! self::canEditFunctionTestFields()),
                                 TextInput::make('function_test_by')
                                     ->label('Test By')
-                                    ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
+                                    ->readOnly(fn () => ! self::canEditFunctionTestFields()),
                             ])
                             ->columns(2),
                     ]),
@@ -289,6 +302,7 @@ class IncomingReceiptForm
                             $get('location_id'),
                             Auth::id(),
                             Auth::user()->hasRole('QA Staff'),
+                            self::canEditFunctionTestFields(),
                         );
                     } finally {
                         Storage::disk('local')->delete($path);

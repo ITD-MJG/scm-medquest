@@ -76,12 +76,15 @@ class GrifolsReceiptForm
                             ->options(ProductStatus::class)
                             ->required(),
                         Toggle::make('measured_by_device')
-                            ->label('Measured by Device'),
+                            ->label('Measured by Device (filled by QA)')
+                            ->disabled(fn () => ! auth()->user()->hasRole('QA Staff')),
                         TextInput::make('product_temp_result')
                             ->label('Product Temp. Result')
-                            ->numeric(),
+                            ->numeric()
+                            ->readOnly(fn () => ! auth()->user()->hasRole('QA Staff')),
                         TextInput::make('product_temp_record_ref')
-                            ->label('Product Temp. Record Ref.'),
+                            ->label('Product Temp. Record Ref.')
+                            ->readOnly(fn () => ! auth()->user()->hasRole('QA Staff')),
                         Select::make('storage_requirement')
                             ->label('Storage Requirement')
                             ->options(StorageRequirement::class),

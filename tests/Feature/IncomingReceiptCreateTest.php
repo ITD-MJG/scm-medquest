@@ -125,6 +125,24 @@ it('uses the product description as the line item title', function () {
     expect($html)->toMatch('/fi-fo-repeater-item-header-label.*?>\s*Amoxicillin 500mg\s*</s');
 });
 
+it('restricts measured by device fields to QA staff', function () {
+    Livewire::test(CreateIncomingReceipt::class)
+        ->assertFormFieldDisabled('measured_by_device')
+        ->assertFormFieldReadOnly('product_temp_result')
+        ->assertFormFieldReadOnly('product_temp_record_ref');
+});
+
+it('allows QA staff to edit measured by device fields', function () {
+    $qaStaff = User::factory()->create(['location_id' => $this->location->id])
+        ->assignRole('QA Staff');
+    $this->actingAs($qaStaff);
+
+    Livewire::test(CreateIncomingReceipt::class)
+        ->assertFormFieldEnabled('measured_by_device')
+        ->assertFormFieldExists('product_temp_result', fn ($field) => ! $field->isReadOnly())
+        ->assertFormFieldExists('product_temp_record_ref', fn ($field) => ! $field->isReadOnly());
+});
+
 it('persists the line locater', function () {
     $product = Product::factory()->create();
     $payload = receiptPayload($this->location, $product);

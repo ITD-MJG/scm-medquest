@@ -14,6 +14,7 @@ use Livewire\Livewire;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     $this->seed(RoleSeeder::class);
@@ -213,6 +214,38 @@ it('leaves the QA By checkbox unchecked by default for QA staff', function () {
     $line = collect($component->get('data.lines'))->first();
 
     expect($line['registration_label_qa_by'])->toBeFalse();
+});
+
+it('allows TSS users to import function test fields', function () {
+    Role::firstOrCreate(['name' => 'TSS']);
+
+    $tss = User::factory()->create(['location_id' => $this->location->id])
+        ->assignRole('TSS');
+    $this->actingAs($tss);
+
+    $product = Product::factory()->create([
+        'internal_code' => 'SKU-TSS',
+        'description' => 'TSS Product',
+        'uom' => 'PCS',
+    ]);
+
+    $path = storeLineImportWorkbook([
+        ['Internal Code', 'Quantity', 'QA By', 'Function Test Result', 'Test By'],
+        ['SKU-TSS', '3', 'yes', 'Pass', 'TSS Inspector'],
+    ]);
+
+    $component = Livewire::test(CreateIncomingReceipt::class)
+        ->fillForm(['location_id' => $this->location->id])
+        ->callAction(TestAction::make('importFromExcel')->schemaComponent('lines'), data: ['file' => [$path]])
+        ->assertHasNoActionErrors();
+
+    $imported = collect($component->get('data.lines'))->firstWhere('internal_code', 'SKU-TSS');
+
+    expect($imported)->toMatchArray([
+        'function_test_result' => 'Pass',
+        'function_test_by' => 'TSS Inspector',
+        'registration_label_qa_by' => false,
+    ]);
 });
 
 it('imports multiple line items into the create receipt repeater', function () {

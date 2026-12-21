@@ -42,7 +42,10 @@ class IncomingReceiptLinesImport
         ?int $locationId,
         ?int $userId = null,
         bool $canEditQaFields = false,
+        ?bool $canEditFunctionTestFields = null,
     ): array {
+        $canEditFunctionTestFields ??= $canEditQaFields;
+
         try {
             $sheets = Excel::toArray(new self, $path, $disk);
         } catch (Throwable $exception) {
@@ -206,8 +209,8 @@ class IncomingReceiptLinesImport
                 'registration_label_qa_by' => $canEditQaFields
                     && $this->isTruthy($this->stringValue($cell('registration_label_qa_by')))
                     && $userId !== null,
-                'function_test_result' => $canEditQaFields ? $this->stringValue($cell('function_test_result')) : null,
-                'function_test_by' => $canEditQaFields ? $this->stringValue($cell('function_test_by')) : null,
+                'function_test_result' => $canEditFunctionTestFields ? $this->stringValue($cell('function_test_result')) : null,
+                'function_test_by' => $canEditFunctionTestFields ? $this->stringValue($cell('function_test_by')) : null,
             ];
         }
 

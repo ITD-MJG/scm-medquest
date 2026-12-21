@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\IncomingReceiptGrifols\Pages;
 
 use App\Exceptions\SignOffException;
+use App\Filament\Concerns\ExportsIncomingReceipts;
 use App\Filament\Resources\IncomingReceiptGrifols\GrifolsReceiptResource;
 use App\Services\SignOffService;
 use Filament\Actions\Action;
@@ -17,6 +18,8 @@ use Illuminate\Contracts\View\View;
 
 class ViewGrifolsReceipt extends ViewRecord
 {
+    use ExportsIncomingReceipts;
+
     protected static string $resource = GrifolsReceiptResource::class;
 
     protected function getHeaderActions(): array
@@ -25,6 +28,7 @@ class ViewGrifolsReceipt extends ViewRecord
             EditAction::make()
                 ->visible(fn (): bool => $this->getRecord()->signoffs()->count() === 0
                     || auth()->user()->hasRole('Super Admin')),
+            $this->exportIncomingReceiptAction('IncomingReceiptGrifols'),
             Action::make('preview_pdf')
                 ->label('Preview PDF')
                 ->icon('heroicon-o-document-arrow-down')

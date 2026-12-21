@@ -2,6 +2,7 @@
 
 use App\Exports\IncomingReceiptExport;
 use App\Filament\Resources\IncomingReceiptGrifols\Pages\ListGrifolsReceipts;
+use App\Filament\Resources\IncomingReceiptGrifols\Pages\ViewGrifolsReceipt;
 use App\Filament\Resources\IncomingReceipts\Pages\ListIncomingReceipts;
 use App\Models\Carrier;
 use App\Models\Department;
@@ -11,6 +12,7 @@ use App\Models\Location;
 use App\Models\Principal;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Livewire;
 use Maatwebsite\Excel\Facades\Excel;
@@ -108,4 +110,28 @@ it('downloads an excel file from the grifols incoming receipts list', function (
         ->assertHasNoActionErrors();
 
     Excel::assertDownloaded('IncomingReceiptGrifols_'.now()->format('Ymd_His').'.xlsx', fn (IncomingReceiptExport $export) => true);
+});
+
+it('downloads an individual excel file from the standard receipts table row action', function () {
+    $receipt = exportableReceipt($this->location, 'standard', 'STD/001/26');
+
+    Excel::fake();
+
+    Livewire::test(ListIncomingReceipts::class)
+        ->callAction(TestAction::make('export_excel')->table($receipt))
+        ->assertHasNoActionErrors();
+
+    Excel::assertDownloaded('IncomingReceipt_STD_001_26.xlsx', fn (IncomingReceiptExport $export) => true);
+});
+
+it('downloads an individual excel file from the grifols receipt view page', function () {
+    $receipt = exportableReceipt($this->location, 'grifols', 'GFL/001/26');
+
+    Excel::fake();
+
+    Livewire::test(ViewGrifolsReceipt::class, ['record' => $receipt->getKey()])
+        ->callAction('export_excel')
+        ->assertHasNoActionErrors();
+
+    Excel::assertDownloaded('IncomingReceiptGrifols_GFL_001_26.xlsx', fn (IncomingReceiptExport $export) => true);
 });

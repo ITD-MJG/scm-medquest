@@ -4,6 +4,7 @@ namespace App\Filament\Resources\IncomingReceipts\Tables;
 
 use App\Enums\IncomingType;
 use App\Enums\ProductStatus;
+use App\Exports\IncomingReceiptExport;
 use App\Models\IncomingReceipt;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -29,10 +30,10 @@ class IncomingReceiptsTable
                     ->label('Receipt No.')
                     ->sortable()
                     ->searchable(),
-                    TextColumn::make('awb_delivery_doc_no')
-                        ->label('AWB/Delivery Doc No.')
-                        ->sortable()
-                        ->searchable(),
+                TextColumn::make('awb_delivery_doc_no')
+                    ->label('AWB/Delivery Doc No.')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('location.location_name')
                     ->label('Location')
                     ->sortable()
@@ -86,6 +87,14 @@ class IncomingReceiptsTable
                     ->modalWidth('7xl')
                     ->modalSubmitAction(false)
                     ->modalCancelActionLabel('Close'),
+                Action::make('export_excel')
+                    ->label('Export to Excel')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->color('success')
+                    ->action(fn (IncomingReceipt $record) => IncomingReceiptExport::download(
+                        $record->newCollection([$record]),
+                        IncomingReceiptExport::filename('IncomingReceipt', $record),
+                    )),
                 EditAction::make(),
             ])
             ->toolbarActions([

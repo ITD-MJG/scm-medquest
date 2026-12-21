@@ -4,6 +4,9 @@ namespace App\Filament\Resources\IncomingReceiptGrifols\Tables;
 
 use App\Enums\IncomingType;
 use App\Enums\ProductStatus;
+use App\Exports\IncomingReceiptExport;
+use App\Models\IncomingReceipt;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -55,6 +58,14 @@ class GrifolsReceiptsTable
             ])
             ->recordActions([
                 ViewAction::make(),
+                Action::make('export_excel')
+                    ->label('Export to Excel')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->color('success')
+                    ->action(fn (IncomingReceipt $record) => IncomingReceiptExport::download(
+                        $record->newCollection([$record]),
+                        IncomingReceiptExport::filename('IncomingReceiptGrifols', $record),
+                    )),
                 EditAction::make(),
             ])
             ->toolbarActions([

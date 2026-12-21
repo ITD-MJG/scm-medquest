@@ -9,7 +9,7 @@ use App\Enums\StorageRequirement;
 use App\Models\Department;
 use App\Models\Product;
 use App\Models\Room;
-use App\Models\User;
+use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
@@ -23,6 +23,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Auth;
 
 class IncomingReceiptForm
 {
@@ -202,18 +203,21 @@ class IncomingReceiptForm
                             ->schema([
                                 TextInput::make('registration_label_no')
                                     ->label('Registration Label No.'),
-                                Select::make('registration_label_qa_by')
+                                Checkbox::make('registration_label_qa_by')
                                     ->label('QA By')
-                                    ->options(fn () => User::query()->orderBy('name')->pluck('name', 'id'))
-                                    ->searchable(),
+                                    ->visible(fn () => Auth::user()->hasRole('QA Staff'))
+                                    ->formatStateUsing(fn ($state) => filled($state))
+                                    ->dehydrateStateUsing(fn ($state) => $state ? Auth::id() : null),
                             ])
                             ->columns(2),
                         Section::make('Function Test')
                             ->schema([
                                 TextInput::make('function_test_result')
-                                    ->label('Function Test Result'),
+                                    ->label('Function Test Result')
+                                    ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
                                 TextInput::make('function_test_by')
-                                    ->label('Test By'),
+                                    ->label('Test By')
+                                    ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
                             ])
                             ->columns(2),
                     ]),

@@ -36,9 +36,16 @@ test('temperature humidity print view has new columns', function () {
         ->toContain('Reviewer Name')
         ->toContain('Acknowledger Name');
 
-    $thead = substr($view, strpos($view, '<thead>'), strpos($view, '</thead>') - strpos($view, '<thead>'));
+    $firstTheadStart = strpos($view, '<thead>');
+    $firstTheadEnd = strpos($view, '</thead>');
+    $firstThead = substr($view, $firstTheadStart, $firstTheadEnd - $firstTheadStart);
 
-    expect($thead)->toContain('Acceptable Temperature Range')
-        ->toContain('Location / Serial No.')
-        ->toContain('Time');
+    $secondTheadStart = strpos($view, '<thead>', $firstTheadEnd);
+    $secondTheadEnd = strpos($view, '</thead>', $secondTheadStart);
+    $secondThead = substr($view, $secondTheadStart, $secondTheadEnd - $secondTheadStart);
+
+    expect($firstThead)->toContain('Acceptable Temperature Range')
+        ->toContain('Location / Serial No.');
+    expect($secondThead)->toContain('Time')
+        ->toContain('Temp');
 });

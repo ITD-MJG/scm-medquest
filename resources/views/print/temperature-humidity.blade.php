@@ -27,6 +27,13 @@
         thead {
             display: table-header-group;
         }
+        .table tbody td {
+            line-height: 1.35;
+        }
+        .table tbody tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
         .room-section {
             page-break-after: always;
         }
@@ -49,6 +56,22 @@
         .time-column, .temp-column { width: 32px; }
         .rh-column { width: 28px; }
         .pic-column { width: 35px; }
+
+        .repeating-header-table > * > tr,
+        .repeating-header-table > thead > tr > th,
+        .repeating-header-table > tbody > tr > td {
+            border: none !important;
+        }
+        .repeating-header-table > thead > tr > th,
+        .repeating-header-table > tbody > tr > td {
+            padding: 0;
+            background-color: white;
+        }
+        .repeating-header-table > thead > tr > th {
+            font-weight: normal;
+            text-align: left;
+            vertical-align: top;
+        }
     </style>
 </head>
 
@@ -67,10 +90,10 @@ $renderGroups = isset($groupedTempHumidity) && $groupedTempHumidity->count() > 0
             @endphp
             {{-- Table Section --}}
             <div class="container-fluid px-0">
-                <table class="table table-bordered">
+                <table class="table repeating-header-table">
                     <thead>
                         <tr>
-                            <th colspan="35" style="padding: 0; border: none !important; background-color: white; font-weight: normal; text-align: left; vertical-align: top;">
+                            <th>
                                 {{-- Header Section --}}
                                 <div class="container-fluid mb-2">
                                     <div class="row mb-1" id="temperature-range">
@@ -126,20 +149,26 @@ $renderGroups = isset($groupedTempHumidity) && $groupedTempHumidity->count() > 0
                                 </div>
                             </th>
                         </tr>
-                        <tr class="bg-light">
-                            <th rowspan="2" class="text-center align-middle" style="width: 30px">Date</th>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr class="bg-light">
+                                            <th rowspan="2" class="text-center align-middle" style="width: 30px">Date</th>
                             @foreach(['0200', '0500', '0800', '1100', '1400', '1700', '2000', '2300'] as $time)
                                 <th colspan="4" class="text-center">{{ $time }}</th>
                             @endforeach
-                            <th rowspan="2" class="text-center align-middle" style="width: 50px">Reviewed By * (SCM Manager)</th>
-                            <th rowspan="2" class="text-center align-middle" style="width: 50px">Acknowledged By * (QA Manager)</th>
+                            <th rowspan="2" class="text-center align-middle" style="width: 50px; font-size: 8px;">Reviewed By * (SCM Manager)</th>
+                            <th rowspan="2" class="text-center align-middle" style="width: 50px; font-size: 8px;">Acknowledged By * (QA Manager)</th>
                         </tr>
                         <tr class="bg-light">
                             @for($i = 0; $i < 8; $i++)
                                 <th class="text-center time-column">Time</th>
-                                <th class="text-center temp-column">Temp<br>(°C)</th>
-                                <th class="text-center rh-column">RH<br>(%)</th>
-                                <th class="text-center pic-column">PIC *</th>
+                                <th class="text-center temp-column" style="font-size: 8px;">Temp<br>(°C)</th>
+                                <th class="text-center rh-column" style="font-size: 8px;">RH<br>(%)</th>
+                                <th class="text-center pic-column" style="font-size: 8px;">PIC *</th>
                             @endfor
                         </tr>
                     </thead>
@@ -183,12 +212,16 @@ $renderGroups = isset($groupedTempHumidity) && $groupedTempHumidity->count() > 0
                                     <td class="text-center">{{ ($record && $record->$timeField) ? \Carbon\Carbon::parse($record->$timeField)->format('Hi') : 'N/A' }}</td>
                                     <td class="text-center" style="{{ $style }}">{{ $tempVal ?? 'N/A' }}</td>
                                     <td class="text-center">{{ $rhVal ?? 'N/A' }}</td>
-                                    <td class="text-center" style="font-size: 8px;">{{ ($record && $record->$picField) ? $record->formatPicSignature($picField) : 'N/A' }}</td>
+                                    <td class="text-center" style="font-size: 7px;">{{ ($record && $record->$picField) ? $record->formatPicSignature($picField) : 'N/A' }}</td>
                                 @endforeach
                                 <td class="text-center">{{ $record->reviewed_by ?? 'N/A' }}</td>
                                 <td class="text-center">{{ $record->acknowledged_by ?? 'N/A' }}</td>
                             </tr>
                         @endfor
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

@@ -119,7 +119,6 @@ class IncomingReceiptForm
                                     ->label('Storage Requirement')
                                     ->options(fn () => collect(StorageRequirement::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()]))
                                     ->columns(2),
-                                TextInput::make('remark'),
                             ])
                             ->columns(2),
 
@@ -145,6 +144,11 @@ class IncomingReceiptForm
                                     ->content(new \Illuminate\Support\HtmlString('<p class="text-sm text-gray-500 dark:text-gray-400">For critical temperature products, max 15 minutes per coli</p>')),
                             ])
                             ->columns(2),
+                    ]),
+
+                Section::make('Remark')
+                    ->schema([
+                        TextInput::make('remark'),
                     ]),
 
                 Repeater::make('lines')
@@ -187,7 +191,7 @@ class IncomingReceiptForm
                                     ->required()
                                     ->readOnly(),
                             ]),
-                        Grid::make(2)
+                        Grid::make(3)
                             ->schema([
                                 TextInput::make('physical_packing_condition')
                                     ->label('Physical Packing Condition'),
@@ -198,28 +202,33 @@ class IncomingReceiptForm
                                         ->orderBy('room_name')
                                         ->pluck('room_name', 'id'))
                                     ->searchable(),
+                                TextInput::make('locater')
+                                    ->label('Locater'),
                             ]),
-                        Section::make('Registration Label')
+                        Grid::make(2)
                             ->schema([
-                                TextInput::make('registration_label_no')
-                                    ->label('Registration Label No.'),
-                                Checkbox::make('registration_label_qa_by')
-                                    ->label('QA By')
-                                    ->visible(fn () => Auth::user()->hasRole('QA Staff'))
-                                    ->formatStateUsing(fn ($state) => filled($state))
-                                    ->dehydrateStateUsing(fn ($state) => $state ? Auth::id() : null),
-                            ])
-                            ->columns(2),
-                        Section::make('Function Test')
-                            ->schema([
-                                TextInput::make('function_test_result')
-                                    ->label('Function Test Result')
-                                    ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
-                                TextInput::make('function_test_by')
-                                    ->label('Test By')
-                                    ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
-                            ])
-                            ->columns(2),
+                                Section::make('Registration Label')
+                                    ->schema([
+                                        TextInput::make('registration_label_no')
+                                            ->label('Registration Label No.'),
+                                        Checkbox::make('registration_label_qa_by')
+                                            ->label('QA By')
+                                            ->visible(fn () => Auth::user()->hasRole('QA Staff'))
+                                            ->formatStateUsing(fn ($state) => filled($state))
+                                            ->dehydrateStateUsing(fn ($state) => $state ? Auth::id() : null),
+                                    ])
+                                    ->columns(2),
+                                Section::make('Function Test')
+                                    ->schema([
+                                        TextInput::make('function_test_result')
+                                            ->label('Function Test Result')
+                                            ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
+                                        TextInput::make('function_test_by')
+                                            ->label('Test By')
+                                            ->readOnly(fn () => ! Auth::user()->hasRole('QA Staff')),
+                                    ])
+                                    ->columns(2),
+                            ]),
                     ]),
             ])
             ->columns(1);

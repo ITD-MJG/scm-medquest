@@ -107,6 +107,19 @@ it('resolves the product from the line internal code', function () {
         ->and(IncomingReceiptLine::first()->product_description)->toBe($product->description);
 });
 
+it('persists the line locater', function () {
+    $product = Product::factory()->create();
+    $payload = receiptPayload($this->location, $product);
+    $payload['lines'][0]['locater'] = 'RACK-A-01';
+
+    Livewire::test(CreateIncomingReceipt::class)
+        ->fillForm($payload)
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(IncomingReceiptLine::first()->locater)->toBe('RACK-A-01');
+});
+
 it('does not issue a number when the receipt fails validation', function () {
     Livewire::test(CreateIncomingReceipt::class)
         ->fillForm(receiptPayload($this->location, Product::factory()->create(), ['lines' => [], 'receipt_date' => null]))

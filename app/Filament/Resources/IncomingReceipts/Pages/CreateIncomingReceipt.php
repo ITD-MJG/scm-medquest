@@ -91,6 +91,7 @@ class CreateIncomingReceipt extends CreateRecord
                     'function_test_result' => $line['function_test_result'] ?? null,
                     'function_test_by' => $line['function_test_by'] ?? null,
                     'room_id' => $line['room_id'] ?? null,
+                    'locater' => $line['locater'] ?? null,
                 ]);
             }
 

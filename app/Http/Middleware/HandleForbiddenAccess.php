@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Support\LoginRoute;
+use App\Http\Controllers\Auth\LogoutController;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -38,7 +38,7 @@ class HandleForbiddenAccess
                 ]);
 
                 // Redirect to logout with 403 flag
-                return $this->logOut($request);
+                return $this->deny($request);
             }
 
             return $response;
@@ -53,20 +53,20 @@ class HandleForbiddenAccess
             ]);
 
             // Redirect to logout with 403 flag
-            return $this->logOut($request);
+            return $this->deny($request);
         }
     }
 
-    private function logOut(Request $request): Response
+    private function deny(Request $request): Response
     {
-        Auth::logout();
-
-        if ($request->hasSession()) {
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-            $request->session()->flash('error', 'Access denied. You don\'t have permission to access that resource. Please log in again or contact your administrator.');
+        if (! $request->is('next', 'next/*')) {
+            return redirect()->route('logout.403');
         }
 
-        return redirect()->to(LoginRoute::for($request));
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('app.login')->with('error', LogoutController::DENIED_MESSAGE);
     }
 }

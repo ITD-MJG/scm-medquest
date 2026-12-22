@@ -50,17 +50,20 @@ it('logs out', function () {
     $this->assertGuest();
 });
 
-it('turns a 403 into logout and the matching login page', function (string $path, string $login) {
-    Route::get($path, fn () => abort(403))->middleware('web');
+it('turns a 403 on the new UI into logout and the new login page', function () {
+    Route::get('next/_forbidden', fn () => abort(403))->middleware('web');
 
-    $this->actingAs(uiUser())->get($path)->assertRedirect(route($login));
+    $this->actingAs(uiUser())->get('next/_forbidden')->assertRedirect(route('app.login'));
 
     expect(session('error'))->toStartWith('Access denied.');
     $this->assertGuest();
-})->with([
-    ['next/_forbidden', 'app.login'],
-    ['_forbidden', 'filament.dashboard.auth.login'],
-]);
+});
+
+it('logs a forbidden Filament user out on the Filament login', function () {
+    $this->actingAs(uiUser())->get(route('logout.403'))
+        ->assertRedirect(route('filament.dashboard.auth.login'))->assertSessionHas('error');
+    $this->assertGuest();
+});
 
 it('keeps Filament guests on the Filament login', function () {
     $this->get('/dashboard')->assertRedirect(route('filament.dashboard.auth.login'));

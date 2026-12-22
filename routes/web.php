@@ -77,7 +77,7 @@ Route::get('/pdf/exports/{token}', function (string $token) {
 })->name('pdf-exports.preview')->middleware(['auth']);
 
 // Custom logout routes
-Route::post('/logout/403', [LogoutController::class, 'logoutFrom403'])->name('logout.403');
+Route::match(['get', 'post'], '/logout/403', [LogoutController::class, 'logoutFrom403'])->name('logout.403');
 
 Route::get('/pdf/temp-humidity', function () {
     return view('print.header.temperature-humidity');

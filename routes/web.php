@@ -4,6 +4,7 @@
 
 use App\Http\Controllers\Auth\LogoutController;
 use App\Jobs\ExportTemperaturePdf;
+use App\Livewire\Auth\Login;
 use App\Mail\TemperatureHumidityBulkNotification;
 use App\Models\IncomingReceipt;
 use App\Support\BrowserPdf;
@@ -82,4 +83,10 @@ Route::get('/pdf/temp-deviation', function () {
 });
 Route::get('/pdf/temp-humidity-body', function () {
     return view('print.temperature-humidity');
+});
+
+// New UI, moved to /dashboard at cutover.
+Route::prefix('next')->name('app.')->group(function () {
+    Route::get('/login', Login::class)->middleware('guest')->name('login');
+    Route::view('/dashboard', 'welcome')->middleware('auth')->name('dashboard');
 });

@@ -6,17 +6,17 @@
         "dev": "vite"
     },
     "devDependencies": {
-        "@tailwindcss/vite": "^4.0.0",
+        "@tailwindcss/vite": "^4.3.5",
         "axios": "^1.7.4",
         "concurrently": "^9.0.1",
-        "daisyui": "^5.0.3",
         "laravel-echo": "^2.0.2",
         "laravel-vite-plugin": "^1.2.0",
         "pusher-js": "^4.3.1",
-        "tailwindcss": "^4.0.0",
+        "tailwindcss": "^4.3.5",
         "vite": "^6.0.11"
     },
     "dependencies": {
+        "basecoat-css": "~1.4.9",
         "puppeteer": "^24.34.0"
     }
 }

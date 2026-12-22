@@ -14,3 +14,14 @@ uses(RefreshDatabase::class)->in('Unit/Models', 'Unit/Services', 'Unit/Mcp');
 pest()->in('Unit/Services')->beforeEach(function () {
     $this->seed(RoleSeeder::class);
 });
+
+function uiUser(?string $role = null, array $attributes = []): \App\Models\User
+{
+    $user = \App\Models\User::factory()->create($attributes);
+
+    if ($role) {
+        $user->assignRole(\Spatie\Permission\Models\Role::findOrCreate($role));
+    }
+
+    return $user;
+}

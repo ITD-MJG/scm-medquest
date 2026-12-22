@@ -1,12 +1,204 @@
 @import 'tailwindcss';
-@plugin "daisyui";
+@import 'basecoat-css/nova';
+@import 'basecoat-css/typeset';
+@custom-variant dark (&:is(.dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source "../**/*.blade.php";
-@source "../**/*.js";
-@source "../**/*.vue";
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+@theme inline {
+    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-heading: var(--font-sans);
+    --color-success: var(--success);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(0.9828 0.0067 277.17);
+    --foreground: oklch(0.1963 0.0401 277.7);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.1963 0.0401 277.7);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.1963 0.0401 277.7);
+    --primary: oklch(0.3234 0.2018 267.37);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.9571 0.0162 278.51);
+    --secondary-foreground: oklch(0.2462 0.0892 275.89);
+    --muted: oklch(0.9649 0.0109 274.89);
+    --muted-foreground: oklch(0.4982 0.0512 278.82);
+    --accent: oklch(0.9437 0.0271 279.06);
+    --accent-foreground: oklch(0.2803 0.1423 272.4);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.9118 0.0235 275.34);
+    --input: oklch(0.8909 0.0293 275.12);
+    --ring: oklch(0.4209 0.2013 272.41);
+    --chart-1: oklch(0.3234 0.2018 267.37);
+    --chart-2: oklch(0.4914 0.1803 276.03);
+    --chart-3: oklch(0.6812 0.1287 280.92);
+    --chart-4: oklch(0.8496 0.0639 282.99);
+    --chart-5: oklch(0.8909 0.0293 275.12);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.972 0.012 281.09);
+    --sidebar-foreground: oklch(0.2462 0.0892 275.89);
+    --sidebar-primary: oklch(0.3234 0.2018 267.37);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.9317 0.0272 279.06);
+    --sidebar-accent-foreground: oklch(0.3234 0.2018 267.37);
+    --sidebar-border: oklch(0.9118 0.0235 275.34);
+    --sidebar-ring: oklch(0.4209 0.2013 272.41);
+}
+
+.dark {
+    --background: oklch(0.1719 0.0353 276.93);
+    --foreground: oklch(0.9696 0.0147 281.96);
+    --card: oklch(0.2149 0.0453 276.28);
+    --card-foreground: oklch(0.9696 0.0147 281.96);
+    --popover: oklch(0.2312 0.0538 276.72);
+    --popover-foreground: oklch(0.9696 0.0147 281.96);
+    --primary: oklch(0.6961 0.1621 279.37);
+    --primary-foreground: oklch(0.1719 0.0353 276.93);
+    --secondary: oklch(0.2853 0.0569 276.59);
+    --secondary-foreground: oklch(0.9391 0.0297 281.67);
+    --muted: oklch(0.2464 0.0494 277.14);
+    --muted-foreground: oklch(0.7451 0.0478 278.39);
+    --accent: oklch(0.3157 0.0728 277.17);
+    --accent-foreground: oklch(0.9391 0.0297 281.67);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(0.78 0.09 277 / 18%);
+    --input: oklch(0.78 0.09 277 / 26%);
+    --ring: oklch(0.6961 0.1621 279.37);
+    --chart-1: oklch(0.6961 0.1621 279.37);
+    --chart-2: oklch(0.6035 0.1541 278.2);
+    --chart-3: oklch(0.8007 0.103 281.98);
+    --chart-4: oklch(0.5602 0.1746 276.94);
+    --chart-5: oklch(0.3297 0.0687 277.49);
+    --sidebar: oklch(0.1951 0.0479 277.4);
+    --sidebar-foreground: oklch(0.9696 0.0147 281.96);
+    --sidebar-primary: oklch(0.6961 0.1621 279.37);
+    --sidebar-primary-foreground: oklch(0.1719 0.0353 276.93);
+    --sidebar-accent: oklch(0.2705 0.0699 276.16);
+    --sidebar-accent-foreground: oklch(0.9391 0.0297 281.67);
+    --sidebar-border: oklch(0.78 0.09 277 / 18%);
+    --sidebar-ring: oklch(0.6961 0.1621 279.37);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground font-sans;
+    }
+}
+
+:root {
+    --success: #15803d;
+}
+
+.dark {
+    --success: #4ade80;
+}
+
+.toaster {
+    top: calc(var(--spacing) * 4);
+    bottom: auto;
+}
+
+.toaster .toast {
+    top: 0;
+    bottom: auto;
+    transform-origin: top center;
+    --toast-lift: calc(
+        var(--toast-index, 0) * 12px + (1 - var(--toast-scale)) * var(--toast-front-height, 0px)
+    );
+}
+
+@starting-style {
+    .toaster .toast {
+        transform: translateY(calc(var(--toast-swipe-y) - 150%));
+    }
+}
+
+.toaster .toast[aria-hidden='true']:not([data-toast-stack-overflow]) {
+    transform: translateY(calc(var(--toast-swipe-y) - 150%));
+}
+
+.toaster:hover .toast:not([aria-hidden='true']),
+.toaster:focus-within .toast:not([aria-hidden='true']),
+.toaster:has([data-toast-swiping]) .toast:not([aria-hidden='true']) {
+    transform: translateX(var(--toast-swipe-x))
+        translateY(calc(var(--toast-offset, 0px) + var(--toast-swipe-y)));
+}
+
+.toast[data-category='success'] {
+    --toast-accent: var(--success);
+}
+
+.toast[data-category='failed'] {
+    --toast-accent: var(--destructive);
+}
+
+.toast[data-category] {
+    border-color: color-mix(in oklab, var(--toast-accent) 50%, var(--border));
+    background-color: color-mix(in oklab, var(--toast-accent) 14%, var(--popover));
+}
+
+.toast[data-category] > .toast-content > svg {
+    color: var(--toast-accent);
+}
+
+.toast[data-category] > .toast-content > section > p {
+    color: var(--popover-foreground);
+    font-weight: 500;
+}
+
+.field .combobox {
+    width: 100%;
+}
+
+/* Views render data-invalid="false"; Basecoat's bare [data-invalid] still matches it. */
+.field[data-invalid="false"] {
+    color: inherit;
+}
+
+.field[data-invalid] label {
+    color: #000;
 }

@@ -5,6 +5,7 @@
 use App\Http\Controllers\Auth\AppLogoutController;
 use App\Http\Controllers\Auth\FirstTimePasswordChangeController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\ProfileController;
 use App\Jobs\ExportTemperaturePdf;
 use App\Livewire\Auth\Login;
 use App\Mail\TemperatureHumidityBulkNotification;
@@ -99,6 +100,7 @@ Route::prefix('next')->name('app.')->group(function () {
 
     Route::middleware(['auth', 'account.active', 'password.changed'])->group(function () {
         Route::view('/dashboard', 'welcome')->name('dashboard');
-        Route::view('/profile', 'welcome')->name('profile');
+        Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });
 });

@@ -160,8 +160,8 @@ $renderGroups =
                         <div class="col-3 border-top border-bottom border-black border-end-0 py-1 px-2">
                             <p class="mb-0" style="font-size: 11px;">**) Initial name and date (<i>Inisial nama dan tanggal</i>)</p>
                         </div>
-                        <div class="col-2 border border-black py-1 px-1">
-                            <p class="fw-bolder text-center align-center mb-0" style="font-size: 12px;">Specifically for Grifols Diagnostics products, immediately report to QA and Grifols Diagnostics principals if there is a temperature deviation</p>
+                        <div class="col-2 border border-black py-1 px-1 d-flex align-items-center justify-content-center">
+                            <p class="fw-bolder text-center align-center mb-0" style="font-size: 10px;">Specifically for Grifols Diagnostics products, immediately report to QA and Grifols Diagnostics principals if there is a temperature deviation</p>
                         </div>
                     </div>
 

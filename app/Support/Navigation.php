@@ -20,14 +20,14 @@ class Navigation
      */
     public static function for(User $user): array
     {
-        $temperature = fn (string $resource): array => [
-            ['All', 'database', "$resource.index", null],
+        $temperature = fn (string $resource, ?string $all = null): array => [
+            ['All', 'database', $all ?? "$resource.index", null],
             ['Pending Review', 'search', "$resource.reviewed", self::APPROVERS],
             ['Pending Acknowledgement', 'check', "$resource.acknowledged", self::APPROVERS],
         ];
 
         $groups = [
-            'Temperature & Humidity' => $temperature('temperature-humidities'),
+            'Temperature & Humidity' => $temperature('temperature-humidities', 'app.temperature-humidities.index'),
             'Temperature Deviation' => $temperature('temperature-deviations'),
             'Master Data' => [
                 ['Products', 'package', 'products.index', self::ADMINS],
@@ -61,15 +61,13 @@ class Navigation
                 }
 
                 // Ported screens are full app.* names; the rest are still Filament resources.
-                [$routeName, $pattern] = str_starts_with($route, 'app.')
-                    ? [$route, Str::beforeLast($route, '.').'.*']
-                    : ["filament.dashboard.resources.$route", "filament.dashboard.resources.$route"];
+                $routeName = str_starts_with($route, 'app.') ? $route : "filament.dashboard.resources.$route";
 
                 $items[] = [
                     'label' => $name,
                     'icon' => $icon,
                     'url' => route($routeName),
-                    'active' => request()->routeIs($pattern),
+                    'active' => self::isActive($routeName),
                 ];
             }
 
@@ -79,5 +77,17 @@ class Navigation
         }
 
         return $visible;
+    }
+
+    /** A ported index is also active on its create, view and edit screens, not on its sibling lists. */
+    private static function isActive(string $route): bool
+    {
+        if (! str_starts_with($route, 'app.') || ! str_ends_with($route, '.index')) {
+            return request()->routeIs($route);
+        }
+
+        $prefix = Str::beforeLast($route, '.');
+
+        return request()->routeIs("$prefix.*") && ! request()->routeIs("$prefix.reviewed", "$prefix.acknowledged");
     }
 }

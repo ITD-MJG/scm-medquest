@@ -97,7 +97,7 @@ it('creates a sheet and signs the open slot', function () {
 
     newForm($site, ['time_0800' => '08:05', 'temp_0800' => '5', 'rh_0800' => '60'])
         ->call('save')->assertHasNoErrors()
-        ->assertRedirect(route('filament.dashboard.resources.temperature-humidities.index'));
+        ->assertRedirect(route('app.temperature-humidities.index'));
 
     $sheet = TemperatureHumidity::sole();
     expect($sheet->pic_0800)->toBe('SEC 23 DEC 2026')
@@ -184,7 +184,7 @@ it('does not redirect Super Admin on create but does on edit', function () {
     $this->actingAs(uiUser('Super Admin'));
 
     newForm($site, ['time_0800' => '08:00', 'temp_0800' => '12'])->call('save')
-        ->assertRedirect(route('filament.dashboard.resources.temperature-humidities.index'));
+        ->assertRedirect(route('app.temperature-humidities.index'));
 
     $component = Livewire::test(Form::class, ['sheet' => TemperatureHumidity::sole()])->call('save');
     expect($component->effects['redirect'])->toContain('temperature-deviations/create');

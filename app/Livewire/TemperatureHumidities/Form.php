@@ -156,7 +156,7 @@ class Form extends Component
             'canAcknowledge' => $record && ! $record->is_acknowledged && $user->hasRole(SheetSignoff::ACKNOWLEDGERS),
         ])->layout('components.layouts.app', [
             'title' => $title,
-            'breadcrumbs' => [['label' => 'Temperature & Humidity']],
+            'breadcrumbs' => [['label' => 'Temperature & Humidity', 'url' => route('app.temperature-humidities.index')]],
         ]);
     }
 
@@ -280,7 +280,7 @@ class Form extends Component
         $deviation = $created && auth()->user()->hasRole('Super Admin') ? null : TimeWindow::currentDeviation($sheet);
 
         if ($deviation === null) {
-            return route('filament.dashboard.resources.temperature-humidities.index');
+            return route('app.temperature-humidities.index');
         }
 
         return route('filament.dashboard.resources.temperature-deviations.create', array_filter([

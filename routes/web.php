@@ -12,6 +12,7 @@ use App\Livewire\Dashboard;
 use App\Livewire\RoomTemperatures\Form as RoomTemperatureForm;
 use App\Livewire\RoomTemperatures\Index as RoomTemperatureIndex;
 use App\Livewire\TemperatureHumidities\Form as SheetForm;
+use App\Livewire\TemperatureHumidities\Index as SheetIndex;
 use App\Livewire\TemperatureHumidities\Show as SheetShow;
 use App\Mail\TemperatureHumidityBulkNotification;
 use App\Models\IncomingReceipt;
@@ -105,6 +106,7 @@ Route::prefix('next')->name('app.')->group(function () {
 
     Route::middleware(['auth', 'auth.session', 'account.active', 'password.changed'])->group(function () {
         Route::get('/dashboard', Dashboard::class)->name('dashboard');
+        Route::get('/temperature-humidities', SheetIndex::class)->name('temperature-humidities.index');
         Route::get('/temperature-humidities/create', SheetForm::class)->name('temperature-humidities.create');
         Route::get('/temperature-humidities/{sheet}/edit', SheetForm::class)->whereNumber('sheet')->name('temperature-humidities.edit');
         Route::get('/temperature-humidities/{sheet}', SheetShow::class)->whereNumber('sheet')->name('temperature-humidities.show');

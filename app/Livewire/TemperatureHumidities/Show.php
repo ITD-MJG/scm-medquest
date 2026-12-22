@@ -48,7 +48,7 @@ class Show extends Component
             'canAcknowledge' => $signable && $user->hasRole(SheetSignoff::ACKNOWLEDGERS),
         ])->layout('components.layouts.app', [
             'title' => 'View Temperature & Humidity',
-            'breadcrumbs' => [['label' => 'Temperature & Humidity']],
+            'breadcrumbs' => [['label' => 'Temperature & Humidity', 'url' => route('app.temperature-humidities.index')]],
         ]);
     }
 

@@ -99,5 +99,6 @@ Route::prefix('next')->name('app.')->group(function () {
 
     Route::middleware(['auth', 'account.active', 'password.changed'])->group(function () {
         Route::view('/dashboard', 'welcome')->name('dashboard');
+        Route::view('/profile', 'welcome')->name('profile');
     });
 });

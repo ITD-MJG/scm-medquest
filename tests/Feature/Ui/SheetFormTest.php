@@ -221,3 +221,15 @@ it('signs from the edit page by role, ready or not', function () {
 
     expect($record->refresh()->reviewed_by)->toBe('SCM 23 DEC 2026');
 });
+
+it('can be saved again after a slot closed while the user was typing', function () {
+    $site = site();
+    $this->actingAs(security($site));
+    $component = newForm($site, ['temp_0800' => '5']);
+
+    $this->travelTo(Carbon::parse('2026-12-23 08:31', 'Asia/Jakarta'));
+    $component->call('save')->assertHasErrors('readings.temp_0800')->assertSet('readings.temp_0800', null)
+        ->call('save')->assertHasNoErrors();
+
+    expect(TemperatureHumidity::sole()->temp_0800)->toBeNull();
+});

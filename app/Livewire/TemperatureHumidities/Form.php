@@ -260,6 +260,8 @@ class Form extends Component
 
                 if (! TimeWindow::isOpen($slot, auth()->user())) {
                     $errors["readings.{$field}"] = 'The '.substr($slot, 0, 2).':00 entry window is closed.';
+                    // Its input is now read-only, so put the stored value back or no later save can pass.
+                    $this->readings[$field] = $before;
 
                     continue;
                 }

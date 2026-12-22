@@ -30,11 +30,16 @@ class Pending extends Component
     {
         $this->authorizeSigning();
 
-        $sheet = $this->pending()->findOrFail($id);
+        $sheet = SheetAccess::query(auth()->user())->findOrFail($id);
 
-        if ($this->signOff($sheet)) {
+        // Someone else may have signed it since the list loaded.
+        if (! $sheet->{"is_{$this->mode}"} && $this->signOff($this->pending()->findOrFail($id))) {
             $this->toast('Success!', body: "Marked as {$this->mode} successfully by ".auth()->user()->name.'.');
+
+            return;
         }
+
+        $this->toast("Already {$this->mode}", 'warning');
     }
 
     public function signSelected(): void

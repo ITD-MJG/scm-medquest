@@ -133,3 +133,16 @@ it('refuses signing by other roles', function () {
 
     expect($sheet->refresh()->is_reviewed)->toBeFalsy()->and($sheet->is_acknowledged)->toBeFalsy();
 });
+
+it('tells the second signer the sheet is already signed and refreshes the list', function () {
+    $sheet = pending('SN-A');
+    $component = pendingAs('reviewed')->assertSee('SN-A');
+    $sheet->update(['is_reviewed' => true, 'reviewed_by' => 'FIRST']);
+
+    $component->call('sign', $sheet->id)
+        ->assertOk()
+        ->assertDispatched('toast', message: 'Already reviewed', type: 'warning')
+        ->assertDontSee('SN-A');
+
+    expect($sheet->refresh()->reviewed_by)->toBe('FIRST');
+});

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Temperature Deviation Export PDF</title>
-    <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.min.css') }}">
+    <style>{!! file_get_contents(public_path('assets/bootstrap/css/bootstrap.min.css')) !!}</style>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -161,7 +161,7 @@ $renderGroups =
                             <p class="mb-0" style="font-size: 11px;">**) Initial name and date (<i>Inisial nama dan tanggal</i>)</p>
                         </div>
                         <div class="col-2 border border-black py-1 px-1">
-                            <p class="fw-bolder text-center align-center mb-0" style="font-size: 8px;">Specifically for Grifols Diagnostics products, immediately report to QA and Grifols Diagnostics principals if there is a temperature deviation</p>
+                            <p class="fw-bolder text-center align-center mb-0" style="font-size: 12px;">Specifically for Grifols Diagnostics products, immediately report to QA and Grifols Diagnostics principals if there is a temperature deviation</p>
                         </div>
                     </div>
 
@@ -184,7 +184,7 @@ $renderGroups =
                             </div>
                         </div>
                         <div class="col-2 border border-black py-1 px-1">
-                            <p class="fw-bolder text-center align-center mb-0" style="font-size: 8px;">(<i>Khusus produk Grifols Diagnostics, segera laporkan ke QA dan prinsipal Grifols Diagnostics jika terjadi penyimpangan suhu</i>)</p>
+                            <p class="fw-bolder text-center align-center mb-0" style="font-size: 10px;">(<i>Khusus produk Grifols Diagnostics, segera laporkan ke QA dan prinsipal Grifols Diagnostics jika terjadi penyimpangan suhu</i>)</p>
                         </div>
                     </div>
 

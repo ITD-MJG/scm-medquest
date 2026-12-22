@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Temperature Humidity Export PDF</title>
-    <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.min.css') }}">
+    <style>{!! file_get_contents(public_path('assets/bootstrap/css/bootstrap.min.css')) !!}</style>
     <style>
         body {
             font-family: Arial, sans-serif;

@@ -44,6 +44,9 @@ test('temperature humidity print view has new columns', function () {
     $secondTheadEnd = strpos($view, '</thead>', $secondTheadStart);
     $secondThead = substr($view, $secondTheadStart, $secondTheadEnd - $secondTheadStart);
 
+    expect($view)->not->toContain('assets/bootstrap/css/bootstrap.min.css');
+    expect($view)->toContain('.row{');
+
     expect($firstThead)->toContain('Acceptable Temperature Range')
         ->toContain('Location / Serial No.');
     expect($secondThead)->toContain('Time')

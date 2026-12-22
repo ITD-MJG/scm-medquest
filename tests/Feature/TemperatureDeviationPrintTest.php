@@ -42,10 +42,15 @@ test('temperature deviation print view has new columns', function () {
     $secondTheadEnd = strpos($view, '</thead>', $secondTheadStart);
     $secondThead = substr($view, $secondTheadStart, $secondTheadEnd - $secondTheadStart);
 
+    expect($view)->not->toContain('assets/bootstrap/css/bootstrap.min.css');
+    expect($view)->toContain('.row{');
+
     expect($view)->toContain('repeating-header-table')
         ->and($firstThead)->toContain('Annexure of the Temperature')
         ->toContain('Storage temp standard')
-        ->toContain('Reason of deviations');
+        ->toContain('Reason of deviations')
+        ->toContain('<p class="fw-bolder text-center align-center mb-0" style="font-size: 12px;">Specifically for Grifols Diagnostics products, immediately report to QA and Grifols Diagnostics principals if there is a temperature deviation</p>')
+        ->toContain('<p class="fw-bolder text-center align-center mb-0" style="font-size: 10px;">(<i>Khusus produk Grifols Diagnostics, segera laporkan ke QA dan prinsipal Grifols Diagnostics jika terjadi penyimpangan suhu</i>)</p>');
     expect($secondThead)->toContain('Temperature deviation')
         ->toContain('Risk analysis');
 });

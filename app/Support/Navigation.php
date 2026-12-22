@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\User;
+use Illuminate\Support\Str;
 
 class Navigation
 {
@@ -35,7 +36,7 @@ class Navigation
                 ['Locations', 'map-pin', 'locations.index', self::ADMINS],
                 ['Rooms', 'database', 'rooms.index', self::ADMINS],
                 ['Departments', 'building-2', 'departments.index', self::ADMINS],
-                ['Room Temperatures', 'database', 'room-temperatures.index', self::ADMINS],
+                ['Room Temperatures', 'database', 'app.room-temperatures.index', self::ADMINS],
                 ['Serial Numbers', 'layers', 'serial-numbers.index', self::ADMINS],
             ],
             'Admin Settings' => [
@@ -59,11 +60,16 @@ class Navigation
                     continue;
                 }
 
+                // Ported screens are full app.* names; the rest are still Filament resources.
+                [$routeName, $pattern] = str_starts_with($route, 'app.')
+                    ? [$route, Str::beforeLast($route, '.').'.*']
+                    : ["filament.dashboard.resources.$route", "filament.dashboard.resources.$route"];
+
                 $items[] = [
                     'label' => $name,
                     'icon' => $icon,
-                    'url' => route("filament.dashboard.resources.$route"),
-                    'active' => request()->routeIs("filament.dashboard.resources.$route"),
+                    'url' => route($routeName),
+                    'active' => request()->routeIs($pattern),
                 ];
             }
 

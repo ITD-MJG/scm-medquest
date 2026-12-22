@@ -131,10 +131,12 @@
 
 :root {
     --success: #15803d;
+    --warning: #b45309;
 }
 
 .dark {
     --success: #4ade80;
+    --warning: #fbbf24;
 }
 
 .toaster {
@@ -172,8 +174,16 @@
     --toast-accent: var(--success);
 }
 
-.toast[data-category='failed'] {
+.toast[data-category='error'] {
     --toast-accent: var(--destructive);
+}
+
+.toast[data-category='warning'] {
+    --toast-accent: var(--warning);
+}
+
+.toast[data-category='info'] {
+    --toast-accent: var(--primary);
 }
 
 .toast[data-category] {

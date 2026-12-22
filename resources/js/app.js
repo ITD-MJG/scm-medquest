@@ -80,3 +80,12 @@ document.addEventListener('click', (event) => {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
 });
+
+window.addEventListener('toast', ({ detail }) => {
+    document.querySelector('ol.toaster')?.toast?.({
+        category: detail.type === 'failed' ? 'error' : detail.type,
+        title: detail.body ? detail.message : undefined,
+        description: detail.body || detail.message,
+        duration: 5000,
+    });
+});

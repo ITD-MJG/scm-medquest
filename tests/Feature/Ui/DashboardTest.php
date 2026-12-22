@@ -93,5 +93,5 @@ it('renders the dashboard page', function () {
         ->assertOk()
         ->assertSee('Welcome back, Budi')
         ->assertSee('Total Data (this month)')
-        ->assertSee(route('filament.dashboard.resources.temperature-humidities.view', $record));
+        ->assertSee(route('app.temperature-humidities.show', $record));
 });

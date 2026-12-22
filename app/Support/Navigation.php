@@ -20,14 +20,14 @@ class Navigation
      */
     public static function for(User $user): array
     {
-        $temperature = fn (string $resource, ?string $all = null): array => [
-            ['All', 'database', $all ?? "$resource.index", null],
+        $temperature = fn (string $resource): array => [
+            ['All', 'database', "$resource.index", null],
             ['Pending Review', 'search', "$resource.reviewed", self::APPROVERS],
             ['Pending Acknowledgement', 'check', "$resource.acknowledged", self::APPROVERS],
         ];
 
         $groups = [
-            'Temperature & Humidity' => $temperature('temperature-humidities', 'app.temperature-humidities.index'),
+            'Temperature & Humidity' => $temperature('app.temperature-humidities'),
             'Temperature Deviation' => $temperature('temperature-deviations'),
             'Master Data' => [
                 ['Products', 'package', 'products.index', self::ADMINS],

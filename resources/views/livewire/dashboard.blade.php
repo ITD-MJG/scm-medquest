@@ -16,7 +16,7 @@
                     ['Pending Review', $stats['review'], 'reviewed', 'search', 'text-amber-600 dark:text-amber-400', 'bg-amber-50 dark:bg-amber-950/25'],
                     ['Pending Acknowledged', $stats['acknowledge'], 'acknowledged', 'check', 'text-sky-600 dark:text-sky-400', 'bg-sky-50 dark:bg-sky-950/25'],
                 ] as [$label, $value, $page, $icon, $iconClass, $bgClass])
-                    <a href="{{ route($resource === 'temperature-humidities' && $page === 'index' ? 'app.temperature-humidities.index' : "filament.dashboard.resources.$resource.$page") }}" class="flex min-h-24 flex-col justify-between gap-4 rounded-xl border border-border {{ $bgClass }} p-4 transition-colors hover:border-ring">
+                    <a href="{{ route($resource === 'temperature-humidities' ? "app.$resource.$page" : "filament.dashboard.resources.$resource.$page") }}" class="flex min-h-24 flex-col justify-between gap-4 rounded-xl border border-border {{ $bgClass }} p-4 transition-colors hover:border-ring">
                         <div class="flex items-start justify-between gap-3">
                             <span class="text-3xl leading-none font-semibold tracking-tight tabular-nums">{{ number_format($value) }}</span>
                             <span class="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/70 dark:bg-background/30 {{ $iconClass }}">

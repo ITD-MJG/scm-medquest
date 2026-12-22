@@ -4,13 +4,27 @@ namespace App\Models;
 
 use App\Services\TemperatureHumidityNotificationService;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class TemperatureHumidity extends Model
 {
+    use HasFactory;
+
+    public const TIME_SLOTS = ['0200', '0500', '0800', '1100', '1400', '1700', '2000', '2300'];
+
     protected $guarded = ['id'];
 
     protected static array $picUserCache = [];
+
+    /** Every reading has its time, temperature and PIC. */
+    public function scopeComplete(Builder $query): void
+    {
+        foreach (self::TIME_SLOTS as $slot) {
+            $query->whereNotNull("time_{$slot}")->whereNotNull("temp_{$slot}")->whereNotNull("pic_{$slot}");
+        }
+    }
 
     protected static function booted(): void
     {

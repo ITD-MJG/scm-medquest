@@ -1,4 +1,3 @@
-import './bootstrap';
 import "basecoat-css/all";
 
 const initBasecoat = () => {

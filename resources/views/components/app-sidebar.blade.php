@@ -6,7 +6,7 @@
                     <x-brand-logo class="h-7 w-auto" />
                     <span class="truncate text-sm font-semibold">{{ config('app.name') }}</span>
                 </a>
-                <button type="button" class="btn absolute top-1/2 right-0 -translate-y-1/2 md:hidden" data-variant="ghost" data-size="icon-sm" data-sidebar-toggle="app-sidebar" aria-label="Close navigation">
+                <button type="button" class="btn absolute top-1/2 right-0 -translate-y-1/2 md:hidden" data-variant="ghost" data-size="icon-sm" aria-label="Close navigation">
                     <x-ui-icon name="x" />
                 </button>
             </div>

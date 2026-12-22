@@ -200,5 +200,5 @@
 }
 
 .field[data-invalid] label {
-    color: #000;
+    color: var(--foreground);
 }

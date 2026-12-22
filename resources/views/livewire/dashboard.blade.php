@@ -30,7 +30,7 @@
         </section>
     @endforeach
 
-    <div class="grid gap-6 xl:grid-cols-2">
+    <div class="grid gap-6 2xl:grid-cols-2">
         @foreach ([
             ['Recent Temperature & Humidity', 'temperature-humidities', $recentHumidities, false],
             ['Recent Temperature Deviations', 'temperature-deviations', $recentDeviations, true],

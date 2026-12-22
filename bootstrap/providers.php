@@ -1,7 +1,13 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\CacheOptimizationServiceProvider;
+use App\Providers\Filament\DashboardPanelProvider;
+use App\Providers\UiServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\CacheOptimizationServiceProvider::class,
-    App\Providers\Filament\DashboardPanelProvider::class,
+    AppServiceProvider::class,
+    UiServiceProvider::class,
+    CacheOptimizationServiceProvider::class,
+    DashboardPanelProvider::class,
 ];

@@ -2,6 +2,8 @@
 
 ?><?php
 
+use App\Http\Controllers\Auth\AppLogoutController;
+use App\Http\Controllers\Auth\FirstTimePasswordChangeController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Jobs\ExportTemperaturePdf;
 use App\Livewire\Auth\Login;
@@ -88,5 +90,14 @@ Route::get('/pdf/temp-humidity-body', function () {
 // New UI, moved to /dashboard at cutover.
 Route::prefix('next')->name('app.')->group(function () {
     Route::get('/login', Login::class)->middleware('guest')->name('login');
-    Route::view('/dashboard', 'welcome')->middleware('auth')->name('dashboard');
+
+    Route::middleware(['auth', 'account.active'])->group(function () {
+        Route::post('/logout', AppLogoutController::class)->name('logout');
+        Route::get('/first-time-password-change', [FirstTimePasswordChangeController::class, 'create'])->name('password.first');
+        Route::post('/first-time-password-change', [FirstTimePasswordChangeController::class, 'store'])->name('password.first.update');
+    });
+
+    Route::middleware(['auth', 'account.active', 'password.changed'])->group(function () {
+        Route::view('/dashboard', 'welcome')->name('dashboard');
+    });
 });

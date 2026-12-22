@@ -24,7 +24,7 @@ class LogoutController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('filament.dashboard.auth.login')
+        return redirect()->route($request->boolean('next') ? 'app.login' : 'filament.dashboard.auth.login')
             ->with('error', self::DENIED_MESSAGE);
     }
 }

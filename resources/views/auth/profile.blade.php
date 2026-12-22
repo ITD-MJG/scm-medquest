@@ -5,13 +5,6 @@
             <p class="text-sm text-muted-foreground">Update your personal information and password.</p>
         </div>
 
-        @if (session('status'))
-            <div class="alert" role="status">
-                <x-ui-icon name="check" />
-                <p>{{ session('status') }}</p>
-            </div>
-        @endif
-
         <form method="POST" action="{{ route('app.profile.update') }}" class="space-y-6">
             @csrf
             @method('PUT')

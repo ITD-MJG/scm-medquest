@@ -29,9 +29,11 @@ it('updates name and email and keeps a blank password', function () {
 it('changes a confirmed password', function () {
     $user = uiUser();
 
-    $this->actingAs($user)->withSession(['password_hash_web' => 'stale'])
+    $this->actingAs($user)->withSession(['password_hash_web' => sessionHash($user)])
         ->put(route('app.profile.update'), profileData(['password' => 'NewPass123!', 'password_confirmation' => 'NewPass123!']))
-        ->assertSessionHasNoErrors()->assertSessionMissing('password_hash_web');
+        ->assertSessionHasNoErrors();
+
+    expect(session('password_hash_web'))->toBe(sessionHash($user->refresh()));
 
     expect(Hash::check('NewPass123!', $user->refresh()->password))->toBeTrue();
 });

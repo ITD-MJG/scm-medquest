@@ -44,7 +44,7 @@ class AccountAuthenticator
 
     public static function isAllowedEmail(?string $email): bool
     {
-        return is_string($email) && str_ends_with(strtolower($email), self::ALLOWED_EMAIL_DOMAIN);
+        return is_string($email) && str_ends_with($email, self::ALLOWED_EMAIL_DOMAIN);
     }
 
     /**

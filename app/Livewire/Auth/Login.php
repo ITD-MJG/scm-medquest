@@ -20,6 +20,9 @@ class Login extends Component
 
     public const DECAY_SECONDS = 60;
 
+    // Per address, high enough for an office behind one IP.
+    public const MAX_ATTEMPTS_PER_IP = 30;
+
     public string $login = '';
 
     public string $password = '';
@@ -38,8 +41,15 @@ class Login extends Component
         $login = trim((string) $validated['login']);
         $throttleKey = $this->throttleKey($login);
 
-        if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_ATTEMPTS)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
+        $ipKey = 'login-ip:'.request()->ip();
+        $blockedKey = match (true) {
+            RateLimiter::tooManyAttempts($throttleKey, self::MAX_ATTEMPTS) => $throttleKey,
+            RateLimiter::tooManyAttempts($ipKey, self::MAX_ATTEMPTS_PER_IP) => $ipKey,
+            default => null,
+        };
+
+        if ($blockedKey !== null) {
+            $seconds = RateLimiter::availableIn($blockedKey);
             $this->addError('login', "Too many login attempts. Please try again in {$seconds} seconds.");
             $this->reset('password');
 
@@ -55,6 +65,7 @@ class Login extends Component
         } catch (Throwable $exception) {
             report($exception);
             RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
+            RateLimiter::hit($ipKey, self::DECAY_SECONDS);
             $this->addError('login', LoginResult::INVALID->message());
             $this->reset('password');
 
@@ -63,6 +74,7 @@ class Login extends Component
 
         if ($result !== LoginResult::SUCCESS) {
             RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
+            RateLimiter::hit($ipKey, self::DECAY_SECONDS);
             $this->addError('login', $result->message());
             $this->reset('password');
 

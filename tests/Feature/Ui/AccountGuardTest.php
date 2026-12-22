@@ -25,9 +25,11 @@ it('shows the forced change form', function () {
 it('clears the flag after a valid change', function () {
     $user = uiUser(attributes: ['password_change_required' => true]);
 
-    $this->actingAs($user)->withSession(['password_hash_web' => 'stale'])
+    $this->actingAs($user)->withSession(['password_hash_web' => sessionHash($user)])
         ->post(route('app.password.first.update'), ['password' => 'NewPass123!', 'password_confirmation' => 'NewPass123!'])
-        ->assertRedirect(route('app.dashboard'))->assertSessionMissing('password_hash_web');
+        ->assertRedirect(route('app.dashboard'));
+
+    expect(session('password_hash_web'))->toBe(sessionHash($user->refresh()));
 
     $user->refresh();
     expect($user->password_change_required)->toBeFalse()
@@ -53,7 +55,8 @@ it('logs out', function () {
 it('turns a 403 on the new UI into logout and the new login page', function () {
     Route::get('next/_forbidden', fn () => abort(403))->middleware('web');
 
-    $this->actingAs(uiUser())->get('next/_forbidden')->assertRedirect(route('app.login'));
+    $this->actingAs(uiUser())->get('next/_forbidden')->assertRedirect(route('logout.403', ['next' => 1]));
+    $this->get(route('logout.403', ['next' => 1]))->assertRedirect(route('app.login'));
 
     expect(session('error'))->toStartWith('Access denied.');
     $this->assertGuest();

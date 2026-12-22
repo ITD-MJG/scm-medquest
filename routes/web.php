@@ -93,13 +93,13 @@ Route::get('/pdf/temp-humidity-body', function () {
 Route::prefix('next')->name('app.')->group(function () {
     Route::get('/login', Login::class)->middleware('guest')->name('login');
 
-    Route::middleware(['auth', 'account.active'])->group(function () {
+    Route::middleware(['auth', 'auth.session', 'account.active'])->group(function () {
         Route::post('/logout', AppLogoutController::class)->name('logout');
         Route::get('/first-time-password-change', [FirstTimePasswordChangeController::class, 'create'])->name('password.first');
         Route::post('/first-time-password-change', [FirstTimePasswordChangeController::class, 'store'])->name('password.first.update');
     });
 
-    Route::middleware(['auth', 'account.active', 'password.changed'])->group(function () {
+    Route::middleware(['auth', 'auth.session', 'account.active', 'password.changed'])->group(function () {
         Route::get('/dashboard', Dashboard::class)->name('dashboard');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

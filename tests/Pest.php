@@ -15,6 +15,11 @@ pest()->in('Unit/Services')->beforeEach(function () {
     $this->seed(RoleSeeder::class);
 });
 
+function sessionHash(\App\Models\User $user): string
+{
+    return auth()->guard('web')->hashPasswordForCookie($user->password);
+}
+
 function uiUser(?string $role = null, array $attributes = []): \App\Models\User
 {
     $user = \App\Models\User::factory()->create($attributes);

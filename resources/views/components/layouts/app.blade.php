@@ -183,6 +183,8 @@
             </main>
         </div>
 
+        <x-toast :message="session('status')" />
+
         @livewireScripts
     </body>
 </html>

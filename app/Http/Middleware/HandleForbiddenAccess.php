@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Http\Controllers\Auth\LogoutController;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -38,7 +37,7 @@ class HandleForbiddenAccess
                 ]);
 
                 // Redirect to logout with 403 flag
-                return $this->deny($request);
+                return redirect()->route('logout.403', $request->is('next', 'next/*') ? ['next' => 1] : []);
             }
 
             return $response;
@@ -53,20 +52,7 @@ class HandleForbiddenAccess
             ]);
 
             // Redirect to logout with 403 flag
-            return $this->deny($request);
+            return redirect()->route('logout.403', $request->is('next', 'next/*') ? ['next' => 1] : []);
         }
-    }
-
-    private function deny(Request $request): Response
-    {
-        if (! $request->is('next', 'next/*')) {
-            return redirect()->route('logout.403');
-        }
-
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->route('app.login')->with('error', LogoutController::DENIED_MESSAGE);
     }
 }

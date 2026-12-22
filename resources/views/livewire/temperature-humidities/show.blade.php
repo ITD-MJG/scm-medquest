@@ -6,7 +6,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-2xl font-semibold tracking-tight">View Temperature & Humidity</h1>
         <div class="flex flex-wrap gap-2">
-            @if ($canEdit && Route::has('app.temperature-humidities.edit'))
+            @if ($canEdit)
                 <a href="{{ route('app.temperature-humidities.edit', $sheet->id) }}" class="btn" data-variant="primary">
                     <x-ui-icon name="pencil" /> Edit
                 </a>

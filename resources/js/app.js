@@ -86,6 +86,6 @@ window.addEventListener('toast', ({ detail }) => {
         category: detail.type === 'failed' ? 'error' : detail.type,
         title: detail.body ? detail.message : undefined,
         description: detail.body || detail.message,
-        duration: 5000,
+        duration: detail.persistent ? -1 : 5000,
     });
 });

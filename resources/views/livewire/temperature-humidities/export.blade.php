@@ -57,6 +57,9 @@
 
         <div class="mt-5 flex flex-wrap justify-end gap-2">
             <button type="button" class="btn" data-variant="outline" x-on:click="$refs.export.close()">Cancel</button>
+            <button type="button" class="btn" data-variant="outline" wire:click="exportPdf" wire:loading.attr="disabled">
+                <x-ui-icon name="file-down" /> Export to PDF
+            </button>
             <button type="button" class="btn" data-variant="primary" wire:click="exportExcel" wire:loading.attr="disabled">
                 <x-ui-icon name="file-spreadsheet" /> Export to XLSX
             </button>

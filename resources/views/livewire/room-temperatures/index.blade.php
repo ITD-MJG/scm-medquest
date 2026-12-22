@@ -23,7 +23,7 @@
 
         <x-table-pagination :paginator="$records" :per-page="$perPage" position="top" />
 
-        <div class="overflow-x-auto">
+        <div class="relative overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="border-b border-border">
                     <tr>

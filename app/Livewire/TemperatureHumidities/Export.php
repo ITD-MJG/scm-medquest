@@ -4,13 +4,16 @@ namespace App\Livewire\TemperatureHumidities;
 
 use App\Exports\AllLocationsTemperatureHumidityExport;
 use App\Exports\TemperatureHumidityExport;
+use App\Jobs\ExportTemperaturePdf;
 use App\Livewire\Concerns\Toasts;
 use App\Models\Location;
 use App\Models\Room;
 use App\Models\TemperatureHumidity;
+use App\Support\TemperaturePdfExport;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
@@ -24,6 +27,8 @@ class Export extends Component
     private const ALL_LOCATIONS_EXPORTERS = ['Supply Chain Manager', 'QA Manager'];
 
     private const MONTH_TYPES = ['this_month', 'choose'];
+
+    private const PDF_LIMIT = 1000;
 
     public string $location_id = '';
 
@@ -66,6 +71,30 @@ class Export extends Component
             new TemperatureHumidityExport($records, $location->location_name),
             $this->filename($parts, $this->month($this->month_type, $this->chosen_month)),
         );
+    }
+
+    public function exportPdf(): void
+    {
+        $query = $this->sheets();
+        $total = $query->count();
+
+        if ($total === 0) {
+            $this->toast('No data is found', 'warning');
+
+            return;
+        }
+
+        if ($total > self::PDF_LIMIT) {
+            $this->toast('Data export limit', 'warning', "Your selection has {$total} records. Only the first 1,000 will be exported for performance.", persistent: true);
+        }
+
+        $token = (string) Str::uuid();
+
+        ExportTemperaturePdf::dispatch($token, TemperaturePdfExport::HUMIDITY, $query->limit(self::PDF_LIMIT)->pluck('id')->all(), auth()->id());
+
+        $this->dispatch('pdf-export-started', token: $token);
+        $this->dispatch('export-done');
+        $this->toast('Export started', 'info', 'Your PDF is being generated in the background. A preview will appear when it is ready.');
     }
 
     public function exportAll(): ?BinaryFileResponse

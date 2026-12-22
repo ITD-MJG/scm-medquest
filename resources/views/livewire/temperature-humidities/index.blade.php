@@ -62,7 +62,7 @@
 
         <x-table-pagination :paginator="$sheets" :per-page="$perPage" position="top" />
 
-        <div class="overflow-x-auto">
+        <div class="relative overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="border-b border-border text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     <tr>
@@ -132,4 +132,6 @@
 
         <x-table-pagination :paginator="$sheets" :per-page="$perPage" position="bottom" />
     </section>
+
+    <livewire:pdf-export-status />
 </div>

@@ -2,6 +2,7 @@
 
 use App\Livewire\TemperatureHumidities\Pending;
 use App\Models\Location;
+use App\Models\RoomTemperature;
 use App\Models\SerialNumber;
 use App\Models\TemperatureDeviation;
 use App\Models\TemperatureHumidity;
@@ -63,7 +64,9 @@ it('searches date and period', function () {
 });
 
 it('links a deviation only for an out-of-range reading in that slot', function () {
-    $sheet = pending('SN-A', ['temp_0800' => 99]);
+    // The factory's limits are random; the other slots read 5 and must be in range.
+    $standard = RoomTemperature::factory()->create(['temperature_start' => '2', 'temperature_end' => '8']);
+    $sheet = pending('SN-A', ['temp_0800' => 99, 'room_temperature_id' => $standard->id]);
     TemperatureDeviation::factory()->create([
         'temperature_humidity_id' => $sheet->id, 'time' => '11:10:00', 'temperature_deviation' => 99,
     ]);

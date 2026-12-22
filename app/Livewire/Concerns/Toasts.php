@@ -5,9 +5,9 @@ namespace App\Livewire\Concerns;
 trait Toasts
 {
     /** @param  'success'|'failed'|'warning'|'info'  $type */
-    public function toast(string $message, string $type = 'success', ?string $body = null): void
+    public function toast(string $message, string $type = 'success', ?string $body = null, bool $persistent = false): void
     {
-        $this->dispatch('toast', message: $message, type: $type, body: $body);
+        $this->dispatch('toast', message: $message, type: $type, body: $body, persistent: $persistent);
     }
 
     /** @param  'success'|'failed'|'warning'|'info'  $type */

@@ -25,6 +25,11 @@ class Form extends ResourceForm
         return 'app.rooms';
     }
 
+    protected function viewData(): array
+    {
+        return ['below' => $this->editing ? 'livewire.rooms._temperatures' : null];
+    }
+
     protected function fields(): array
     {
         return [

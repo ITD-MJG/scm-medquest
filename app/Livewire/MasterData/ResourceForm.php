@@ -32,6 +32,12 @@ abstract class ResourceForm extends Component
     /** @return array<string, array{label: string, type: 'text'|'textarea'|'toggle'|'select'|'combobox', rules: array, options?: iterable, default?: mixed, wide?: bool, createOnly?: bool}> */
     abstract protected function fields(): array;
 
+    /** Extra view data, e.g. the `below` partial name. */
+    protected function viewData(): array
+    {
+        return [];
+    }
+
     public function boot(): void
     {
         abort_unless(auth()->user()?->hasRole(ResourceIndex::ROLES), 403);
@@ -84,6 +90,8 @@ abstract class ResourceForm extends Component
             'title' => $title,
             'singular' => $this->singular(),
             'routeName' => $this->routeName(),
+            'below' => null,
+            ...$this->viewData(),
         ])->layout('components.layouts.app', [
             'title' => $title,
             'breadcrumbs' => [['label' => Str::title(Str::plural($this->singular())), 'url' => route($this->routeName().'.index')]],

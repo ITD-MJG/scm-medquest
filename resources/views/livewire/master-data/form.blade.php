@@ -46,4 +46,8 @@
             <a href="{{ route("{$routeName}.index") }}" class="btn" data-variant="outline">Cancel</a>
         </div>
     </form>
+
+    @if ($below)
+        @include($below)
+    @endif
 </div>

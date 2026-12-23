@@ -18,4 +18,6 @@
             </div>
         </dl>
     </section>
+
+    <livewire:rooms.temperatures :room="$room" />
 </div>

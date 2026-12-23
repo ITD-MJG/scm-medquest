@@ -42,7 +42,7 @@
                                             @endforeach
                                         </div>
                                     @elseif ($field['type'] === 'select')
-                                        <select id="{{ $key }}" class="input" wire:model="data.{{ $key }}" aria-invalid="{{ $invalid }}" @disabled($disabled)>
+                                        <select id="{{ $key }}" class="input" {{ ($field['live'] ?? false) ? 'wire:model.live' : 'wire:model' }}="data.{{ $key }}" aria-invalid="{{ $invalid }}" @disabled($disabled)>
                                             <option value="">Select an option</option>
                                             @foreach ($field['options'] as $value => $label)
                                                 <option value="{{ $value }}">{{ $label }}</option>

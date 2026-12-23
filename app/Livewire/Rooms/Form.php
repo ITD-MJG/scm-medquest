@@ -8,7 +8,7 @@ use App\Models\Room;
 
 class Form extends ResourceForm
 {
-    protected string $uuidColumn = 'roomId';
+    protected ?string $uuidColumn = 'roomId';
 
     protected function model(): string
     {

@@ -20,7 +20,10 @@ abstract class ResourceForm extends Component
 
     public array $data = [];
 
-    protected string $uuidColumn;
+    /** @var list<string> */
+    protected array $roles = ResourceIndex::ROLES;
+
+    protected ?string $uuidColumn = null;
 
     /** @return class-string<Model> */
     abstract protected function model(): string;
@@ -29,8 +32,36 @@ abstract class ResourceForm extends Component
 
     abstract protected function routeName(): string;
 
-    /** @return array<string, array{label: string, type: 'text'|'textarea'|'toggle'|'select'|'combobox', rules: array, options?: iterable, default?: mixed, wide?: bool, createOnly?: bool}> */
+    /** @return array<string, array{label: string, type: 'text'|'email'|'number'|'password'|'textarea'|'toggle'|'select'|'combobox'|'multiselect', rules: array, section?: string, help?: string, hideOnEdit?: bool, options?: iterable, default?: mixed, wide?: bool, createOnly?: bool}> */
     abstract protected function fields(): array;
+
+    /** @return array<string, array{title: string, description?: string}> headings for fields that name a `section` */
+    protected function sections(): array
+    {
+        return [];
+    }
+
+    protected function record(string $key): ?Model
+    {
+        return (new ($this->model()))->resolveRouteBinding($key);
+    }
+
+    /** Current form values of a record. */
+    protected function values(Model $record): array
+    {
+        return $record->attributesToArray();
+    }
+
+    protected function persist(array $data): Model
+    {
+        if ($this->editing) {
+            $this->editing->update($data);
+
+            return $this->editing;
+        }
+
+        return $this->model()::create($this->uuidColumn ? [...$data, $this->uuidColumn => (string) Str::orderedUuid()] : $data);
+    }
 
     /** Extra view data, e.g. the `below` partial name. */
     protected function viewData(): array
@@ -40,24 +71,31 @@ abstract class ResourceForm extends Component
 
     public function boot(): void
     {
-        abort_unless(auth()->user()?->hasRole(ResourceIndex::ROLES), 403);
+        abort_unless(auth()->user()?->hasRole($this->roles), 403);
     }
 
     public function mount(?string $record = null): void
     {
         if ($record !== null) {
-            $this->editing = (new ($this->model()))->resolveRouteBinding($record) ?? abort(404);
+            $this->editing = $this->record($record) ?? abort(404);
         }
 
+        $values = $this->editing ? $this->values($this->editing) : [];
+
         foreach ($this->fields() as $key => $field) {
-            $value = $this->editing ? $this->editing->getAttribute($key) : ($field['default'] ?? null);
-            $this->data[$key] = $value instanceof BackedEnum ? $value->value : $value;
+            $value = $this->editing ? ($values[$key] ?? null) : ($field['default'] ?? null);
+            $this->data[$key] = match (true) {
+                $value instanceof BackedEnum => $value->value,
+                $field['type'] === 'multiselect' => array_map(strval(...), $value ?? []),
+                default => $value,
+            };
         }
     }
 
     public function save(): void
     {
-        $fields = array_filter($this->fields(), fn (array $field) => ! ($this->editing && ($field['createOnly'] ?? false)));
+        $fields = array_filter($this->fields(), fn (array $field) => ! ($this->editing
+            && (($field['createOnly'] ?? false) || ($field['hideOnEdit'] ?? false))));
         $rules = $attributes = [];
 
         foreach ($fields as $key => $field) {
@@ -73,9 +111,7 @@ abstract class ResourceForm extends Component
             $data[$key] = ($this->data[$key] ?? null) === '' ? null : ($this->data[$key] ?? null);
         }
 
-        DB::transaction(fn () => $this->editing
-            ? $this->editing->update($data)
-            : $this->model()::create([...$data, $this->uuidColumn => (string) Str::orderedUuid()]));
+        DB::transaction(fn () => $this->persist($data));
 
         $this->flashToast(Str::ucfirst($this->singular()).' successfully '.($this->editing ? 'updated' : 'created'));
         $this->redirectRoute($this->routeName().'.index');
@@ -86,7 +122,10 @@ abstract class ResourceForm extends Component
         $title = ($this->editing ? 'Edit ' : 'Create ').Str::title($this->singular());
 
         return view('livewire.master-data.form', [
-            'fields' => $this->fields(),
+            'fields' => $this->editing
+                ? array_filter($this->fields(), fn (array $field) => ! ($field['hideOnEdit'] ?? false))
+                : $this->fields(),
+            'sections' => $this->sections(),
             'title' => $title,
             'singular' => $this->singular(),
             'routeName' => $this->routeName(),

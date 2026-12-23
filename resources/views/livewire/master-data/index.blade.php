@@ -5,9 +5,11 @@
             @if ($actions)
                 @include($actions)
             @endif
-            <a href="{{ route("{$routeName}.create") }}" class="btn" data-variant="primary">
-                <x-ui-icon name="plus" /> New {{ $singular }}
-            </a>
+            @if ($creatable)
+                <a href="{{ route("{$routeName}.create") }}" class="btn" data-variant="primary">
+                    <x-ui-icon name="plus" /> New {{ $singular }}
+                </a>
+            @endif
         </div>
     </div>
 
@@ -22,12 +24,19 @@
             @endif
         </div>
 
+        @php($selectable = $bulkDelete || $bulkActions)
+
         @if ($selected !== [])
-            <div class="mb-3">
-                <x-confirm-dialog action="deleteSelected" title="Delete selected {{ $plural }}?" :description="$deleteWarning"
-                    confirm="Delete" data-variant="destructive" data-size="sm">
-                    <x-ui-icon name="trash" /> Delete selected ({{ count($selected) }})
-                </x-confirm-dialog>
+            <div class="mb-3 flex flex-wrap gap-2">
+                @if ($bulkActions)
+                    @include($bulkActions)
+                @endif
+                @if ($bulkDelete)
+                    <x-confirm-dialog action="deleteSelected" title="Delete selected {{ $plural }}?" :description="$deleteWarning"
+                        confirm="Delete" data-variant="destructive" data-size="sm">
+                        <x-ui-icon name="trash" /> Delete selected ({{ count($selected) }})
+                    </x-confirm-dialog>
+                @endif
             </div>
         @endif
 
@@ -37,11 +46,13 @@
             <table class="w-full text-sm">
                 <thead class="border-b border-border text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     <tr>
-                        <th scope="col" class="w-10 px-3 py-2">
-                            <input type="checkbox" class="input" aria-label="Select all on this page"
-                                wire:click="toggleSelectPage(@js($rows->getCollection()->modelKeys()))"
-                                @checked($rows->isNotEmpty() && array_diff(array_map(strval(...), $rows->getCollection()->modelKeys()), $selected) === [])>
-                        </th>
+                        @if ($selectable)
+                            <th scope="col" class="w-10 px-3 py-2">
+                                <input type="checkbox" class="input" aria-label="Select all on this page"
+                                    wire:click="toggleSelectPage(@js($rows->getCollection()->modelKeys()))"
+                                    @checked($rows->isNotEmpty() && array_diff(array_map(strval(...), $rows->getCollection()->modelKeys()), $selected) === [])>
+                            </th>
+                        @endif
                         @foreach ($columns as $key => $column)
                             @if (isset($column['sort']))
                                 <x-sort-header :column="$key" :label="$column['label']" :sort-column="$sortColumn" :sort-direction="$sortDirection" />
@@ -57,10 +68,12 @@
                         <tr wire:key="row-{{ $row->getKey() }}"
                             @if ($viewable) data-row-href="{{ route("{$routeName}.show", $row) }}" @endif
                             @class(['border-b border-border last:border-0 hover:bg-muted/50', 'cursor-pointer' => $viewable])>
-                            <td class="px-3 py-2 align-top">
-                                <input type="checkbox" class="input" value="{{ $row->getKey() }}" wire:model.live="selected"
-                                    aria-label="Select {{ $singular }} {{ $row->getKey() }}">
-                            </td>
+                            @if ($selectable)
+                                <td class="px-3 py-2 align-top">
+                                    <input type="checkbox" class="input" value="{{ $row->getKey() }}" wire:model.live="selected"
+                                        aria-label="Select {{ $singular }} {{ $row->getKey() }}">
+                                </td>
+                            @endif
                             @foreach ($columns as $column)
                                 @php($value = $column['value']($row))
                                 <td class="px-3 py-2 align-top">
@@ -70,7 +83,16 @@
                                             <span class="sr-only">{{ $value ? 'Yes' : 'No' }}</span>
                                             @break
                                         @case('badge')
-                                            <span class="badge" data-variant="secondary">{{ $value }}</span>
+                                            <span class="badge" data-variant="{{ isset($column['variant']) ? $column['variant']($row) : 'secondary' }}">{{ $value }}</span>
+                                            @break
+                                        @case('badges')
+                                            <div class="flex flex-wrap gap-1">
+                                                @forelse ($value as $item)
+                                                    <span class="badge" data-variant="secondary">{{ $item }}</span>
+                                                @empty
+                                                    -
+                                                @endforelse
+                                            </div>
                                             @break
                                         @default
                                             {{ filled($value) ? $value : '-' }}
@@ -83,9 +105,14 @@
                                         <x-ui-icon name="eye" /> View
                                     </a>
                                 @endif
-                                <a href="{{ route("{$routeName}.edit", $row) }}" class="btn" data-variant="ghost" data-size="sm">
-                                    <x-ui-icon name="pencil" /> Edit
-                                </a>
+                                @if ($rowActions)
+                                    @include($rowActions)
+                                @endif
+                                @if ($editable)
+                                    <a href="{{ route("{$routeName}.edit", $row) }}" class="btn" data-variant="ghost" data-size="sm">
+                                        <x-ui-icon name="pencil" /> Edit
+                                    </a>
+                                @endif
                                 @if ($rowDelete)
                                     <x-confirm-dialog action="delete({{ $row->getKey() }})" title="Delete this {{ $singular }}?"
                                         :description="$deleteWarning" confirm="Delete" data-variant="destructive" data-size="sm">
@@ -96,7 +123,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ count($columns) + 2 }}" class="px-3 py-8 text-center text-muted-foreground">No {{ $plural }} found</td>
+                            <td colspan="{{ count($columns) + ($selectable ? 2 : 1) }}" class="px-3 py-8 text-center text-muted-foreground">No {{ $plural }} found</td>
                         </tr>
                     @endforelse
                 </tbody>

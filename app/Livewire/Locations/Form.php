@@ -7,7 +7,7 @@ use App\Models\Location;
 
 class Form extends ResourceForm
 {
-    protected string $uuidColumn = 'locationId';
+    protected ?string $uuidColumn = 'locationId';
 
     protected function model(): string
     {

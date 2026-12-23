@@ -7,7 +7,7 @@ use App\Models\Carrier;
 
 class Form extends ResourceForm
 {
-    protected string $uuidColumn = 'carrierId';
+    protected ?string $uuidColumn = 'carrierId';
 
     protected function model(): string
     {

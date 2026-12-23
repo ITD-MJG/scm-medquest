@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 
 class Form extends ResourceForm
 {
-    protected string $uuidColumn = 'principalId';
+    protected ?string $uuidColumn = 'principalId';
 
     protected function model(): string
     {

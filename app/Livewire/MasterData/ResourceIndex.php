@@ -17,6 +17,15 @@ abstract class ResourceIndex extends Component
 
     public const ROLES = ['Super Admin', 'Admin'];
 
+    /** @var list<string> */
+    protected array $roles = self::ROLES;
+
+    protected bool $creatable = true;
+
+    protected bool $editable = true;
+
+    protected bool $bulkDelete = true;
+
     protected bool $viewable = false;
 
     protected bool $rowDelete = true;
@@ -35,13 +44,13 @@ abstract class ResourceIndex extends Component
     /**
      * `search` is a column or "relation.column"; `sort` a column or subquery.
      *
-     * @return array<string, array{label: string, value: \Closure, search?: string, sort?: mixed, type?: 'text'|'boolean'|'badge'}>
+     * @return array<string, array{label: string, value: \Closure, search?: string, sort?: mixed, type?: 'text'|'boolean'|'badge'|'badges', variant?: \Closure}>
      */
     abstract protected function columns(): array;
 
     public function boot(): void
     {
-        abort_unless(auth()->user()?->hasRole(self::ROLES), 403);
+        abort_unless(auth()->user()?->hasRole($this->roles), 403);
     }
 
     protected function query(): Builder
@@ -60,22 +69,49 @@ abstract class ResourceIndex extends Component
         return [];
     }
 
+    /** Why a record must be kept, or null when it can be deleted. */
+    protected function blockedReason(Model $record): ?string
+    {
+        return null;
+    }
+
     public function delete(int $id): void
     {
         abort_unless($this->rowDelete, 404);
 
-        DB::transaction(fn () => $this->model()::findOrFail($id)->delete());
-
-        $this->resetTable();
-        $this->toast('Deleted');
+        $this->destroy([$this->query()->findOrFail($id)]);
     }
 
     public function deleteSelected(): void
     {
-        DB::transaction(fn () => $this->model()::whereKey($this->selected)->get()->each->delete());
+        abort_unless($this->bulkDelete, 404);
+
+        $this->destroy($this->query()->whereKey($this->selected)->get());
+    }
+
+    private function destroy(iterable $records): void
+    {
+        $reasons = [];
+        $deleted = 0;
+
+        DB::transaction(function () use ($records, &$reasons, &$deleted) {
+            foreach ($records as $record) {
+                if ($reason = $this->blockedReason($record)) {
+                    $reasons[$reason] = true;
+                } else {
+                    $record->delete();
+                    $deleted++;
+                }
+            }
+        });
 
         $this->resetTable();
-        $this->toast('Deleted');
+
+        if ($reasons === []) {
+            $this->toast('Deleted');
+        } else {
+            $this->toast($deleted ? 'Some records were not deleted' : 'Not deleted', 'warning', implode(' ', array_keys($reasons)));
+        }
     }
 
     public function render(): View
@@ -98,6 +134,11 @@ abstract class ResourceIndex extends Component
             'routeName' => $this->routeName(),
             'viewable' => $this->viewable,
             'rowDelete' => $this->rowDelete,
+            'creatable' => $this->creatable,
+            'editable' => $this->editable,
+            'bulkDelete' => $this->bulkDelete,
+            'rowActions' => null,
+            'bulkActions' => null,
             'deleteWarning' => $this->deleteWarning,
             'plural' => Str::lower($this->title()),
             'actions' => null,

@@ -35,7 +35,7 @@ class Navigation
                 ['Carriers', 'incoming', 'app.carriers.index', self::ADMINS],
                 ['Locations', 'map-pin', 'app.locations.index', self::ADMINS],
                 ['Rooms', 'database', 'app.rooms.index', self::ADMINS],
-                ['Departments', 'building-2', 'departments.index', self::ADMINS],
+                ['Departments', 'building-2', 'app.departments.index', self::ADMINS],
                 ['Room Temperatures', 'database', 'app.room-temperatures.index', self::ADMINS],
                 ['Serial Numbers', 'layers', 'app.serial-numbers.index', self::ADMINS],
             ],

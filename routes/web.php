@@ -11,6 +11,8 @@ use App\Livewire\Auth\Login;
 use App\Livewire\Carriers\Form as CarrierForm;
 use App\Livewire\Carriers\Index as CarrierIndex;
 use App\Livewire\Dashboard;
+use App\Livewire\Departments\Form as DepartmentForm;
+use App\Livewire\Departments\Index as DepartmentIndex;
 use App\Livewire\Locations\Form as LocationForm;
 use App\Livewire\Locations\Index as LocationIndex;
 use App\Livewire\Locations\Show as LocationShow;
@@ -160,6 +162,9 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/rooms/create', RoomForm::class)->name('rooms.create');
         Route::get('/rooms/{record}/edit', RoomForm::class)->name('rooms.edit');
         Route::get('/rooms/{record}', RoomShow::class)->name('rooms.show');
+        Route::get('/departments', DepartmentIndex::class)->name('departments.index');
+        Route::get('/departments/create', DepartmentForm::class)->name('departments.create');
+        Route::get('/departments/{record}/edit', DepartmentForm::class)->name('departments.edit');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

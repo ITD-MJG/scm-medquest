@@ -92,6 +92,19 @@ abstract class ResourceForm extends Component
         }
     }
 
+    /** A crafted request must not put a list where one value belongs, or the reverse. */
+    public function updatedData(): void
+    {
+        foreach ($this->fields() as $key => $field) {
+            $value = $this->data[$key] ?? null;
+            $valid = $field['type'] === 'multiselect'
+                ? is_array($value) && array_filter($value, is_scalar(...)) === $value
+                : $value === null || is_scalar($value);
+
+            abort_unless($valid, 422);
+        }
+    }
+
     public function save(): void
     {
         $fields = array_filter($this->fields(), fn (array $field) => ! ($this->editing

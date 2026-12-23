@@ -152,11 +152,19 @@ class Index extends ResourceIndex
 
     public function deactivateSelected(): void
     {
-        $this->eachSelected(function (User $user) {
-            if (! $user->is(auth()->user())) {
-                $user->update(['is_active' => false]);
-            }
-        }, 'Users deactivated');
+        $self = (string) auth()->id();
+        $includesSelf = in_array($self, array_map(strval(...), $this->selected), true);
+        $this->selected = array_values(array_filter($this->selected, fn ($id) => (string) $id !== $self));
+        $skipped = $includesSelf ? 'Your own account was not deactivated.' : null;
+
+        if ($this->selected === []) {
+            $this->resetTable();
+            $this->toast('Not deactivated', 'warning', $skipped);
+
+            return;
+        }
+
+        $this->eachSelected(fn (User $user) => $user->update(['is_active' => false]), 'Users deactivated', $skipped);
     }
 
     public function forcePasswordChangeSelected(): void
@@ -187,13 +195,13 @@ class Index extends ResourceIndex
         $user->update(['username' => Username::for($user->name, $user->id)]);
     }
 
-    private function eachSelected(Closure $change, string $message): void
+    private function eachSelected(Closure $change, string $message, ?string $body = null): void
     {
         DB::transaction(fn () => User::whereKeyNot(1)->whereKey($this->selected)->get()->each(function (User $user) use ($change) {
             $change($user);
         }));
 
         $this->resetTable();
-        $this->toast($message);
+        $this->toast($message, 'success', $body);
     }
 }

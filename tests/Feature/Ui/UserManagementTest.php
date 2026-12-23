@@ -166,3 +166,20 @@ it('renders the pages and links them from the sidebar', function () {
     $this->get(route('app.users.create'))->assertOk()->assertSee('Require Password Change');
     $this->get(route('app.users.edit', newUser()))->assertOk()->assertDontSee('Require Password Change');
 });
+
+it('says so when bulk deactivate skips your own account', function () {
+    $me = (string) $this->actor->id;
+
+    Livewire::test(Index::class)->set('selected', [$me])->call('deactivateSelected')
+        ->assertDispatched('toast', message: 'Not deactivated', type: 'warning');
+    Livewire::test(Index::class)->set('selected', [$me, (string) newUser()->id])->call('deactivateSelected')
+        ->assertDispatched('toast', message: 'Users deactivated', body: 'Your own account was not deactivated.');
+});
+
+it('rejects a malformed value instead of failing', function (string $key, mixed $value) {
+    Livewire::test(Form::class)->set($key, $value)->assertStatus(422);
+})->with([
+    'role list' => ['data.role', ['2', '3']],
+    'location list' => ['data.location_id', ['1']],
+    'nested name' => ['data.name.0', 'x'],
+]);

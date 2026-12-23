@@ -60,3 +60,7 @@ it('renders the pages and links them from the sidebar', function () {
     $this->withoutVite()->get(route('app.departments.create'))->assertOk()->assertSee('Active');
     $this->withoutVite()->get(route('app.departments.edit', $department))->assertOk()->assertSee('Supply Chain');
 });
+
+it('rejects a list sent as the code', function () {
+    Livewire::test(Form::class)->set('data.code', ['a', 'b'])->assertStatus(422);
+});

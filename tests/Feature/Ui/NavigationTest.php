@@ -44,18 +44,14 @@ it('renders the layout with the menu, profile and log out', function () {
         ->assertDontSee('Permissions');
 });
 
-it('gives every sidebar group an icon', function () {
-    $user = uiUser('Super Admin');
+it('lists every group as a labelled nav group with its links always shown', function () {
+    $this->withoutVite()->actingAs(uiUser('Super Admin'));
+    $html = Blade::render('<x-app-sidebar />');
 
-    expect(array_column(Navigation::for($user), 'icon', 'label'))->toBe([
-        'Temperature & Humidity' => 'thermometer',
-        'Temperature Deviation' => 'triangle-alert',
-        'Master Data' => 'database',
-        'Admin Settings' => 'settings',
-    ]);
+    expect($html)->not->toContain('<details')->not->toContain('<summary');
 
-    $this->withoutVite()->actingAs($user);
-    preg_match_all('/<summary>(.*?)<\/summary>/s', Blade::render('<x-app-sidebar />'), $summaries);
+    preg_match_all('/<div role="group" aria-labelledby="([^"]+)">\s*<h3 id="\1">(.*?)<\/h3>/s', $html, $groups);
 
-    expect($summaries[1])->toHaveCount(4)->each->toContain('<svg');
+    expect(array_map(html_entity_decode(...), $groups[2]))
+        ->toBe(['Temperature & Humidity', 'Temperature Deviation', 'Master Data', 'Admin Settings']);
 });

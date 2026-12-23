@@ -21,25 +21,24 @@
                             <span>Dashboard</span>
                         </a>
                     </li>
-                    @foreach (\App\Support\Navigation::for(auth()->user()) as $group)
-                        <li>
-                            <details @if (collect($group['items'])->contains('active', true)) open @endif>
-                                <summary><x-ui-icon :name="$group['icon']" /><span>{{ $group['label'] }}</span></summary>
-                                <ul>
-                                    @foreach ($group['items'] as $item)
-                                        <li>
-                                            <a href="{{ $item['url'] }}" @if ($item['active']) aria-current="page" @endif>
-                                                <x-ui-icon :name="$item['icon']" />
-                                                <span>{{ $item['label'] }}</span>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </details>
-                        </li>
-                    @endforeach
                 </ul>
             </div>
+
+            @foreach (\App\Support\Navigation::for(auth()->user()) as $group)
+                <div role="group" aria-labelledby="nav-{{ \Illuminate\Support\Str::slug($group['label']) }}">
+                    <h3 id="nav-{{ \Illuminate\Support\Str::slug($group['label']) }}">{{ $group['label'] }}</h3>
+                    <ul>
+                        @foreach ($group['items'] as $item)
+                            <li>
+                                <a href="{{ $item['url'] }}" @if ($item['active']) aria-current="page" @endif>
+                                    <x-ui-icon :name="$item['icon']" />
+                                    <span>{{ $item['label'] }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
         </section>
 
         <footer class="mt-auto border-t border-sidebar-border">

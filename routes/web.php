@@ -7,6 +7,8 @@ use App\Http\Controllers\Auth\FirstTimePasswordChangeController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Jobs\ExportTemperaturePdf;
+use App\Livewire\ApprovalFlows\Form as ApprovalFlowForm;
+use App\Livewire\ApprovalFlows\Index as ApprovalFlowIndex;
 use App\Livewire\Auth\Login;
 use App\Livewire\Carriers\Form as CarrierForm;
 use App\Livewire\Carriers\Index as CarrierIndex;
@@ -187,6 +189,9 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/sap-connections/create', SapConnectionForm::class)->name('sap-connections.create');
         Route::get('/sap-connections/{record}/edit', SapConnectionForm::class)->name('sap-connections.edit');
         Route::get('/sap-connections/{record}', SapConnectionShow::class)->name('sap-connections.show');
+        Route::get('/approval-flows', ApprovalFlowIndex::class)->name('approval-flows.index');
+        Route::get('/approval-flows/create', ApprovalFlowForm::class)->name('approval-flows.create');
+        Route::get('/approval-flows/{record}/edit', ApprovalFlowForm::class)->name('approval-flows.edit');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

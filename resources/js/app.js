@@ -102,6 +102,19 @@ window.addEventListener('toast', ({ detail }) => {
     });
 });
 
+// Remembered server-side so the reminder stays closed on the next page.
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-signature-reminder-close]');
+
+    if (button) {
+        fetch(button.dataset.signatureReminderClose, {
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
+            keepalive: true,
+        });
+    }
+});
+
 // Rows open their view page; controls and dialogs inside them keep their own clicks.
 document.addEventListener('click', (event) => {
     const row = event.target.closest('tr[data-row-href]');

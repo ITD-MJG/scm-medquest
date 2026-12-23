@@ -19,4 +19,5 @@
             </div>
         </li>
     @endif
+    {{ $slot }}
 </ol>

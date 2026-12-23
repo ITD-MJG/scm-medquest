@@ -205,5 +205,10 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::get('/profile/signature', [ProfileController::class, 'signature'])->name('profile.signature');
         Route::delete('/profile/signature', [ProfileController::class, 'destroySignature'])->name('profile.signature.destroy');
+        Route::post('/profile/signature-reminder/close', function () {
+            session()->put('signature_reminder_closed', true);
+
+            return response()->noContent();
+        })->name('profile.signature-reminder.close');
     });
 });

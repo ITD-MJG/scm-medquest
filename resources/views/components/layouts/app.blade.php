@@ -183,7 +183,9 @@
             </main>
         </div>
 
-        <x-toaster />
+        <x-toaster>
+            <x-signature-reminder />
+        </x-toaster>
 
         @livewireScripts
     </body>

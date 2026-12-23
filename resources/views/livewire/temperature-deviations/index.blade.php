@@ -2,6 +2,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-2xl font-semibold tracking-tight">All Temperature Deviations</h1>
         <div class="flex flex-wrap gap-2">
+            <livewire:temperature-deviations.export />
             @if ($canCreate)
                 <a href="{{ route('app.temperature-deviations.create') }}" class="btn" data-variant="primary">
                     <x-ui-icon name="plus" /> New Temperature Deviation
@@ -109,4 +110,6 @@
 
         <x-table-pagination :paginator="$deviations" :per-page="$perPage" position="bottom" />
     </section>
+
+    <livewire:pdf-export-status />
 </div>

@@ -5,6 +5,7 @@ namespace App\Livewire\TemperatureHumidities;
 use App\Exports\AllLocationsTemperatureHumidityExport;
 use App\Exports\TemperatureHumidityExport;
 use App\Jobs\ExportTemperaturePdf;
+use App\Livewire\Concerns\ChoosesMonth;
 use App\Livewire\Concerns\Toasts;
 use App\Models\Location;
 use App\Models\Room;
@@ -22,11 +23,9 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 /** The export dialogs of the All list. */
 class Export extends Component
 {
-    use Toasts;
+    use ChoosesMonth, Toasts;
 
     private const ALL_LOCATIONS_EXPORTERS = ['Supply Chain Manager', 'QA Manager'];
-
-    private const MONTH_TYPES = ['this_month', 'choose'];
 
     private const PDF_LIMIT = 1000;
 
@@ -178,25 +177,6 @@ class Export extends Component
     private function canExportAll(): bool
     {
         return auth()->user()->location_id === null && auth()->user()->hasRole(self::ALL_LOCATIONS_EXPORTERS);
-    }
-
-    private function monthRules(string $type, string $chosen): array
-    {
-        return [
-            $type => ['required', Rule::in(self::MONTH_TYPES)],
-            $chosen => ["required_if:{$type},choose", 'nullable', 'date_format:Y-m'],
-        ];
-    }
-
-    private function month(string $type, string $chosen): Carbon
-    {
-        return ($type === 'choose' ? Carbon::parse($chosen.'-01') : Carbon::now())->startOfMonth();
-    }
-
-    /** @return array{string, string} */
-    private function bounds(Carbon $month): array
-    {
-        return [$month->toDateString(), $month->copy()->endOfMonth()->toDateString()];
     }
 
     /** @param  list<string>  $parts */

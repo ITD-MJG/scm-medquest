@@ -24,45 +24,18 @@
                 <input id="search" type="search" class="input" placeholder="Search..." wire:model.live.debounce.300ms="search">
             </div>
 
-            {{-- wire:ignore.self keeps the dropdown open while the room list updates. --}}
-            <div class="popover ml-auto">
-                <button id="sheet-filter-trigger" type="button" class="btn w-fit" data-variant="outline" data-size="lg"
-                    aria-expanded="false" aria-controls="sheet-filter-popover" wire:ignore.self>
-                    <x-ui-icon name="filter" />
-                    <span>Filter</span>
-                    @if ($activeFilterCount > 0)
-                        <span class="badge" data-variant="secondary" data-filter-count="{{ $activeFilterCount }}">{{ $activeFilterCount }}</span>
-                    @endif
-                </button>
-                <div id="sheet-filter-popover" class="w-72 max-w-[calc(100vw-2rem)] overflow-visible!" data-popover
-                    data-align="end" aria-hidden="true" inert wire:ignore.self>
-                    <form class="flex flex-col gap-3" wire:submit.prevent="applyFilters">
-                        <x-combobox name="pendingLocation" label="Location" :options="$locations" :value="$pendingLocation"
-                            placeholder="All locations" wire:model.live="pendingLocation" />
+            <x-filter-popover name="sheet" :count="$activeFilterCount" :resettable="$pendingLocation !== '' || $pendingPeriod !== ''">
+                <x-combobox name="pendingLocation" label="Location" :options="$locations" :value="$pendingLocation"
+                    placeholder="All locations" wire:model.live="pendingLocation" />
 
-                        <x-combobox name="pendingRoom" label="Room" :options="$rooms" :value="$pendingRoom"
-                            placeholder="All rooms" :disabled="$pendingLocation === ''" wire:model.live="pendingRoom" />
+                <x-combobox name="pendingRoom" label="Room" :options="$rooms" :value="$pendingRoom"
+                    placeholder="All rooms" :disabled="$pendingLocation === ''" wire:model.live="pendingRoom" />
 
-                        <div class="field">
-                            <label for="periodFilter">Period</label>
-                            <input id="periodFilter" type="month" class="input" wire:model="pendingPeriod">
-                        </div>
-
-                        <button type="button" class="btn w-full" data-variant="primary" wire:click="applyFilters"
-                            onclick="this.closest('.popover')?.querySelector(':scope > button')?.click()">
-                            <x-ui-icon name="filter" />
-                            <span>Apply Filter</span>
-                        </button>
-
-                        @if ($activeFilterCount > 0 || $pendingLocation !== '' || $pendingPeriod !== '')
-                            <button type="button" class="btn w-full" data-variant="ghost" wire:click="resetFilters">
-                                <x-ui-icon name="refresh-cw" />
-                                <span>Reset filters</span>
-                            </button>
-                        @endif
-                    </form>
+                <div class="field">
+                    <label for="periodFilter">Period</label>
+                    <input id="periodFilter" type="month" class="input" wire:model="pendingPeriod">
                 </div>
-            </div>
+            </x-filter-popover>
         </div>
 
         <div class="mb-3 flex flex-wrap items-center gap-4 text-sm">

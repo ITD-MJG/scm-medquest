@@ -29,24 +29,24 @@ class Index extends Component
 
     public string $periodFilter = '';
 
-    public function updatedLocationFilter(): void
-    {
-        $this->resetTable();
-    }
+    /** What the Filter dropdown holds until "Apply Filter". */
+    public string $pendingLocation = '';
 
-    public function updatedRoomFilter(): void
-    {
-        $this->resetTable();
-    }
+    public string $pendingRoom = '';
 
-    public function updatedPeriodFilter(): void
+    public string $pendingPeriod = '';
+
+    public function applyFilters(): void
     {
+        $this->locationFilter = $this->pendingLocation;
+        $this->roomFilter = $this->pendingRoom;
+        $this->periodFilter = $this->pendingPeriod;
         $this->resetTable();
     }
 
     public function resetFilters(): void
     {
-        $this->reset('locationFilter', 'roomFilter', 'periodFilter');
+        $this->reset('locationFilter', 'roomFilter', 'periodFilter', 'pendingLocation', 'pendingRoom', 'pendingPeriod');
         $this->resetTable();
     }
 
@@ -82,6 +82,10 @@ class Index extends Component
             'deviations' => $query->orderByDesc('created_at')->orderByDesc('id')->paginate($this->pageSize()),
             'locations' => Location::whereIn('location_code', ['BP1', 'BP2'])->orderBy('location_name')->pluck('location_name', 'id'),
             'rooms' => Room::orderBy('room_name')->pluck('room_name', 'id'),
+            'activeFilterCount' => count(array_filter(
+                [$this->locationFilter, $this->roomFilter, $this->periodFilter],
+                fn (string $value) => $value !== '',
+            )),
             'canCreate' => $user->hasRole(self::CREATORS),
             'canModify' => $user->hasRole(self::MODIFIERS),
         ])->layout('components.layouts.app', ['title' => 'All Temperature Deviations']);

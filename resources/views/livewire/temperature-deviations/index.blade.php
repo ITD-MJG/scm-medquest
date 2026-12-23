@@ -12,37 +12,35 @@
     </div>
 
     <section class="min-w-0 rounded-xl border border-border bg-card p-4">
-        <div class="mb-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="field">
-                <label for="search">Search</label>
-                <input id="search" type="search" class="input" wire:model.live.debounce.300ms="search">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="field w-full max-w-sm">
+                <label for="search" class="sr-only">Search temperature deviations</label>
+                <input id="search" type="search" class="input" placeholder="Search..." wire:model.live.debounce.300ms="search">
             </div>
-            @foreach (['locationFilter' => ['Location', $locations], 'roomFilter' => ['Room', $rooms]] as $field => [$label, $options])
+
+            <x-filter-popover name="deviation" :count="$activeFilterCount"
+                :resettable="$pendingLocation !== '' || $pendingRoom !== '' || $pendingPeriod !== ''">
+                <x-combobox name="pendingLocation" label="Location" :options="$locations" :value="$pendingLocation"
+                    placeholder="All locations" wire:model.live="pendingLocation" />
+
+                <x-combobox name="pendingRoom" label="Room" :options="$rooms" :value="$pendingRoom"
+                    placeholder="All rooms" wire:model.live="pendingRoom" />
+
                 <div class="field">
-                    <label for="{{ $field }}">{{ $label }}</label>
-                    <select id="{{ $field }}" class="input" wire:model.live="{{ $field }}">
-                        <option value="">All</option>
-                        @foreach ($options as $id => $name)
-                            <option value="{{ $id }}">{{ $name }}</option>
-                        @endforeach
-                    </select>
+                    <label for="periodFilter">Period</label>
+                    <input id="periodFilter" type="month" class="input" wire:model="pendingPeriod">
                 </div>
-            @endforeach
-            <div class="field">
-                <label for="periodFilter">Period</label>
-                <input id="periodFilter" type="month" class="input" wire:model.live="periodFilter">
-            </div>
+            </x-filter-popover>
         </div>
 
-        <div class="mb-3 flex flex-wrap items-center gap-4 text-sm">
-            <button type="button" class="btn" data-variant="ghost" data-size="sm" wire:click="resetFilters">Reset filters</button>
-            @if ($selected !== [])
+        @if ($selected !== [])
+            <div class="mb-3">
                 <x-confirm-dialog action="deleteSelected" title="Delete selected deviations?" description="This cannot be undone."
                     confirm="Delete" data-variant="destructive" data-size="sm">
                     <x-ui-icon name="trash" /> Delete selected ({{ count($selected) }})
                 </x-confirm-dialog>
-            @endif
-        </div>
+            </div>
+        @endif
 
         <x-table-pagination :paginator="$deviations" :per-page="$perPage" position="top" />
 

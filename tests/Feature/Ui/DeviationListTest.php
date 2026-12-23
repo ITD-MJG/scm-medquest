@@ -75,14 +75,34 @@ it('ignores a crafted sort column', function () {
     deviationsAs()->set('sortColumn', 'no_such_column')->assertSee('WHY-A');
 });
 
-it('filters by location, room and period month', function () {
+it('filters by location, room and period month, once applied', function () {
     $a = deviated('WHY-A', ['date' => '2026-11-30']);
     $b = deviated('WHY-B', ['date' => '2026-12-31']);
 
-    deviationsAs()->set('locationFilter', (string) $a->location_id)->assertSee('WHY-A')->assertDontSee('WHY-B');
-    deviationsAs()->set('roomFilter', (string) $b->room_id)->assertSee('WHY-B')->assertDontSee('WHY-A');
-    deviationsAs()->set('periodFilter', '2026-12')->assertSee('WHY-B')->assertDontSee('WHY-A')
-        ->call('resetFilters')->assertSee('WHY-A');
+    deviationsAs()->set('pendingLocation', (string) $a->location_id)->assertSee('WHY-B')
+        ->call('applyFilters')->assertSee('WHY-A')->assertDontSee('WHY-B');
+    deviationsAs()->set('pendingRoom', (string) $b->room_id)->call('applyFilters')->assertSee('WHY-B')->assertDontSee('WHY-A');
+    deviationsAs()->set('pendingPeriod', '2026-12')->call('applyFilters')->assertSee('WHY-B')->assertDontSee('WHY-A');
+});
+
+it('keeps the filters in a dropdown with search outside it', function () {
+    deviated('WHY-A');
+
+    deviationsAs()->assertSeeHtmlInOrder(['id="search"', 'id="deviation-filter-popover"', 'id="field-pendingLocation"',
+        'id="field-pendingRoom"', 'id="periodFilter"', 'Apply Filter'])
+        ->assertDontSee('Reset filters');
+});
+
+it('counts the applied filters and resets them', function () {
+    $record = deviated('WHY-A', ['date' => '2026-12-10']);
+    deviated('WHY-B', ['date' => '2026-11-10']);
+
+    deviationsAs()->assertDontSeeHtml('data-filter-count')
+        ->set('pendingLocation', (string) $record->location_id)->assertSee('Reset filters')
+        ->set('pendingPeriod', '2026-12')->call('applyFilters')
+        ->assertSeeHtml('data-filter-count="2"')->assertDontSee('WHY-B')
+        ->call('resetFilters')->assertSet('pendingPeriod', '')->assertSet('locationFilter', '')
+        ->assertDontSeeHtml('data-filter-count')->assertSee('WHY-B');
 });
 
 it('offers New only to Supply Chain Officer and Security', function (string $role, bool $offered) {

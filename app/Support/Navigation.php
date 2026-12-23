@@ -33,7 +33,7 @@ class Navigation
                 ['Products', 'package', 'app.products.index', self::ADMINS],
                 ['Principals', 'building-2', 'app.principals.index', self::ADMINS],
                 ['Carriers', 'incoming', 'app.carriers.index', self::ADMINS],
-                ['Locations', 'map-pin', 'locations.index', self::ADMINS],
+                ['Locations', 'map-pin', 'app.locations.index', self::ADMINS],
                 ['Rooms', 'database', 'rooms.index', self::ADMINS],
                 ['Departments', 'building-2', 'departments.index', self::ADMINS],
                 ['Room Temperatures', 'database', 'app.room-temperatures.index', self::ADMINS],

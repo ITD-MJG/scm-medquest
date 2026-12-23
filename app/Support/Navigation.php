@@ -32,7 +32,7 @@ class Navigation
             'Master Data' => [
                 ['Products', 'package', 'products.index', self::ADMINS],
                 ['Principals', 'building-2', 'principals.index', self::ADMINS],
-                ['Carriers', 'incoming', 'carriers.index', self::ADMINS],
+                ['Carriers', 'incoming', 'app.carriers.index', self::ADMINS],
                 ['Locations', 'map-pin', 'locations.index', self::ADMINS],
                 ['Rooms', 'database', 'rooms.index', self::ADMINS],
                 ['Departments', 'building-2', 'departments.index', self::ADMINS],

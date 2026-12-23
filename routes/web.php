@@ -8,6 +8,8 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Jobs\ExportTemperaturePdf;
 use App\Livewire\Auth\Login;
+use App\Livewire\Carriers\Form as CarrierForm;
+use App\Livewire\Carriers\Index as CarrierIndex;
 use App\Livewire\Dashboard;
 use App\Livewire\RoomTemperatures\Form as RoomTemperatureForm;
 use App\Livewire\RoomTemperatures\Index as RoomTemperatureIndex;
@@ -126,6 +128,9 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/room-temperatures', RoomTemperatureIndex::class)->name('room-temperatures.index');
         Route::get('/room-temperatures/create', RoomTemperatureForm::class)->name('room-temperatures.create');
         Route::get('/room-temperatures/{roomTemperature}/edit', RoomTemperatureForm::class)->name('room-temperatures.edit');
+        Route::get('/carriers', CarrierIndex::class)->name('carriers.index');
+        Route::get('/carriers/create', CarrierForm::class)->name('carriers.create');
+        Route::get('/carriers/{record}/edit', CarrierForm::class)->name('carriers.edit');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

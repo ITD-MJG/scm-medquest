@@ -5,6 +5,7 @@
     'value' => '',
     'placeholder' => 'All',
     'disabled' => false,
+    'error' => null,
 ])
 
 @php
@@ -13,7 +14,7 @@
     $options = collect($options);
 @endphp
 
-<div class="field">
+<div class="field" @if ($error && $errors->has($error)) data-invalid="true" @endif>
     <label for="{{ $id }}">{{ $label }}</label>
     {{-- Basecoat builds its option list once, so new options or a new value need a new element. --}}
     <div class="combobox w-full" data-auto-highlight="true" wire:key="{{ $id }}-{{ md5($value.$disabled.$options->toJson()) }}">
@@ -31,4 +32,7 @@
         </div>
         <input type="hidden" name="{{ $name }}" value="{{ $value }}" {{ $attributes->whereStartsWith('wire:') }}>
     </div>
+    @if ($error)
+        @error($error) <p class="text-sm text-destructive" role="alert">{{ $message }}</p> @enderror
+    @endif
 </div>

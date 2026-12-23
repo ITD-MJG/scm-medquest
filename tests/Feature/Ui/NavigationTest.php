@@ -37,7 +37,7 @@ it('renders the layout with the menu, profile and log out', function () {
 
     $this->withoutVite()->blade('<x-layouts.app title="Dashboard">content</x-layouts.app>')
         ->assertSee('Temperature &amp; Humidity', false)
-        ->assertSee(route('filament.dashboard.resources.products.index'))
+        ->assertSee(route('app.products.index'))
         ->assertSee(route('app.profile'))
         ->assertSee(route('app.logout'))
         ->assertSee('BS')

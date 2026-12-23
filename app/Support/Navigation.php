@@ -45,7 +45,7 @@ class Navigation
                 ['Permissions', 'settings', 'app.permissions.index', self::SUPER],
                 ['Approval Flows', 'check', 'app.approval-flows.index', self::ADMINS],
                 ['SAP Connections', 'layers', 'app.sap-connections.index', self::ADMINS],
-                ['Notification Settings', 'bell', 'notification-settings.index', self::SUPER],
+                ['Notification Settings', 'bell', 'app.notification-settings.index', self::SUPER],
                 ['Notification Logs', 'bell', 'notification-logs.index', self::ADMINS],
             ],
         ];

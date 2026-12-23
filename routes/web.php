@@ -18,6 +18,8 @@ use App\Livewire\Departments\Index as DepartmentIndex;
 use App\Livewire\Locations\Form as LocationForm;
 use App\Livewire\Locations\Index as LocationIndex;
 use App\Livewire\Locations\Show as LocationShow;
+use App\Livewire\NotificationSettings\Form as NotificationSettingForm;
+use App\Livewire\NotificationSettings\Index as NotificationSettingIndex;
 use App\Livewire\Permissions\Form as PermissionForm;
 use App\Livewire\Permissions\Index as PermissionIndex;
 use App\Livewire\Principals\Form as PrincipalForm;
@@ -192,6 +194,9 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/approval-flows', ApprovalFlowIndex::class)->name('approval-flows.index');
         Route::get('/approval-flows/create', ApprovalFlowForm::class)->name('approval-flows.create');
         Route::get('/approval-flows/{record}/edit', ApprovalFlowForm::class)->name('approval-flows.edit');
+        Route::get('/notification-settings', NotificationSettingIndex::class)->name('notification-settings.index');
+        Route::get('/notification-settings/create', NotificationSettingForm::class)->name('notification-settings.create');
+        Route::get('/notification-settings/{record}/edit', NotificationSettingForm::class)->name('notification-settings.edit');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

@@ -17,6 +17,8 @@ use App\Livewire\Products\Form as ProductForm;
 use App\Livewire\Products\Index as ProductIndex;
 use App\Livewire\RoomTemperatures\Form as RoomTemperatureForm;
 use App\Livewire\RoomTemperatures\Index as RoomTemperatureIndex;
+use App\Livewire\SerialNumbers\Form as SerialNumberForm;
+use App\Livewire\SerialNumbers\Index as SerialNumberIndex;
 use App\Livewire\TemperatureDeviations\Form as DeviationForm;
 use App\Livewire\TemperatureDeviations\Index as DeviationIndex;
 use App\Livewire\TemperatureDeviations\Pending as DeviationPending;
@@ -141,6 +143,9 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/products', ProductIndex::class)->name('products.index');
         Route::get('/products/create', ProductForm::class)->name('products.create');
         Route::get('/products/{record}/edit', ProductForm::class)->name('products.edit');
+        Route::get('/serial-numbers', SerialNumberIndex::class)->name('serial-numbers.index');
+        Route::get('/serial-numbers/create', SerialNumberForm::class)->name('serial-numbers.create');
+        Route::get('/serial-numbers/{record}/edit', SerialNumberForm::class)->name('serial-numbers.edit');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

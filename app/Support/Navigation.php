@@ -37,7 +37,7 @@ class Navigation
                 ['Rooms', 'database', 'rooms.index', self::ADMINS],
                 ['Departments', 'building-2', 'departments.index', self::ADMINS],
                 ['Room Temperatures', 'database', 'app.room-temperatures.index', self::ADMINS],
-                ['Serial Numbers', 'layers', 'serial-numbers.index', self::ADMINS],
+                ['Serial Numbers', 'layers', 'app.serial-numbers.index', self::ADMINS],
             ],
             'Admin Settings' => [
                 ['Users', 'user', 'users.index', self::ADMINS],

@@ -40,7 +40,7 @@ class Navigation
                 ['Serial Numbers', 'layers', 'app.serial-numbers.index', self::ADMINS],
             ],
             'Admin Settings' => [
-                ['Users', 'user', 'users.index', self::ADMINS],
+                ['Users', 'user', 'app.users.index', self::ADMINS],
                 ['Roles', 'users', 'app.roles.index', self::SUPER],
                 ['Permissions', 'settings', 'app.permissions.index', self::SUPER],
                 ['Approval Flows', 'check', 'approval-flows.index', self::ADMINS],

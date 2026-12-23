@@ -39,6 +39,8 @@ use App\Livewire\TemperatureHumidities\Form as SheetForm;
 use App\Livewire\TemperatureHumidities\Index as SheetIndex;
 use App\Livewire\TemperatureHumidities\Pending as SheetPending;
 use App\Livewire\TemperatureHumidities\Show as SheetShow;
+use App\Livewire\Users\Form as UserForm;
+use App\Livewire\Users\Index as UserIndex;
 use App\Mail\TemperatureHumidityBulkNotification;
 use App\Models\IncomingReceipt;
 use App\Support\BrowserPdf;
@@ -175,6 +177,9 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/permissions', PermissionIndex::class)->name('permissions.index');
         Route::get('/permissions/create', PermissionForm::class)->name('permissions.create');
         Route::get('/permissions/{record}/edit', PermissionForm::class)->name('permissions.edit');
+        Route::get('/users', UserIndex::class)->name('users.index');
+        Route::get('/users/create', UserForm::class)->name('users.create');
+        Route::get('/users/{record}/edit', UserForm::class)->name('users.edit');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

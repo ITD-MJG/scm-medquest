@@ -62,7 +62,7 @@ it('reports a failed connection test', function () {
     $record = connection();
     $this->mock(SapConnectionTester::class)->shouldReceive('test')->andThrow(new RuntimeException('refused'));
 
-    Livewire::test(Index::class)->call('test', $record->id)->assertDispatched('toast', message: 'Connection failed', body: 'refused');
+    Livewire::test(Index::class)->call('test', $record->id)->assertDispatched('toast', message: 'Connection failed', body: 'refused', type: 'failed');
 });
 
 it('lists, views with a masked password and deletes', function () {

@@ -13,7 +13,7 @@ trait TestsConnection
         try {
             $this->toast('Connection successful', 'success', app(SapConnectionTester::class)->test($connection));
         } catch (Throwable $e) {
-            $this->toast('Connection failed', 'danger', $e->getMessage());
+            $this->toast('Connection failed', 'failed', $e->getMessage());
         }
     }
 }

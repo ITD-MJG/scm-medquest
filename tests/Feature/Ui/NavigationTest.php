@@ -1,6 +1,7 @@
 <?php
 
 use App\Support\Navigation;
+use Illuminate\Support\Facades\Blade;
 
 function navLabels(string $role): array
 {
@@ -41,4 +42,20 @@ it('renders the layout with the menu, profile and log out', function () {
         ->assertSee(route('app.logout'))
         ->assertSee('BS')
         ->assertDontSee('Permissions');
+});
+
+it('gives every sidebar group an icon', function () {
+    $user = uiUser('Super Admin');
+
+    expect(array_column(Navigation::for($user), 'icon', 'label'))->toBe([
+        'Temperature & Humidity' => 'thermometer',
+        'Temperature Deviation' => 'triangle-alert',
+        'Master Data' => 'database',
+        'Admin Settings' => 'settings',
+    ]);
+
+    $this->withoutVite()->actingAs($user);
+    preg_match_all('/<summary>(.*?)<\/summary>/s', Blade::render('<x-app-sidebar />'), $summaries);
+
+    expect($summaries[1])->toHaveCount(4)->each->toContain('<svg');
 });

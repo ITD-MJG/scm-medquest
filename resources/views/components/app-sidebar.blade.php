@@ -24,7 +24,7 @@
                     @foreach (\App\Support\Navigation::for(auth()->user()) as $group)
                         <li>
                             <details @if (collect($group['items'])->contains('active', true)) open @endif>
-                                <summary><span>{{ $group['label'] }}</span></summary>
+                                <summary><x-ui-icon :name="$group['icon']" /><span>{{ $group['label'] }}</span></summary>
                                 <ul>
                                     @foreach ($group['items'] as $item)
                                         <li>

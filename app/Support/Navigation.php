@@ -16,7 +16,7 @@ class Navigation
     /**
      * Sidebar groups visible to the user. A null role list means everyone.
      *
-     * @return list<array{label: string, items: list<array{label: string, icon: string, url: string, active: bool}>}>
+     * @return list<array{label: string, icon: string, items: list<array{label: string, icon: string, url: string, active: bool}>}>
      */
     public static function for(User $user): array
     {
@@ -24,6 +24,13 @@ class Navigation
             ['All', 'database', "$resource.index", null],
             ['Pending Review', 'search', "$resource.reviewed", self::APPROVERS],
             ['Pending Acknowledgement', 'check', "$resource.acknowledged", self::APPROVERS],
+        ];
+
+        $icons = [
+            'Temperature & Humidity' => 'thermometer',
+            'Temperature Deviation' => 'triangle-alert',
+            'Master Data' => 'database',
+            'Admin Settings' => 'settings',
         ];
 
         $groups = [
@@ -72,7 +79,7 @@ class Navigation
             }
 
             if ($items !== []) {
-                $visible[] = ['label' => $label, 'items' => $items];
+                $visible[] = ['label' => $label, 'icon' => $icons[$label], 'items' => $items];
             }
         }
 

@@ -63,7 +63,7 @@ it('keeps the first signature on a second press', function () {
     Livewire::actingAs(uiUser('Supply Chain Manager'))->test(Show::class, ['deviation' => $record])
         ->assertDontSee('Mark as Reviewed')
         ->call('review')
-        ->assertNotDispatched('toast');
+        ->assertDispatched('toast', message: 'Already reviewed');
 
     expect($record->refresh()->reviewed_by)->toBe('OLD 01 DEC 2026');
 });

@@ -37,6 +37,8 @@ class Form extends Component
 
     private const ANALYSIS_FIELDS = ['length_temperature_deviation', 'risk_analysis'];
 
+    private const FIELDS = ['date', 'time', ...self::PARENTS, ...self::DEVIATION_FIELDS, ...self::ANALYSIS_FIELDS];
+
     #[Locked]
     public ?int $deviationId = null;
 
@@ -80,7 +82,7 @@ class Form extends Component
             $this->prefill();
         }
 
-        $this->original = $this->only([...self::PARENTS, ...self::DEVIATION_FIELDS, ...self::ANALYSIS_FIELDS]);
+        $this->original = $this->only(self::FIELDS);
     }
 
     public function updatedLocationId(): void
@@ -113,7 +115,7 @@ class Form extends Component
 
         DB::transaction(function () use ($record, $data) {
             if ($record !== null) {
-                $record->update($data);
+                $record->update($this->onlyChanged($data));
 
                 return;
             }
@@ -214,6 +216,19 @@ class Form extends Component
         $this->fill(array_intersect_key($this->original, array_flip($locked)));
     }
 
+    /** A form left open must not undo what someone else saved meanwhile. */
+    private function onlyChanged(array $data): array
+    {
+        $fields = array_filter(self::FIELDS, fn (string $field) => $this->changed([$field]));
+
+        // The location chain only makes sense as a whole.
+        if (array_intersect($fields, self::PARENTS) !== []) {
+            $fields = [...$fields, ...self::PARENTS];
+        }
+
+        return array_intersect_key($data, array_flip([...$fields, 'pic', 'analyzer_pic']));
+    }
+
     private function changed(array $fields): bool
     {
         foreach ($fields as $field) {
@@ -230,34 +245,42 @@ class Form extends Component
 
     private function locations(): Builder
     {
-        $ids = SheetAccess::locationIds(auth()->user());
+        $user = auth()->user();
+        $keep = $this->deviationId ? ($this->original['location_id'] ?? 0) : 0;
+        $ids = $user->hasRole(SheetAccess::ALL_LOCATIONS)
+            ? SheetAccess::locationIds($user)
+            : [$user->location_id ?? 0];
 
         return Location::query()->when($ids !== [], fn (Builder $query) => $query->where(
-            fn (Builder $query) => $query->whereIn('id', $ids)->orWhere('id', $this->original['location_id'] ?? 0)
+            fn (Builder $query) => $query->whereIn('id', $ids)->orWhere('id', $keep)
         ));
     }
 
     private function rooms(): Builder
     {
-        return $this->childrenOf(Room::query(), 'location_id', 'room_id');
+        return $this->childrenOf(Room::query(), 'location_id', 'room_id', $this->locations());
     }
 
     private function serialNumbers(): Builder
     {
-        return $this->childrenOf(SerialNumber::query(), 'room_id', 'serial_number_id');
+        return $this->childrenOf(SerialNumber::query(), 'room_id', 'serial_number_id', $this->rooms());
     }
 
     private function standards(): Builder
     {
-        return $this->childrenOf(RoomTemperature::query(), 'room_id', 'room_temperature_id');
+        return $this->childrenOf(RoomTemperature::query(), 'room_id', 'room_temperature_id', $this->rooms());
     }
 
-    /** Rows under the chosen parent, plus the stored choice while the parent is unchanged. */
-    private function childrenOf(Builder $query, string $parent, string $field): Builder
+    /** Rows under an allowed parent, plus the stored choice while an existing record keeps its parent. */
+    private function childrenOf(Builder $query, string $parent, string $field, Builder $parents): Builder
     {
-        $keep = ($this->original[$parent] ?? null) == $this->{$parent} ? ($this->original[$field] ?? 0) : 0;
+        $keep = $this->deviationId && ($this->original[$parent] ?? null) == $this->{$parent}
+            ? ($this->original[$field] ?? 0)
+            : 0;
 
-        return $query->where(fn (Builder $query) => $query->where($parent, $this->{$parent})->orWhere('id', $keep));
+        return $query->where(fn (Builder $query) => $query->where(
+            fn (Builder $query) => $query->where($parent, $this->{$parent})->whereIn($parent, $parents->select('id'))
+        )->orWhere('id', $keep));
     }
 
     private function rules(): array
@@ -300,6 +323,10 @@ class Form extends Component
 
         if ($sign($this->deviation(), auth()->user())) {
             $this->toast('Success!', body: "Marked as {$verb} successfully by {$role}.");
+
+            return;
         }
+
+        $this->toast("Already {$verb}", 'warning');
     }
 }

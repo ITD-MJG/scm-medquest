@@ -68,6 +68,12 @@ class Show extends Component
 
         $deviation = $this->deviation();
 
+        if ($deviation->{"is_{$verb}"}) {
+            $this->toast("Already {$verb}", 'warning');
+
+            return;
+        }
+
         if ($this->signable($deviation) && $sign($deviation, auth()->user())) {
             $this->toast('Success!', body: "Marked as {$verb} successfully by {$role}.");
         }

@@ -1,6 +1,8 @@
 <?php
 
 use App\Livewire\TemperatureDeviations\Form;
+use App\Livewire\TemperatureDeviations\Show;
+use App\Models\SerialNumber;
 use App\Models\TemperatureDeviation;
 use App\Models\TemperatureHumidity;
 use Carbon\Carbon;
@@ -263,3 +265,78 @@ it('offers Edit on the view page to the three editing roles', function (string $
 
     $offered ? $response->assertSee($url) : $response->assertDontSee($url);
 })->with([['Supply Chain Officer', true], ['QA Staff', true], ['QA Supervisor', true], ['Security', false]]);
+
+it('does not undo what the other side saved while the form was open', function (string $first, string $second) {
+    $site = site();
+    $record = saved($site);
+    $users = [
+        'sco' => uiUser('Supply Chain Officer', ['location_id' => $site['location_id'], 'initial' => 'NSC']),
+        'qa' => uiUser('QA Staff', ['location_id' => $site['location_id'], 'initial' => 'NQA']),
+    ];
+    $edits = [
+        'sco' => ['temperature_deviation' => '15', 'deviation_reason' => 'Changed', 'time' => '10:00'],
+        'qa' => ['risk_analysis' => 'High', 'length_temperature_deviation' => '1 hour'],
+    ];
+
+    $this->actingAs($users[$second]);
+    $stale = deviationForm([], $record);
+    $this->actingAs($users[$first]);
+    fillForm(deviationForm([], $record), $edits[$first])->call('save')->assertHasNoErrors();
+    $this->actingAs($users[$second]);
+    fillForm($stale, $edits[$second])->call('save')->assertHasNoErrors();
+
+    $record->refresh();
+    expect((float) $record->temperature_deviation)->toBe(15.0)
+        ->and($record->deviation_reason)->toBe('Changed')
+        ->and(Carbon::parse($record->time)->format('H:i'))->toBe('10:00')
+        ->and($record->risk_analysis)->toBe('High')
+        ->and($record->pic)->toBe('NSC 23 DEC 2026')
+        ->and($record->analyzer_pic)->toBe('NQA 23 DEC 2026');
+})->with([['sco', 'qa'], ['qa', 'sco']]);
+
+it('rejects and does not list another room\'s choices from a crafted URL', function () {
+    $here = site();
+    $there = site('BP2', 'Other');
+    $serial = SerialNumber::find($there['serial_number_id'])->serial_number;
+    $this->actingAs(security($here));
+
+    deviationForm(prefill([...$there, 'location_id' => $here['location_id']]))
+        ->assertDontSee($serial)
+        ->set('deviation_reason', 'x')
+        ->call('save')->assertHasErrors(['room_id', 'serial_number_id', 'room_temperature_id']);
+
+    expect(TemperatureDeviation::count())->toBe(0);
+});
+
+it('lets a location-bound role create only at its own location', function (bool $hasLocation) {
+    $there = site();
+    $own = $hasLocation ? site('HO', 'Office') : null;
+    $this->actingAs(uiUser('Security', ['location_id' => $own['location_id'] ?? null]));
+
+    fillForm(deviationForm(), [...$there, 'time' => '08:00', 'temperature_deviation' => '12', 'deviation_reason' => 'x'])
+        ->call('save')->assertHasErrors('location_id');
+
+    if ($own) {
+        fillForm(deviationForm(), [...$own, 'time' => '08:00', 'temperature_deviation' => '12', 'deviation_reason' => 'x'])
+            ->call('save')->assertHasNoErrors();
+    }
+
+    expect(TemperatureDeviation::count())->toBe($own ? 1 : 0);
+})->with([true, false]);
+
+it('tells the second signer it is already signed', function (string $role, string $method, string $kind) {
+    $site = site();
+    $record = saved($site);
+    $this->actingAs(uiUser($role, ['location_id' => $site['location_id']]));
+    $pages = [deviationForm([], $record), Livewire::test(Show::class, ['deviation' => $record])];
+    $record->update(["is_{$kind}" => true, "{$kind}_by" => 'ONE 22 DEC 2026']);
+
+    foreach ($pages as $page) {
+        $page->call($method)->assertDispatched('toast', message: "Already {$kind}");
+    }
+
+    expect($record->refresh()->{"{$kind}_by"})->toBe('ONE 22 DEC 2026');
+})->with([
+    ['Supply Chain Manager', 'review', 'reviewed'],
+    ['QA Manager', 'acknowledge', 'acknowledged'],
+]);

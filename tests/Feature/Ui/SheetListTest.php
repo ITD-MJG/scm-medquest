@@ -88,7 +88,7 @@ it('marks an out-of-range or deviating reading and links the deviation', functio
         'temperature_humidity_id' => $sheet->id, 'time' => '08:00:00', 'temperature_deviation' => 12,
     ]);
     listAs()->assertSee('View Deviation')
-        ->assertSee(route('filament.dashboard.resources.temperature-deviations.view', $deviation->id));
+        ->assertSee(route('app.temperature-deviations.show', $deviation->id));
 });
 
 it('shows a reading of 0 as 0', function () {

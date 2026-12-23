@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class SheetAccess
 {
-    private const ALL_LOCATIONS = ['Super Admin', 'Admin', 'Supply Chain Manager', 'QA Manager', 'QA Supervisor', 'QA Staff'];
+    public const ALL_LOCATIONS = ['Super Admin', 'Admin', 'Supply Chain Manager', 'QA Manager', 'QA Supervisor', 'QA Staff'];
 
     public static function query(User $user): Builder
     {

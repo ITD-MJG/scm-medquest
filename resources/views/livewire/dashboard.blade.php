@@ -57,7 +57,7 @@
                         <tbody>
                             @forelse ($rows as $row)
                                 <tr wire:key="{{ $resource }}-{{ $row->id }}">
-                                    <td><a class="font-medium text-primary underline-offset-4 hover:underline" href="{{ route($isDeviation ? "filament.dashboard.resources.$resource.view" : 'app.temperature-humidities.show', $row) }}">{{ \Illuminate\Support\Carbon::parse($row->date)->format('d M Y') }}</a></td>
+                                    <td><a class="font-medium text-primary underline-offset-4 hover:underline" href="{{ route($isDeviation ? 'app.temperature-deviations.show' : 'app.temperature-humidities.show', $row) }}">{{ \Illuminate\Support\Carbon::parse($row->date)->format('d M Y') }}</a></td>
                                     @if ($isDeviation)
                                         <td>{{ \Illuminate\Support\Carbon::parse($row->time)->format('H:i') }}</td>
                                     @endif

@@ -12,7 +12,7 @@
                 </a>
             @endif
             @if ($deviation)
-                <a href="{{ route('filament.dashboard.resources.temperature-deviations.view', $deviation->id) }}" class="btn" data-variant="outline">
+                <a href="{{ route('app.temperature-deviations.show', $deviation->id) }}" class="btn" data-variant="outline">
                     <x-ui-icon name="triangle-alert" /> View Deviations
                 </a>
             @endif

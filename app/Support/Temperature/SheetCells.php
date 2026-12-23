@@ -40,7 +40,7 @@ class SheetCells
             'pic' => $sheet->formatPicSignature("pic_{$slot}"),
             'alert' => $outOfRange || (! $strictDeviation && $deviation !== null),
             'deviationUrl' => $deviation
-                ? route('filament.dashboard.resources.temperature-deviations.view', ['record' => $deviation->id])
+                ? route('app.temperature-deviations.show', $deviation->id)
                 : null,
         ];
     }

@@ -11,6 +11,8 @@ use App\Livewire\Auth\Login;
 use App\Livewire\Carriers\Form as CarrierForm;
 use App\Livewire\Carriers\Index as CarrierIndex;
 use App\Livewire\Dashboard;
+use App\Livewire\Principals\Form as PrincipalForm;
+use App\Livewire\Principals\Index as PrincipalIndex;
 use App\Livewire\RoomTemperatures\Form as RoomTemperatureForm;
 use App\Livewire\RoomTemperatures\Index as RoomTemperatureIndex;
 use App\Livewire\TemperatureDeviations\Form as DeviationForm;
@@ -131,6 +133,9 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/carriers', CarrierIndex::class)->name('carriers.index');
         Route::get('/carriers/create', CarrierForm::class)->name('carriers.create');
         Route::get('/carriers/{record}/edit', CarrierForm::class)->name('carriers.edit');
+        Route::get('/principals', PrincipalIndex::class)->name('principals.index');
+        Route::get('/principals/create', PrincipalForm::class)->name('principals.create');
+        Route::get('/principals/{record}/edit', PrincipalForm::class)->name('principals.edit');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

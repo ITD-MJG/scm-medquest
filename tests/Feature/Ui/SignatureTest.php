@@ -109,3 +109,8 @@ it('refuses', function (Closure $data, string $field) {
     'a huge drawing' => [fn () => ['signature_data' => drawn(4097, 10)], 'signature_data'],
     'a list' => [fn () => ['signature_data' => ['x']], 'signature_data'],
 ]);
+
+it('offers a dropzone with a preview for the upload', function () {
+    $this->withoutVite()->actingAs(uiUser())->get(route('app.profile'))
+        ->assertSeeInOrder(['data-signature-dropzone', 'name="signature_file"', 'Drag and drop', 'data-signature-preview', 'aria-label="Remove selected file"'], false);
+});

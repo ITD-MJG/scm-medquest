@@ -45,13 +45,63 @@ const init = (root) => {
             data.value = canvas.toDataURL('image/png');
             // The newest choice wins.
             file.value = '';
+            root.querySelector('[data-signature-preview]').hidden = true;
         }
     };
 
     canvas.addEventListener('pointerup', finish);
     canvas.addEventListener('pointercancel', finish);
     root.querySelector('[data-signature-clear]').addEventListener('click', clear);
-    file.addEventListener('change', clear);
+    const zone = root.querySelector('[data-signature-dropzone]');
+    const preview = root.querySelector('[data-signature-preview]');
+    const thumbnail = preview.querySelector('img');
+
+    const show = () => {
+        const chosen = file.files[0];
+        URL.revokeObjectURL(thumbnail.src);
+        preview.hidden = !chosen;
+
+        if (chosen) {
+            thumbnail.src = URL.createObjectURL(chosen);
+            preview.querySelector('[data-signature-name]').textContent = chosen.name;
+        }
+    };
+
+    file.addEventListener('change', () => {
+        clear();
+        show();
+    });
+
+    root.querySelector('[data-signature-remove]').addEventListener('click', () => {
+        file.value = '';
+        show();
+        file.focus();
+    });
+
+    for (const type of ['dragenter', 'dragover']) {
+        zone.addEventListener(type, (event) => {
+            event.preventDefault();
+            zone.toggleAttribute('data-dragging', true);
+        });
+    }
+
+    zone.addEventListener('dragleave', (event) => {
+        if (!zone.contains(event.relatedTarget)) {
+            zone.removeAttribute('data-dragging');
+        }
+    });
+
+    zone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        zone.removeAttribute('data-dragging');
+
+        if (event.dataTransfer.files.length) {
+            const transfer = new DataTransfer();
+            transfer.items.add(event.dataTransfer.files[0]);
+            file.files = transfer.files;
+            file.dispatchEvent(new Event('change'));
+        }
+    });
 
     // Keep a drawing that came back with a validation error.
     if (data.value) {

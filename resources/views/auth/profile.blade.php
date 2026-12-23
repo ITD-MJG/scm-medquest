@@ -76,9 +76,23 @@
                     </div>
 
                     <div role="tabpanel" id="signature-upload" aria-labelledby="signature-upload-tab" class="field" hidden>
-                        <label for="signature_file">Signature image</label>
-                        <input id="signature_file" name="signature_file" type="file" class="input" accept="image/png,image/jpeg">
-                        <p class="text-xs text-muted-foreground">PNG or JPG, up to 2 MB.</p>
+                        <label data-signature-dropzone
+                            class="flex aspect-[3/1] min-h-32 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed border-border p-4 text-center hover:bg-muted/50 has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-dragging:border-primary data-dragging:bg-muted">
+                            <input id="signature_file" name="signature_file" type="file" class="sr-only" accept="image/png,image/jpeg">
+                            <x-ui-icon name="upload" />
+                            <span class="text-sm font-medium">Drag and drop your signature, or click to browse</span>
+                            <span class="text-xs text-muted-foreground">PNG or JPG, up to 2 MB.</span>
+                        </label>
+
+                        <div class="attachment w-full" data-signature-preview hidden>
+                            <figure><img alt="" class="bg-white object-contain!"></figure>
+                            <section><span data-signature-name aria-live="polite"></span></section>
+                            <div>
+                                <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Remove selected file" data-signature-remove>
+                                    <x-ui-icon name="x" />
+                                </button>
+                            </div>
+                        </div>
                         @error('signature_file')
                             <p class="text-sm text-destructive" role="alert">{{ $message }}</p>
                         @enderror

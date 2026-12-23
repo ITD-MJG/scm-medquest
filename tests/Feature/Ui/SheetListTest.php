@@ -117,12 +117,25 @@ it('shows a reading of 0 as 0', function () {
     listAs()->assertSee('Temp: 0.00 °C')->assertSee('Humidity: 0%');
 });
 
-it('hides the room and serial number columns until asked', function () {
+it('chooses columns from the Column dropdown, Room and Serial Number off by default', function () {
     listed('SN-A');
 
-    listAs()->assertDontSeeHtml('data-column="room"')
-        ->set('showRoom', true)->assertSeeHtml('data-column="room"')
-        ->assertDontSeeHtml('data-column="serial"')->set('showSerial', true)->assertSeeHtml('data-column="serial"');
+    listAs()
+        ->assertSeeHtmlInOrder(['id="sheet-filter-popover"', 'id="sheet-column-popover"'])
+        ->assertSeeHtml('data-column="period"')
+        ->assertDontSeeHtml('data-column="room"')->assertDontSeeHtml('data-column="serial"')
+        ->set('visibleColumns', ['date', 'room', 'time_0800'])
+        ->assertSeeHtml('data-column="room"')->assertSeeHtml('data-column="time_0800"')
+        ->assertDontSeeHtml('data-column="period"')->assertDontSeeHtml('data-column="time_1100"')
+        ->assertDontSeeHtml('data-column="serial"');
+});
+
+it('remembers the chosen columns for the session', function () {
+    listed('SN-A');
+
+    listAs()->set('visibleColumns', ['date']);
+
+    Livewire::test(Index::class)->assertSet('visibleColumns', ['date']);
 });
 
 it('offers New only to Super Admin, Supply Chain Officer and Security', function () {

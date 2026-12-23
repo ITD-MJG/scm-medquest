@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\Session;
 use Livewire\Component;
 
 class Index extends Component
@@ -21,7 +22,29 @@ class Index extends Component
 
     private const MODIFIERS = ['Supply Chain Officer', 'QA Staff', 'QA Supervisor'];
 
+    /** In table order. */
+    private const COLUMNS = [
+        'date' => 'Date (Tanggal)',
+        'location_id' => 'Location / Room / Temp',
+        'time' => 'Time (Jam)',
+        'temperature_deviation' => 'Temperature Deviation (°C)',
+        'deviation_reason' => 'Reason for Deviation',
+        'length_temperature_deviation' => 'Length of Temperature Deviation (Menit/Jam)',
+        'pic' => 'PIC (SCM)',
+        'risk_analysis' => 'Risk Analysis of impact deviation',
+        'analyzer_pic' => 'Analyzed by (QA)',
+        'reviewed_by' => 'Reviewed by',
+        'acknowledged_by' => 'Acknowledged by',
+    ];
+
     private const SORTABLE = ['date', 'location_id', 'time'];
+
+    /** @var list<string> */
+    #[Session]
+    public array $visibleColumns = [
+        'date', 'location_id', 'time', 'temperature_deviation', 'deviation_reason', 'length_temperature_deviation',
+        'pic', 'risk_analysis', 'analyzer_pic', 'reviewed_by', 'acknowledged_by',
+    ];
 
     public string $locationFilter = '';
 
@@ -79,6 +102,7 @@ class Index extends Component
         }
 
         return view('livewire.temperature-deviations.index', [
+            'columns' => self::COLUMNS,
             'deviations' => $query->orderByDesc('created_at')->orderByDesc('id')->paginate($this->pageSize()),
             'locations' => Location::whereIn('location_code', ['BP1', 'BP2'])->orderBy('location_name')->pluck('location_name', 'id'),
             'rooms' => Room::orderBy('room_name')->pluck('room_name', 'id'),

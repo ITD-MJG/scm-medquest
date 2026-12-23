@@ -18,6 +18,7 @@
                 <input id="search" type="search" class="input" placeholder="Search..." wire:model.live.debounce.300ms="search">
             </div>
 
+            <div class="ml-auto flex gap-2">
             <x-filter-popover name="deviation" :count="$activeFilterCount"
                 :resettable="$pendingLocation !== '' || $pendingRoom !== '' || $pendingPeriod !== ''">
                 <x-combobox name="pendingLocation" label="Location" :options="$locations" :value="$pendingLocation"
@@ -31,6 +32,8 @@
                     <input id="periodFilter" type="month" class="input" wire:model="pendingPeriod">
                 </div>
             </x-filter-popover>
+            <x-column-popover name="deviation" :columns="$columns" />
+            </div>
         </div>
 
         @if ($selected !== [])
@@ -53,11 +56,13 @@
                                 wire:click="toggleSelectPage(@js($deviations->getCollection()->modelKeys()))"
                                 @checked($deviations->isNotEmpty() && $deviations->getCollection()->every(fn ($row) => in_array((string) $row->id, $selected, true)))>
                         </th>
-                        <x-sort-header column="date" label="Date (Tanggal)" :sort-column="$sortColumn" :sort-direction="$sortDirection" />
-                        <x-sort-header column="location_id" label="Location / Room / Temp" :sort-column="$sortColumn" :sort-direction="$sortDirection" />
-                        <x-sort-header column="time" label="Time (Jam)" :sort-column="$sortColumn" :sort-direction="$sortDirection" />
-                        @foreach (['Temperature Deviation (°C)', 'Reason for Deviation', 'Length of Temperature Deviation (Menit/Jam)', 'PIC (SCM)', 'Risk Analysis of impact deviation', 'Analyzed by (QA)', 'Reviewed by', 'Acknowledged by'] as $label)
-                            <th scope="col" class="px-3 py-2">{{ $label }}</th>
+                        @foreach ($columns as $key => $label)
+                            @continue(! in_array($key, $visibleColumns, true))
+                            @if (in_array($key, ['date', 'location_id', 'time'], true))
+                                <x-sort-header :column="$key" :label="$label" :sort-column="$sortColumn" :sort-direction="$sortDirection" data-column="{{ $key }}" />
+                            @else
+                                <th scope="col" class="px-3 py-2" data-column="{{ $key }}">{{ $label }}</th>
+                            @endif
                         @endforeach
                         <th scope="col" class="px-3 py-2"><span class="sr-only">Actions</span></th>
                     </tr>
@@ -69,19 +74,41 @@
                                 <input type="checkbox" class="input" value="{{ $row->id }}" wire:model.live="selected"
                                     aria-label="Select deviation of {{ $row->room?->room_name }}, {{ \Carbon\Carbon::parse($row->date)->format('d M Y') }}">
                             </td>
-                            <td class="px-3 py-2 align-top">{{ \Carbon\Carbon::parse($row->date)->format('d/m/Y') }}</td>
-                            <td class="whitespace-nowrap px-3 py-2 align-top">
-                                {{ $row->location?->location_name }}<br>{{ $row->room?->room_name }}<br>{{ $row->roomTemperature?->temperature_start }}°C to {{ $row->roomTemperature?->temperature_end }}°C
-                            </td>
-                            <td class="px-3 py-2 align-top">{{ \Carbon\Carbon::parse($row->time)->format('H:i') }}</td>
-                            <td class="px-3 py-2 align-top">{{ $row->temperature_deviation }}</td>
-                            <td class="min-w-48 px-3 py-2 align-top">{{ $row->deviation_reason }}</td>
-                            <td class="px-3 py-2 align-top">{{ $row->length_temperature_deviation }}</td>
-                            <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->pic }}</td>
-                            <td class="min-w-48 px-3 py-2 align-top">{{ $row->risk_analysis }}</td>
-                            <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->analyzer_pic }}</td>
-                            <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->reviewed_by }}</td>
-                            <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->acknowledged_by }}</td>
+                            @if (in_array('date', $visibleColumns, true))
+                                <td class="px-3 py-2 align-top">{{ \Carbon\Carbon::parse($row->date)->format('d/m/Y') }}</td>
+                            @endif
+                            @if (in_array('location_id', $visibleColumns, true))
+                                <td class="whitespace-nowrap px-3 py-2 align-top">
+                                    {{ $row->location?->location_name }}<br>{{ $row->room?->room_name }}<br>{{ $row->roomTemperature?->temperature_start }}°C to {{ $row->roomTemperature?->temperature_end }}°C
+                                </td>
+                            @endif
+                            @if (in_array('time', $visibleColumns, true))
+                                <td class="px-3 py-2 align-top">{{ \Carbon\Carbon::parse($row->time)->format('H:i') }}</td>
+                            @endif
+                            @if (in_array('temperature_deviation', $visibleColumns, true))
+                                <td class="px-3 py-2 align-top">{{ $row->temperature_deviation }}</td>
+                            @endif
+                            @if (in_array('deviation_reason', $visibleColumns, true))
+                                <td class="min-w-48 px-3 py-2 align-top">{{ $row->deviation_reason }}</td>
+                            @endif
+                            @if (in_array('length_temperature_deviation', $visibleColumns, true))
+                                <td class="px-3 py-2 align-top">{{ $row->length_temperature_deviation }}</td>
+                            @endif
+                            @if (in_array('pic', $visibleColumns, true))
+                                <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->pic }}</td>
+                            @endif
+                            @if (in_array('risk_analysis', $visibleColumns, true))
+                                <td class="min-w-48 px-3 py-2 align-top">{{ $row->risk_analysis }}</td>
+                            @endif
+                            @if (in_array('analyzer_pic', $visibleColumns, true))
+                                <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->analyzer_pic }}</td>
+                            @endif
+                            @if (in_array('reviewed_by', $visibleColumns, true))
+                                <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->reviewed_by }}</td>
+                            @endif
+                            @if (in_array('acknowledged_by', $visibleColumns, true))
+                                <td class="whitespace-nowrap px-3 py-2 align-top">{{ $row->acknowledged_by }}</td>
+                            @endif
                             <td class="whitespace-nowrap px-3 py-2 text-right align-top">
                                 <a href="{{ route('app.temperature-deviations.show', $row->id) }}" class="btn" data-variant="ghost" data-size="sm">
                                     <x-ui-icon name="eye" /> View
@@ -99,7 +126,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="13" class="px-3 py-8 text-center text-muted-foreground">No temperature deviations found</td>
+                            <td colspan="{{ count($columns) + 2 }}" class="px-3 py-8 text-center text-muted-foreground">No temperature deviations found</td>
                         </tr>
                     @endforelse
                 </tbody>

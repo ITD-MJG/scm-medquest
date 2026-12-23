@@ -147,3 +147,15 @@ it('cannot delete a deviation outside scope', function () {
     deviationsAs('Supply Chain Officer', ['location_id' => Location::factory()->create()->id])
         ->call('delete', $record->id)->assertNotFound();
 });
+
+it('chooses columns from the Column dropdown, all on by default', function () {
+    deviated('WHY-A', ['pic' => 'SIG-PIC']);
+
+    deviationsAs()
+        ->assertSeeHtmlInOrder(['id="deviation-filter-popover"', 'id="deviation-column-popover"'])
+        ->assertSeeHtml('data-column="pic"')->assertSee('SIG-PIC')->assertSee('WHY-A')
+        ->set('visibleColumns', ['date', 'deviation_reason'])
+        ->assertSeeHtml('data-column="date"')->assertSee('WHY-A')
+        ->assertDontSeeHtml('data-column="pic"')->assertDontSee('SIG-PIC')
+        ->assertDontSeeHtml('data-column="location_id"');
+});

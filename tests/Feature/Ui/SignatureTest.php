@@ -114,3 +114,12 @@ it('offers a dropzone with a preview for the upload', function () {
     $this->withoutVite()->actingAs(uiUser())->get(route('app.profile'))
         ->assertSeeInOrder(['data-signature-dropzone', 'name="signature_file"', 'Drag and drop', 'data-signature-preview', 'aria-label="Remove selected file"'], false);
 });
+
+it('previews the picked and the saved signature in a modal', function () {
+    $this->withoutVite()->actingAs(uiUser())->get(route('app.profile'))
+        ->assertSeeInOrder(['data-signature-preview', 'aria-label="Preview selected file"', '<dialog data-signature-modal', 'aria-label="Close preview"'], false)
+        ->assertDontSee('aria-label="Preview saved signature"', false);
+
+    $this->actingAs(uiUser(null, ['signature' => 'signatures/a.png']))->get(route('app.profile'))
+        ->assertSee('aria-label="Preview saved signature"', false);
+});

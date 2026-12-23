@@ -51,8 +51,10 @@
                 @if ($user->signature)
                     <div class="space-y-2">
                         <p class="text-sm font-medium">Current signature</p>
-                        <img src="{{ route('app.profile.signature', ['v' => basename($user->signature, '.png')]) }}" alt="Your saved signature"
-                            class="max-h-32 max-w-full rounded-md border border-border bg-white p-2">
+                        <button type="button" class="block max-w-full cursor-zoom-in rounded-md" aria-label="Preview saved signature" data-signature-open>
+                            <img src="{{ route('app.profile.signature', ['v' => basename($user->signature, '.png')]) }}" alt="Your saved signature"
+                                class="max-h-32 max-w-full rounded-md border border-border bg-white p-2">
+                        </button>
                         <button type="submit" form="remove-signature" class="btn" data-variant="outline" data-size="sm">
                             <x-ui-icon name="trash" /> Remove signature
                         </button>
@@ -85,7 +87,11 @@
                         </label>
 
                         <div class="attachment w-full" data-signature-preview hidden>
-                            <figure><img alt="" class="bg-white object-contain!"></figure>
+                            <figure>
+                                <button type="button" class="size-full cursor-zoom-in" aria-label="Preview selected file" data-signature-open>
+                                    <img alt="" class="size-full bg-white object-contain!">
+                                </button>
+                            </figure>
                             <section><span data-signature-name aria-live="polite"></span></section>
                             <div>
                                 <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Remove selected file" data-signature-remove>
@@ -98,6 +104,17 @@
                         @enderror
                     </div>
                 </div>
+
+                <dialog data-signature-modal aria-label="Signature preview"
+                    class="m-auto w-[min(48rem,calc(100vw-2rem))] rounded-xl border border-border bg-card p-4 text-card-foreground shadow-lg backdrop:bg-black/50">
+                    <div class="mb-3 flex items-center justify-between gap-3">
+                        <h3 class="min-w-0 truncate font-semibold" data-signature-title></h3>
+                        <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close preview" data-signature-close>
+                            <x-ui-icon name="x" />
+                        </button>
+                    </div>
+                    <img alt="" class="max-h-[70vh] w-full rounded-md bg-white object-contain" data-signature-full>
+                </dialog>
             </section>
 
             <button type="submit" class="btn" data-variant="primary">Save changes</button>

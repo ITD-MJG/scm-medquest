@@ -103,6 +103,32 @@ const init = (root) => {
         }
     });
 
+    const modal = root.querySelector('[data-signature-modal]');
+
+    root.querySelectorAll('[data-signature-open]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const image = button.querySelector('img');
+            const full = modal.querySelector('[data-signature-full]');
+            const name = preview.contains(button) ? preview.querySelector('[data-signature-name]').textContent : 'Current signature';
+
+            full.src = image.src;
+            full.alt = name;
+            modal.querySelector('[data-signature-title]').textContent = name;
+            modal.showModal();
+        });
+    });
+
+    // The dialog itself is only the click target outside its content.
+    modal.addEventListener('click', (event) => {
+        const box = modal.getBoundingClientRect();
+        const outside = event.target === modal
+            && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+
+        if (outside || event.target.closest('[data-signature-close]')) {
+            modal.close();
+        }
+    });
+
     // Keep a drawing that came back with a validation error.
     if (data.value) {
         const image = new Image();

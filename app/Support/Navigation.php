@@ -30,7 +30,7 @@ class Navigation
             'Temperature & Humidity' => $temperature('app.temperature-humidities'),
             'Temperature Deviation' => $temperature('app.temperature-deviations'),
             'Master Data' => [
-                ['Products', 'package', 'products.index', self::ADMINS],
+                ['Products', 'package', 'app.products.index', self::ADMINS],
                 ['Principals', 'building-2', 'app.principals.index', self::ADMINS],
                 ['Carriers', 'incoming', 'app.carriers.index', self::ADMINS],
                 ['Locations', 'map-pin', 'locations.index', self::ADMINS],

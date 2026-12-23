@@ -61,3 +61,10 @@ it('queues the SAP import only when enabled', function () {
     Livewire::test(Index::class)->call('pullFromSap')->assertDispatched('toast', message: 'SAP import started');
     Queue::assertPushed(ImportSapProductsJob::class);
 });
+
+it('warns that deleting a product removes receipt history', function () {
+    Product::factory()->create();
+
+    Livewire::test(Index::class)
+        ->assertSee('Its stock batches and the incoming receipt lines that use it are deleted too.');
+});

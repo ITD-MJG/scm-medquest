@@ -17,6 +17,8 @@ class Index extends ResourceIndex
     /** What the Filter dropdown holds until "Apply Filter". */
     public string $pendingSource = '';
 
+    protected string $deleteWarning = 'Its stock batches and the incoming receipt lines that use it are deleted too.';
+
     protected function model(): string
     {
         return Product::class;

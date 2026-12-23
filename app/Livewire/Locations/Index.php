@@ -12,7 +12,7 @@ class Index extends ResourceIndex
 
     protected bool $rowDelete = false;
 
-    protected string $deleteWarning = 'Its rooms, temperature sheets, deviations and receipts are deleted too.';
+    protected string $deleteWarning = 'Its rooms, temperature sheets, deviations, receipts and stock batches are deleted too, and its users lose their location.';
 
     protected function model(): string
     {

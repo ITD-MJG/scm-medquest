@@ -32,7 +32,7 @@ it('has no row delete but deletes selected', function () {
     Livewire::test(Index::class)->call('delete', $location->id)->assertStatus(404);
 
     Livewire::test(Index::class)->set('selected', [(string) $location->id])
-        ->assertSee('Its rooms, temperature sheets, deviations and receipts are deleted too.')
+        ->assertSee('Its rooms, temperature sheets, deviations, receipts and stock batches are deleted too, and its users lose their location.')
         ->call('deleteSelected');
 
     expect(Location::find($location->id))->toBeNull();

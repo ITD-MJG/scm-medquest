@@ -29,36 +29,38 @@
         </div>
     </div>
 
-    @foreach ([
-        'Date & Period' => [2, [
-            'Date' => \Carbon\Carbon::parse($sheet->date)->format('d/m/Y'),
-            'Period' => strtoupper(\Carbon\Carbon::parse($sheet->period)->format('M Y')),
-        ]],
-        'Reviewed & Acknowledged' => [2, [
-            'Reviewed By' => $entry($sheet->reviewed_by),
-            'Acknowledged By' => $entry($sheet->acknowledged_by),
-        ]],
-        'Location & Storage Temperature Standards' => [4, [
-            'Location' => $entry($sheet->location?->location_name),
-            'Room' => $entry($sheet->room?->room_name),
-            'Serial Number' => $entry($sheet->serialNumber?->serial_number),
-            'Storage Temperature Standards' => $sheet->roomTemperature
-                ? $sheet->roomTemperature->temperature_start.'°C to '.$sheet->roomTemperature->temperature_end.'°C'
-                : '-',
-        ]],
-    ] as $heading => [$columns, $entries])
-        <section class="space-y-3 rounded-xl border border-border bg-card p-5">
-            <h2 class="font-semibold">{{ $heading }}</h2>
-            <dl @class(['grid gap-4', 'sm:grid-cols-2' => $columns === 2, 'sm:grid-cols-2 lg:grid-cols-4' => $columns === 4])>
-                @foreach ($entries as $label => $value)
-                    <div>
-                        <dt class="text-sm text-muted-foreground">{{ $label }}</dt>
-                        <dd class="text-sm font-medium">{{ $value }}</dd>
-                    </div>
-                @endforeach
-            </dl>
-        </section>
-    @endforeach
+    <div class="grid gap-4 lg:grid-cols-2">
+        @foreach ([
+            'Location & Storage Temperature Standards' => [4, [
+                'Location' => $entry($sheet->location?->location_name),
+                'Room' => $entry($sheet->room?->room_name),
+                'Serial Number' => $entry($sheet->serialNumber?->serial_number),
+                'Storage Temperature Standards' => $sheet->roomTemperature
+                    ? $sheet->roomTemperature->temperature_start.'°C to '.$sheet->roomTemperature->temperature_end.'°C'
+                    : '-',
+            ]],
+            'Date & Period' => [2, [
+                'Date' => \Carbon\Carbon::parse($sheet->date)->format('d/m/Y'),
+                'Period' => strtoupper(\Carbon\Carbon::parse($sheet->period)->format('M Y')),
+            ]],
+            'Reviewed & Acknowledged' => [2, [
+                'Reviewed By' => $entry($sheet->reviewed_by),
+                'Acknowledged By' => $entry($sheet->acknowledged_by),
+            ]],
+        ] as $heading => [$columns, $entries])
+            <section @class(['space-y-3 rounded-xl border border-border bg-card p-5', 'lg:col-span-2' => $columns === 4])>
+                <h2 class="font-semibold">{{ $heading }}</h2>
+                <dl @class(['grid gap-4', 'sm:grid-cols-2' => $columns === 2, 'sm:grid-cols-2 lg:grid-cols-4' => $columns === 4])>
+                    @foreach ($entries as $label => $value)
+                        <div>
+                            <dt class="text-sm text-muted-foreground">{{ $label }}</dt>
+                            <dd class="text-sm font-medium">{{ $value }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
+            </section>
+        @endforeach
+    </div>
 
     <section class="space-y-3 rounded-xl border border-border bg-card p-5">
         <h2 class="font-semibold">Time Range</h2>

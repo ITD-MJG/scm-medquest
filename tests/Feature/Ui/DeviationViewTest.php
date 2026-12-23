@@ -26,7 +26,7 @@ it('shows the five sections', function () {
 
     Livewire::actingAs($user)->test(Show::class, ['deviation' => $record])
         ->assertSeeInOrder([
-            'Date & Time', 'Reviewed & Acknowledged', 'Location & Storage Temperature Standards',
+            'Location & Storage Temperature Standards', 'Date & Time', 'Reviewed & Acknowledged',
             'Temperature Deviation & Reason', 'Length of Temperature Deviation & Risk Analysis',
         ])
         ->assertSee($record->room->room_name)

@@ -36,7 +36,7 @@ it('shows the four sections and eight slots', function () {
         ->get(route('app.temperature-humidities.show', $record))->assertOk();
 
     Livewire::test(Show::class, ['sheet' => $record])
-        ->assertSeeInOrder(['Date & Period', 'Reviewed & Acknowledged', 'Location & Storage Temperature Standards', 'Time Range', '02:00', '23:00'])
+        ->assertSeeInOrder(['Location & Storage Temperature Standards', 'Date & Period', 'Reviewed & Acknowledged', 'Time Range', '02:00', '23:00'])
         ->assertSee($record->room->room_name);
 });
 

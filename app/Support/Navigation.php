@@ -28,7 +28,10 @@ class Navigation
 
         $groups = [
             'Temperature & Humidity' => $temperature('app.temperature-humidities'),
-            'Temperature Deviation' => $temperature('temperature-deviations'),
+            'Temperature Deviation' => [
+                ['All', 'database', 'app.temperature-deviations.index', null],
+                ...array_slice($temperature('temperature-deviations'), 1),
+            ],
             'Master Data' => [
                 ['Products', 'package', 'products.index', self::ADMINS],
                 ['Principals', 'building-2', 'principals.index', self::ADMINS],

@@ -94,7 +94,7 @@
 
         <div class="flex gap-2">
             <button type="submit" class="btn" data-variant="primary" wire:loading.attr="disabled" wire:target="save">Save</button>
-            <a href="{{ route('filament.dashboard.resources.temperature-deviations.index') }}" class="btn" data-variant="outline">Cancel</a>
+            <a href="{{ route('app.temperature-deviations.index') }}" class="btn" data-variant="outline">Cancel</a>
         </div>
     </form>
 </div>

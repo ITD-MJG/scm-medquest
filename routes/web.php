@@ -12,6 +12,7 @@ use App\Livewire\Dashboard;
 use App\Livewire\RoomTemperatures\Form as RoomTemperatureForm;
 use App\Livewire\RoomTemperatures\Index as RoomTemperatureIndex;
 use App\Livewire\TemperatureDeviations\Form as DeviationForm;
+use App\Livewire\TemperatureDeviations\Index as DeviationIndex;
 use App\Livewire\TemperatureDeviations\Show as DeviationShow;
 use App\Livewire\TemperatureHumidities\Form as SheetForm;
 use App\Livewire\TemperatureHumidities\Index as SheetIndex;
@@ -115,6 +116,7 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/temperature-humidities/create', SheetForm::class)->name('temperature-humidities.create');
         Route::get('/temperature-humidities/{sheet}/edit', SheetForm::class)->whereNumber('sheet')->name('temperature-humidities.edit');
         Route::get('/temperature-humidities/{sheet}', SheetShow::class)->whereNumber('sheet')->name('temperature-humidities.show');
+        Route::get('/temperature-deviations', DeviationIndex::class)->name('temperature-deviations.index');
         Route::get('/temperature-deviations/create', DeviationForm::class)->name('temperature-deviations.create');
         Route::get('/temperature-deviations/{deviation}/edit', DeviationForm::class)->whereNumber('deviation')->name('temperature-deviations.edit');
         Route::get('/temperature-deviations/{deviation}', DeviationShow::class)->whereNumber('deviation')->name('temperature-deviations.show');

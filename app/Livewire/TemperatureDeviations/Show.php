@@ -46,7 +46,7 @@ class Show extends Component
             'canAcknowledge' => $signable && $user->hasRole(DeviationSignoff::ACKNOWLEDGER),
         ])->layout('components.layouts.app', [
             'title' => 'View Temperature Deviation',
-            'breadcrumbs' => [['label' => 'Temperature Deviation']],
+            'breadcrumbs' => [['label' => 'Temperature Deviation', 'url' => route('app.temperature-deviations.index')]],
         ]);
     }
 

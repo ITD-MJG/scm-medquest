@@ -52,7 +52,7 @@ it('prefills from the query string and links that sheet', function () {
         ->assertSet('date', '2026-12-23')
         ->set('deviation_reason', 'Door open')
         ->call('save')->assertHasNoErrors()
-        ->assertRedirect(route('filament.dashboard.resources.temperature-deviations.index'));
+        ->assertRedirect(route('app.temperature-deviations.index'));
 
     expect(TemperatureDeviation::sole()->temperature_humidity_id)->toBe($sheet->id);
 });

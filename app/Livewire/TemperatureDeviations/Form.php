@@ -127,7 +127,7 @@ class Form extends Component
         });
 
         $this->flashToast('Temperature Deviation successfully '.($record ? 'updated' : 'created'));
-        $this->redirect(route('filament.dashboard.resources.temperature-deviations.index'));
+        $this->redirect(route('app.temperature-deviations.index'));
     }
 
     public function review(): void
@@ -162,7 +162,7 @@ class Form extends Component
             'canAcknowledge' => $record && ! $record->is_acknowledged && $user->hasRole(DeviationSignoff::ACKNOWLEDGER),
         ])->layout('components.layouts.app', [
             'title' => $title,
-            'breadcrumbs' => [['label' => 'Temperature Deviation']],
+            'breadcrumbs' => [['label' => 'Temperature Deviation', 'url' => route('app.temperature-deviations.index')]],
         ]);
     }
 

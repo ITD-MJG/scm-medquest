@@ -285,7 +285,7 @@ class Form extends Component
             return route('app.temperature-humidities.index');
         }
 
-        return route('filament.dashboard.resources.temperature-deviations.create', array_filter([
+        return route('app.temperature-deviations.create', array_filter([
             'temp_id' => $sheet->id,
             ...$sheet->only(self::PARENTS),
             'time' => $deviation['time'],

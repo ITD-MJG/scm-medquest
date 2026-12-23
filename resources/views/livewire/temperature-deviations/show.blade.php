@@ -6,6 +6,11 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-2xl font-semibold tracking-tight">View Temperature Deviation</h1>
         <div class="flex flex-wrap gap-2">
+            @role(['Supply Chain Officer', 'QA Staff', 'QA Supervisor'])
+                <a href="{{ route('app.temperature-deviations.edit', $deviation) }}" class="btn" data-variant="outline">
+                    <x-ui-icon name="pencil" /> Edit
+                </a>
+            @endrole
             @if ($canReview)
                 <x-confirm-dialog action="review" title="Mark as Reviewed" description="Are you sure you would like to do this?">
                     <x-ui-icon name="check" /> Mark as Reviewed

@@ -1,45 +1,11 @@
 <?php
 
 use App\Livewire\TemperatureHumidities\Form;
-use App\Models\Location;
-use App\Models\Room;
-use App\Models\RoomTemperature;
-use App\Models\SerialNumber;
 use App\Models\TemperatureHumidity;
 use Carbon\Carbon;
 use Livewire\Livewire;
 
 beforeEach(fn () => $this->travelTo(Carbon::parse('2026-12-23 08:10', 'Asia/Jakarta')));
-
-/** A Bizpark location with one room, serial number and 2..8 standard. */
-function site(string $code = 'BP1', string $room = 'Cold Storage'): array
-{
-    $location = Location::factory()->create(['location_code' => $code]);
-    $room = Room::factory()->create(['location_id' => $location->id, 'room_name' => $room]);
-
-    return [
-        'location_id' => $location->id,
-        'room_id' => $room->id,
-        'serial_number_id' => SerialNumber::factory()->create(['room_id' => $room->id])->id,
-        'room_temperature_id' => RoomTemperature::factory()->create([
-            'room_id' => $room->id, 'temperature_start' => '2', 'temperature_end' => '8',
-        ])->id,
-    ];
-}
-
-function security(array $site, array $attributes = [])
-{
-    return uiUser('Security', ['location_id' => $site['location_id'], ...$attributes]);
-}
-
-function fillForm($component, array $values)
-{
-    foreach ($values as $key => $value) {
-        $component->set($key, $value);
-    }
-
-    return $component;
-}
 
 function newForm(array $site, array $readings = [])
 {
@@ -174,7 +140,7 @@ it('sends an out-of-range current reading to the deviation form', function () {
 
     $component = newForm($site, ['time_0800' => '08:00', 'temp_0800' => '12'])->call('save');
 
-    $component->assertRedirect(route('filament.dashboard.resources.temperature-deviations.create', [
+    $component->assertRedirect(route('app.temperature-deviations.create', [
         'temp_id' => TemperatureHumidity::sole()->id, ...$site, 'time' => '08:00', 'temperature_deviation' => 12,
     ]));
 });
@@ -187,7 +153,7 @@ it('does not redirect Super Admin on create but does on edit', function () {
         ->assertRedirect(route('app.temperature-humidities.index'));
 
     $component = Livewire::test(Form::class, ['sheet' => TemperatureHumidity::sole()])->call('save');
-    expect($component->effects['redirect'])->toContain('temperature-deviations/create');
+    expect($component->effects['redirect'])->toContain('next/temperature-deviations/create');
 });
 
 it('rejects a room, serial or standard from elsewhere', function () {

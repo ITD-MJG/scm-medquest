@@ -1,7 +1,13 @@
 <?php
 
+use App\Models\Location;
+use App\Models\Room;
+use App\Models\RoomTemperature;
+use App\Models\SerialNumber;
+use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class)->in('Feature');
@@ -15,18 +21,48 @@ pest()->in('Unit/Services')->beforeEach(function () {
     $this->seed(RoleSeeder::class);
 });
 
-function sessionHash(\App\Models\User $user): string
+function sessionHash(User $user): string
 {
     return auth()->guard('web')->hashPasswordForCookie($user->password);
 }
 
-function uiUser(?string $role = null, array $attributes = []): \App\Models\User
+function uiUser(?string $role = null, array $attributes = []): User
 {
-    $user = \App\Models\User::factory()->create($attributes);
+    $user = User::factory()->create($attributes);
 
     if ($role) {
-        $user->assignRole(\Spatie\Permission\Models\Role::findOrCreate($role));
+        $user->assignRole(Role::findOrCreate($role));
     }
 
     return $user;
+}
+
+/** A Bizpark location with one room, serial number and 2..8 standard. */
+function site(string $code = 'BP1', string $room = 'Cold Storage'): array
+{
+    $location = Location::factory()->create(['location_code' => $code]);
+    $room = Room::factory()->create(['location_id' => $location->id, 'room_name' => $room]);
+
+    return [
+        'location_id' => $location->id,
+        'room_id' => $room->id,
+        'serial_number_id' => SerialNumber::factory()->create(['room_id' => $room->id])->id,
+        'room_temperature_id' => RoomTemperature::factory()->create([
+            'room_id' => $room->id, 'temperature_start' => '2', 'temperature_end' => '8',
+        ])->id,
+    ];
+}
+
+function security(array $site, array $attributes = [])
+{
+    return uiUser('Security', ['location_id' => $site['location_id'], ...$attributes]);
+}
+
+function fillForm($component, array $values)
+{
+    foreach ($values as $key => $value) {
+        $component->set($key, $value);
+    }
+
+    return $component;
 }

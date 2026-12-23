@@ -100,25 +100,28 @@
                                 </td>
                             @endforeach
                             <td class="whitespace-nowrap px-3 py-2 text-right align-top">
-                                @if ($viewable)
-                                    <a href="{{ route("{$routeName}.show", $row) }}" class="btn" data-variant="ghost" data-size="sm">
-                                        <x-ui-icon name="eye" /> View
-                                    </a>
-                                @endif
-                                @if ($rowActions)
-                                    @include($rowActions)
-                                @endif
-                                @if ($editable)
-                                    <a href="{{ route("{$routeName}.edit", $row) }}" class="btn" data-variant="ghost" data-size="sm">
-                                        <x-ui-icon name="pencil" /> Edit
-                                    </a>
-                                @endif
-                                @if ($rowDelete)
-                                    <x-confirm-dialog action="delete({{ $row->getKey() }})" title="Delete this {{ $singular }}?"
-                                        :description="$deleteWarning" confirm="Delete" data-variant="destructive" data-size="sm">
-                                        <x-ui-icon name="trash" /> Delete
-                                    </x-confirm-dialog>
-                                @endif
+                                {{-- Extra actions wrap so Edit and Delete stay on screen. --}}
+                                <div @class(['inline-flex justify-end', 'w-72 flex-wrap' => $rowActions === 'livewire.users._row-actions'])>
+                                    @if ($viewable)
+                                        <a href="{{ route("{$routeName}.show", $row) }}" class="btn" data-variant="ghost" data-size="sm">
+                                            <x-ui-icon name="eye" /> View
+                                        </a>
+                                    @endif
+                                    @if ($rowActions)
+                                        @include($rowActions)
+                                    @endif
+                                    @if ($editable)
+                                        <a href="{{ route("{$routeName}.edit", $row) }}" class="btn" data-variant="ghost" data-size="sm">
+                                            <x-ui-icon name="pencil" /> Edit
+                                        </a>
+                                    @endif
+                                    @if ($rowDelete)
+                                        <x-confirm-dialog action="delete({{ $row->getKey() }})" title="Delete this {{ $singular }}?"
+                                            :description="$deleteWarning" confirm="Delete" data-variant="destructive" data-size="sm">
+                                            <x-ui-icon name="trash" /> Delete
+                                        </x-confirm-dialog>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty

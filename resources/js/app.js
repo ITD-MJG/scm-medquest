@@ -100,3 +100,18 @@ window.addEventListener('toast', ({ detail }) => {
         duration: detail.persistent ? -1 : 5000,
     });
 });
+
+// Rows open their view page; controls and dialogs inside them keep their own clicks.
+document.addEventListener('click', (event) => {
+    const row = event.target.closest('tr[data-row-href]');
+
+    if (!row || event.target.closest('a, button, input, label, dialog, td:has(> input[type="checkbox"])') || window.getSelection().toString()) {
+        return;
+    }
+
+    if (event.ctrlKey || event.metaKey) {
+        window.open(row.dataset.rowHref, '_blank', 'noopener');
+    } else {
+        window.location.assign(row.dataset.rowHref);
+    }
+});

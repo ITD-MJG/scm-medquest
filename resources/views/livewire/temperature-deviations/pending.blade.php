@@ -38,7 +38,8 @@
                 </thead>
                 <tbody>
                     @forelse ($deviations as $row)
-                        <tr wire:key="deviation-{{ $row->id }}" class="border-b border-border last:border-0">
+                        <tr wire:key="deviation-{{ $row->id }}" data-row-href="{{ route('app.temperature-deviations.show', $row->id) }}"
+                            class="cursor-pointer border-b border-border last:border-0 hover:bg-muted/50">
                             @if ($canSign)
                                 <td class="px-3 py-2 align-top">
                                     <input type="checkbox" class="input" value="{{ $row->id }}" wire:model.live="selected"

@@ -1,4 +1,5 @@
 import "basecoat-css/all";
+import "./signature-pad";
 
 const initBasecoat = () => {
     if (!window.basecoat) {

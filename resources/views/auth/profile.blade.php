@@ -5,7 +5,7 @@
             <p class="text-sm text-muted-foreground">Update your personal information and password.</p>
         </div>
 
-        <form method="POST" action="{{ route('app.profile.update') }}" class="space-y-6">
+        <form method="POST" action="{{ route('app.profile.update') }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
 
@@ -42,7 +42,57 @@
                 </section>
             @endforeach
 
+            <section class="space-y-4 rounded-xl border border-border bg-card p-5 text-card-foreground" data-signature>
+                <div>
+                    <h2 class="font-semibold">Signature</h2>
+                    <p class="text-sm text-muted-foreground">Draw or upload your signature. It will be used on exported documents.</p>
+                </div>
+
+                @if ($user->signature)
+                    <div class="space-y-2">
+                        <p class="text-sm font-medium">Current signature</p>
+                        <img src="{{ route('app.profile.signature', ['v' => basename($user->signature, '.png')]) }}" alt="Your saved signature"
+                            class="max-h-32 max-w-full rounded-md border border-border bg-white p-2">
+                        <button type="submit" form="remove-signature" class="btn" data-variant="outline" data-size="sm">
+                            <x-ui-icon name="trash" /> Remove signature
+                        </button>
+                    </div>
+                @endif
+
+                <div class="tabs w-full">
+                    <nav role="tablist" aria-label="Signature source">
+                        <button type="button" role="tab" id="signature-draw-tab" aria-controls="signature-draw" aria-selected="{{ $errors->has('signature_file') ? 'false' : 'true' }}">Draw</button>
+                        <button type="button" role="tab" id="signature-upload-tab" aria-controls="signature-upload" aria-selected="{{ $errors->has('signature_file') ? 'true' : 'false' }}">Upload</button>
+                    </nav>
+
+                    <div role="tabpanel" id="signature-draw" aria-labelledby="signature-draw-tab" class="space-y-2">
+                        <canvas data-signature-canvas width="600" height="200" role="img" aria-label="Signature drawing area"
+                            class="aspect-[3/1] w-full touch-none cursor-crosshair rounded-md border border-dashed border-border bg-white"></canvas>
+                        <input type="hidden" name="signature_data" value="{{ old('signature_data') }}">
+                        <button type="button" class="btn" data-variant="ghost" data-size="sm" data-signature-clear>Clear</button>
+                        @error('signature_data')
+                            <p class="text-sm text-destructive" role="alert">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div role="tabpanel" id="signature-upload" aria-labelledby="signature-upload-tab" class="field" hidden>
+                        <label for="signature_file">Signature image</label>
+                        <input id="signature_file" name="signature_file" type="file" class="input" accept="image/png,image/jpeg">
+                        <p class="text-xs text-muted-foreground">PNG or JPG, up to 2 MB.</p>
+                        @error('signature_file')
+                            <p class="text-sm text-destructive" role="alert">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+            </section>
+
             <button type="submit" class="btn" data-variant="primary">Save changes</button>
+        </form>
+
+        <form id="remove-signature" method="POST" action="{{ route('app.profile.signature.destroy') }}"
+            onsubmit="return confirm('Remove your signature?')">
+            @csrf
+            @method('DELETE')
         </form>
     </div>
 </x-layouts.app>

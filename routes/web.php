@@ -203,5 +203,7 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/notification-logs/{record}', NotificationLogShow::class)->name('notification-logs.show');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::get('/profile/signature', [ProfileController::class, 'signature'])->name('profile.signature');
+        Route::delete('/profile/signature', [ProfileController::class, 'destroySignature'])->name('profile.signature.destroy');
     });
 });

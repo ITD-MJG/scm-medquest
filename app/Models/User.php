@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Filament\Panel;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Filament\Models\Contracts\FilamentUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -38,6 +40,15 @@ class User extends Authenticatable implements FilamentUser
      *
      * @return array<string, string>
      */
+    protected static function booted(): void
+    {
+        static::deleted(function (User $user) {
+            if ($user->signature) {
+                DB::afterCommit(fn () => Storage::disk('local')->delete($user->signature));
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [

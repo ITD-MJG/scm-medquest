@@ -18,6 +18,8 @@ use App\Livewire\Departments\Index as DepartmentIndex;
 use App\Livewire\Locations\Form as LocationForm;
 use App\Livewire\Locations\Index as LocationIndex;
 use App\Livewire\Locations\Show as LocationShow;
+use App\Livewire\NotificationLogs\Index as NotificationLogIndex;
+use App\Livewire\NotificationLogs\Show as NotificationLogShow;
 use App\Livewire\NotificationSettings\Form as NotificationSettingForm;
 use App\Livewire\NotificationSettings\Index as NotificationSettingIndex;
 use App\Livewire\Permissions\Form as PermissionForm;
@@ -197,6 +199,8 @@ Route::prefix('next')->name('app.')->group(function () {
         Route::get('/notification-settings', NotificationSettingIndex::class)->name('notification-settings.index');
         Route::get('/notification-settings/create', NotificationSettingForm::class)->name('notification-settings.create');
         Route::get('/notification-settings/{record}/edit', NotificationSettingForm::class)->name('notification-settings.edit');
+        Route::get('/notification-logs', NotificationLogIndex::class)->name('notification-logs.index');
+        Route::get('/notification-logs/{record}', NotificationLogShow::class)->name('notification-logs.show');
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

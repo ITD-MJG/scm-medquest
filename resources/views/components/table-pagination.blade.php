@@ -1,7 +1,22 @@
 @props(['paginator', 'perPage', 'position' => 'bottom', 'perPageOptions' => [10, 20, 50, 100]])
 
 @if ($paginator->total() > 0)
-    @php($page = $paginator->getPageName())
+    @php
+        $page = $paginator->getPageName();
+        $current = $paginator->currentPage();
+        $last = $paginator->lastPage();
+
+        // Five pages around the current one, plus the first and last; null is a gap.
+        $start = max(1, min($current - 2, $last - 4));
+        $end = min($last, $start + 4);
+        $numbers = [
+            ...$start > 1 ? [1] : [],
+            ...$start > 2 ? [null] : [],
+            ...range($start, $end),
+            ...$end < $last - 1 ? [null] : [],
+            ...$end < $last ? [$last] : [],
+        ];
+    @endphp
     <div @class([
         'grid items-center gap-3 border-border lg:grid-cols-[1fr_auto_1fr]',
         'mb-3 border-b pb-3' => $position === 'top',
@@ -23,13 +38,13 @@
         <nav class="flex flex-wrap items-center gap-1 lg:justify-end" aria-label="Pagination">
             <button type="button" class="btn" data-variant="outline" data-size="sm"
                 wire:click="previousPage('{{ $page }}')" @disabled($paginator->onFirstPage())>Previous</button>
-            @foreach ($paginator->linkCollection()->slice(1, -1) as $link)
-                @if ($link['url'] === null)
+            @foreach ($numbers as $number)
+                @if ($number === null)
                     <span class="px-1 text-muted-foreground">…</span>
                 @else
-                    <button type="button" class="btn" data-size="sm" data-variant="{{ $link['active'] ? 'primary' : 'ghost' }}"
-                        wire:click="gotoPage({{ (int) $link['label'] }}, '{{ $page }}')"
-                        @if ($link['active']) aria-current="page" @endif>{{ $link['label'] }}</button>
+                    <button type="button" class="btn" data-size="sm" data-variant="{{ $number === $current ? 'primary' : 'ghost' }}"
+                        wire:click="gotoPage({{ $number }}, '{{ $page }}')"
+                        @if ($number === $current) aria-current="page" @endif>{{ $number }}</button>
                 @endif
             @endforeach
             <button type="button" class="btn" data-variant="outline" data-size="sm"

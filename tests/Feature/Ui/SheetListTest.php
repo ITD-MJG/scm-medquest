@@ -62,19 +62,39 @@ it('searches date, period, room, serial number and signers', function () {
     listAs()->set('search', 'YAN')->assertSee('SN-B')->assertDontSee('SN-A');
 });
 
-it('filters by location then room, and by period month', function () {
+it('filters by location then room, and by period month, once applied', function () {
     $here = Location::factory()->create(['location_code' => 'BP1']);
     $first = listed('SN-A', ['period' => '2026-11-01'], $here);
     listed('SN-B', ['period' => '2026-12-01'], $here);
     listed('SN-C', ['period' => '2026-12-01']);
 
-    listAs()->set('locationFilter', (string) $here->id)
-        ->assertSee('SN-A')->assertSee('SN-B')->assertDontSee('SN-C')
-        ->set('roomFilter', (string) $first->room_id)->assertSee('SN-A')->assertDontSee('SN-B')
-        ->set('locationFilter', '')->assertSet('roomFilter', '')->assertSee('SN-C');
+    listAs()->set('pendingLocation', (string) $here->id)->assertSee('SN-C')
+        ->call('applyFilters')->assertSee('SN-A')->assertDontSee('SN-C')
+        ->set('pendingRoom', (string) $first->room_id)->call('applyFilters')->assertSee('SN-A')->assertDontSee('SN-B')
+        ->set('pendingLocation', '')->assertSet('pendingRoom', '')->call('applyFilters')->assertSee('SN-C');
 
-    listAs()->set('periodFilter', '2026-12')->assertSee('SN-B')->assertDontSee('SN-A')
-        ->set('periodFilter', 'nonsense')->assertSee('SN-A');
+    listAs()->set('pendingPeriod', '2026-12')->call('applyFilters')->assertSee('SN-B')->assertDontSee('SN-A')
+        ->set('pendingPeriod', 'nonsense')->call('applyFilters')->assertSee('SN-A');
+});
+
+it('keeps the filters in a dropdown with search outside it', function () {
+    listed('SN-A');
+
+    listAs()->assertSeeHtmlInOrder(['id="search"', 'id="sheet-filter-popover"', 'id="field-pendingLocation"',
+        'id="field-pendingRoom"', 'id="periodFilter"', 'Apply Filter'])
+        ->assertDontSee('Reset filters');
+});
+
+it('counts the applied filters and resets them', function () {
+    $sheet = listed('SN-A', ['period' => '2026-12-01']);
+    listed('SN-B');
+
+    listAs()->assertDontSeeHtml('data-filter-count')
+        ->set('pendingLocation', (string) $sheet->location_id)->assertSee('Reset filters')
+        ->set('pendingPeriod', '2026-12')->call('applyFilters')
+        ->assertSeeHtml('data-filter-count="2"')->assertDontSee('SN-B')
+        ->call('resetFilters')->assertSet('pendingPeriod', '')->assertSet('locationFilter', '')
+        ->assertDontSeeHtml('data-filter-count')->assertSee('SN-B');
 });
 
 it('marks an out-of-range or deviating reading and links the deviation', function () {

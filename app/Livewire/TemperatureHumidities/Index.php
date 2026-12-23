@@ -32,25 +32,29 @@ class Index extends Component
     #[Session]
     public bool $showSerial = false;
 
-    public function updatedLocationFilter(): void
+    /** What the Filter dropdown holds until "Apply Filter". */
+    public string $pendingLocation = '';
+
+    public string $pendingRoom = '';
+
+    public string $pendingPeriod = '';
+
+    public function updatedPendingLocation(): void
     {
-        $this->roomFilter = '';
-        $this->resetTable();
+        $this->pendingRoom = '';
     }
 
-    public function updatedRoomFilter(): void
+    public function applyFilters(): void
     {
-        $this->resetTable();
-    }
-
-    public function updatedPeriodFilter(): void
-    {
+        $this->locationFilter = $this->pendingLocation;
+        $this->roomFilter = $this->pendingRoom;
+        $this->periodFilter = $this->pendingPeriod;
         $this->resetTable();
     }
 
     public function resetFilters(): void
     {
-        $this->reset('locationFilter', 'roomFilter', 'periodFilter');
+        $this->reset('locationFilter', 'roomFilter', 'periodFilter', 'pendingLocation', 'pendingRoom', 'pendingPeriod');
         $this->resetTable();
     }
 
@@ -85,8 +89,12 @@ class Index extends Component
         return view('livewire.temperature-humidities.index', [
             'sheets' => $sheets,
             'locations' => Location::whereIn('location_code', ['BP1', 'BP2'])->orderBy('location_name')->pluck('location_name', 'id'),
-            'rooms' => $this->locationFilter !== ''
-                ? Room::where('location_id', $this->locationFilter)->orderBy('room_name')->pluck('room_name', 'id')
+            'activeFilterCount' => count(array_filter(
+                [$this->locationFilter, $this->roomFilter, $this->periodFilter],
+                fn (string $value) => $value !== '',
+            )),
+            'rooms' => $this->pendingLocation !== ''
+                ? Room::where('location_id', $this->pendingLocation)->orderBy('room_name')->pluck('room_name', 'id')
                 : collect(),
             'modifiable' => $sheets->getCollection()
                 ->filter(fn ($sheet) => SheetAccess::canRowModify($user, $sheet))->modelKeys(),

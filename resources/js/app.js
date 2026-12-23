@@ -6,7 +6,18 @@ const initBasecoat = () => {
     }
 
     window.basecoat.initAll();
+
+    document.querySelectorAll('.combobox').forEach((root) => root.refresh?.());
 };
+
+// A combobox reports its choice on the wrapper; Livewire listens on the hidden input.
+document.addEventListener('change', (event) => {
+    const root = event.target instanceof Element && event.target.matches('.combobox') ? event.target : null;
+    const hidden = root?.querySelector(':scope > input[type="hidden"]');
+
+    hidden?.dispatchEvent(new Event('input', { bubbles: true }));
+    hidden?.dispatchEvent(new Event('change', { bubbles: true }));
+});
 
 const bindSidebarTriggers = () => {
     if (document.documentElement.dataset.sidebarTriggersBound === 'true') {

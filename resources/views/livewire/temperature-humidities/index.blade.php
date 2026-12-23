@@ -18,39 +18,56 @@
     @endif
 
     <section class="min-w-0 rounded-xl border border-border bg-card p-4">
-        <div class="mb-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="field">
-                <label for="search">Search</label>
-                <input id="search" type="search" class="input" wire:model.live.debounce.300ms="search">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="field w-full max-w-sm">
+                <label for="search" class="sr-only">Search temperature & humidity</label>
+                <input id="search" type="search" class="input" placeholder="Search..." wire:model.live.debounce.300ms="search">
             </div>
-            <div class="field">
-                <label for="locationFilter">Location</label>
-                <select id="locationFilter" class="input" wire:model.live="locationFilter">
-                    <option value="">All</option>
-                    @foreach ($locations as $id => $name)
-                        <option value="{{ $id }}">{{ $name }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="field">
-                <label for="roomFilter">Room</label>
-                <select id="roomFilter" class="input" wire:model.live="roomFilter" @disabled($locationFilter === '')>
-                    <option value="">All</option>
-                    @foreach ($rooms as $id => $name)
-                        <option value="{{ $id }}">{{ $name }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="field">
-                <label for="periodFilter">Period</label>
-                <input id="periodFilter" type="month" class="input" wire:model.live="periodFilter">
+
+            {{-- wire:ignore.self keeps the dropdown open while the room list updates. --}}
+            <div class="popover ml-auto">
+                <button id="sheet-filter-trigger" type="button" class="btn w-fit" data-variant="outline" data-size="lg"
+                    aria-expanded="false" aria-controls="sheet-filter-popover" wire:ignore.self>
+                    <x-ui-icon name="filter" />
+                    <span>Filter</span>
+                    @if ($activeFilterCount > 0)
+                        <span class="badge" data-variant="secondary" data-filter-count="{{ $activeFilterCount }}">{{ $activeFilterCount }}</span>
+                    @endif
+                </button>
+                <div id="sheet-filter-popover" class="w-72 max-w-[calc(100vw-2rem)] overflow-visible!" data-popover
+                    data-align="end" aria-hidden="true" inert wire:ignore.self>
+                    <form class="flex flex-col gap-3" wire:submit.prevent="applyFilters">
+                        <x-combobox name="pendingLocation" label="Location" :options="$locations" :value="$pendingLocation"
+                            placeholder="All locations" wire:model.live="pendingLocation" />
+
+                        <x-combobox name="pendingRoom" label="Room" :options="$rooms" :value="$pendingRoom"
+                            placeholder="All rooms" :disabled="$pendingLocation === ''" wire:model.live="pendingRoom" />
+
+                        <div class="field">
+                            <label for="periodFilter">Period</label>
+                            <input id="periodFilter" type="month" class="input" wire:model="pendingPeriod">
+                        </div>
+
+                        <button type="button" class="btn w-full" data-variant="primary" wire:click="applyFilters"
+                            onclick="this.closest('.popover')?.querySelector(':scope > button')?.click()">
+                            <x-ui-icon name="filter" />
+                            <span>Apply Filter</span>
+                        </button>
+
+                        @if ($activeFilterCount > 0 || $pendingLocation !== '' || $pendingPeriod !== '')
+                            <button type="button" class="btn w-full" data-variant="ghost" wire:click="resetFilters">
+                                <x-ui-icon name="refresh-cw" />
+                                <span>Reset filters</span>
+                            </button>
+                        @endif
+                    </form>
+                </div>
             </div>
         </div>
 
         <div class="mb-3 flex flex-wrap items-center gap-4 text-sm">
             <label class="flex items-center gap-2"><input type="checkbox" class="input" wire:model.live="showRoom"> Room column</label>
             <label class="flex items-center gap-2"><input type="checkbox" class="input" wire:model.live="showSerial"> Serial Number column</label>
-            <button type="button" class="btn" data-variant="ghost" data-size="sm" wire:click="resetFilters">Reset filters</button>
             @if ($selected !== [])
                 <x-confirm-dialog action="deleteSelected" title="Delete selected sheets?"
                     description="Their temperature deviations are deleted too."
